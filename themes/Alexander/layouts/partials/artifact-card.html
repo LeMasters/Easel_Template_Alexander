@@ -1,15 +1,15 @@
 {{- /*
-  One project: image, title, caption. The title is the link; a CSS overlay makes the
-  whole card clickable, so screen readers hear a short link ("Project One") rather
+  One artifact as a card: image, title, caption. The title is the link; a CSS overlay
+  makes the whole card clickable, so screen readers hear a short link ("Quill") rather
   than the entire card read out as one long link.
-  Usage: {{ partial "project-card.html" (dict "page" $p "size" "wide" "level" 3) }}
+  Usage: {{ partial "artifact-card.html" (dict "page" $p "size" "wide" "level" 3) }}
     size:    "wide" or "small"
     columns: for small cards, 2 or 3 (how many share a row; sets the image sizes hint)
     eager:   load the image at once
-  Every card is marked with its kind ("Case study", "Project", or "Brief" on the
-  All projects page) before its title (partials/project-kind-label.html).
+  Every card is marked with its Presentation ("Case study", "Feature", or "Note" on
+  the All work page) before its title (partials/presentation-label.html).
     level:   heading level of the title (default 3, under the home page's
-             "Selected Work" heading; 2 on the All projects page)
+             "Selected Work" heading; 2 on the All work page)
 */ -}}
 {{- $p := .page -}}
 {{- $h := printf "h%d" (.level | default 3) -}}
@@ -50,7 +50,7 @@
     {{- end }}
   </div>
   <div class="card__caption">
-    <span class="card__kind">{{ partial "project-kind-label.html" $p }}</span>
+    <span class="card__kind">{{ partial "presentation-label.html" $p }}</span>
     {{ printf "<%s class=\"card__title\">" $h | safeHTML }}<a class="card__link" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ printf "</%s>" $h | safeHTML }}
     {{- with $p.Params.caption }}<p class="card__sub">{{ . }}</p>{{ end }}
   </div>

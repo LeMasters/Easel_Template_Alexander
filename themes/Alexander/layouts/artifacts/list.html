@@ -3,8 +3,8 @@
 <main id="main" class="wrap projects">
   <h1 class="page__title">Selected Work</h1>
   <div class="projects__row projects__row--3">
-    {{- range (partialCached "project-groups.html" . "project-groups").all }}
-    {{ partial "project-card.html" (dict "page" . "size" "small" "level" 2) }}
+    {{- range (partialCached "artifact-groups.html" . "artifact-groups").all }}
+    {{ partial "artifact-card.html" (dict "page" . "size" "small" "level" 2) }}
     {{- end }}
   </div>
 </main>

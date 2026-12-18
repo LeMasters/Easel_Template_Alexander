@@ -1,0 +1,24 @@
+{{- /*
+  The student's artifacts grouped by Presentation, each group in its own Order
+  (weight; 1 first within the group, entries without an Order last):
+    studies   case studies
+    features  features
+    notes     notes
+    all       studies, then features, then notes: the home-page order, used for
+              previous/next links, the All work page and the sharing image.
+  Reads content/artifacts/ (0.8.0); content/projects/ is read too, for sites whose
+  folder has not been renamed yet.
+  Usage: {{ $g := partialCached "artifact-groups.html" . "artifact-groups" }}
+*/ -}}
+{{- $studies := slice -}}
+{{- $features := slice -}}
+{{- $notes := slice -}}
+{{- range (where site.RegularPages "Section" "in" (slice "artifacts" "projects")).ByWeight -}}
+  {{- $p := partial "presentation.html" . -}}
+  {{- if eq $p "case-study" }}{{ $studies = $studies | append . }}
+  {{- else if eq $p "note" }}{{ $notes = $notes | append . }}
+  {{- else }}{{ $features = $features | append . }}{{ end -}}
+{{- end -}}
+{{- $all := slice -}}
+{{- range (slice $studies $features $notes) }}{{ range . }}{{ $all = $all | append . }}{{ end }}{{ end -}}
+{{- return dict "studies" $studies "features" $features "notes" $notes "all" $all -}}

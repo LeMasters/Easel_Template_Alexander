@@ -1,6 +1,6 @@
 # Alexander — design and maintenance guide
 
-Version 0.7.1 · 25 November 2026 · Garrison LeMasters (ETBD, Miami University), with Claude
+Version 0.8.0 · 18 December 2026 · Garrison LeMasters (ETBD, Miami University), with Claude
 
 *In the starter template (`AlexanderTemplate`), the maintainer files this guide mentions, `CLAUDE.md` and the test scripts in `dev/`, are left out. They are kept in the maintainer's copy.*
 
@@ -58,6 +58,7 @@ Contents
 | Sections layout (0.6.7): side by side, the heading above the text's column and the picture's top level with the text's top; stacked, heading, then picture, then text; the rule between sections in the muted text colour when stacked | **Not yet tested.** Edited in Garrison's local copy on 24 Nov without a build (Hugo was not available to the session: `device_bash` cannot run his Mac's programs and the Hugo download is blocked there); checked by reading only. Committed and pushed by Garrison (`35b85e5`, then `3cbb3e2` with the version bump). **Built on GitHub** (24 Nov) in all three persona repositories: builds green, live home page shows the 0.6.7 line. Layout **checked in Chrome** on John Donne's live *Workshop of the World* (24 Nov): at 1440 px every two-column row has picture and text tops level and the heading 47 px above; at 500 px each section stacks heading, picture, text, with the darker rule; no sideways scrolling. Not yet on a real phone, Safari or Firefox |
 | Tool logos (0.7.0): Tool list and Other tool in the Tools form; each tool shown with its logo from `data/tool_logos.yaml`, or the generic icon; logos in the text colour, hidden from screen readers; old entries (name only) still shown | **Built on GitHub** (24 Nov) in all three persona repositories: builds green; live home pages show 0.7.0, logos for exact name matches (Figma, Blender, Unity, Perforce, Python) and the generic icon otherwise, 20 px, in the text colour, `aria-hidden`. Seen in Chrome on John Donne's site at 1440 px. Not yet tried in Pages CMS, Safari, Firefox or a phone |
 | Substitute logos (0.7.1): Adobe (Photoshop, Illustrator), Maya and C# logos drawn by Garrison replace the generic icon | **Not yet tested.** Added to Garrison's local copy on 25 Nov without a build (no Hugo in the session); the three SVGs were rendered and checked at 16 and 48 px on light and dark grounds before adding. Not yet on GitHub, in the persona sites or in a browser |
+| Artifacts and Presentation (0.8.0): `content/artifacts/`, `presentation` (case-study, feature, note), Experience `artifact`; old keys, values, folder and Experience paths still read; anchor `#selected-work` | **Not yet tested.** Edited in Garrison's local copy on 18 Dec without a build (no Hugo in the session); `.pages.yml` parses. Not yet on GitHub, in Pages CMS or in the persona sites |
 | Other browsers (Safari, Firefox), real phones | **Not yet tested** |
 
 **0.5.0 (21 Nov)** added project kinds, larger section labels, picture-and-text Sections and an eighth form, Analytics. **0.6.0 (22 Nov) closes this series**: the case-study page reworked in one column (outlined intro box, the title repeated before the Sections); Sections pictures shrunk whole to their text's height, rules between sections, and a click opening each section in a dialog; seven suggested section headings; forms reordered to follow the page; "Alt text" labels. Snapshot: `DrPhill-0.6.0.zip` (template with sample content). Carried forward: the Experience dropdown's position in the form and a workaround for its behaviour (section 11); the Analytics form and the suggested headings confirmed in Pages CMS; real phones, Safari and Firefox (the section dialog included); neutral sample content and the student-path rehearsal before the template goes to students. Open: whether to limit the number of case studies; a crop anchor for wide cards, in reserve since 0.6.3 (section 11).
@@ -69,6 +70,8 @@ Contents
 **0.6.6 (23 Nov)**: "Projects" renamed **Selected Work** wherever a student or visitor sees it (home-page heading, menu, Pages CMS form, All projects page, README); the folder `content/projects`, the field names and the `/projects/` addresses are unchanged, so existing copies keep working. Every piece of work now carries its kind as a small label before its title (cards and brief lines) and above it (its own page): "Case study", "Project" or "Brief". Until 0.6.5 only case studies were labelled. Raised by Garrison.
 
 **0.7.0 (24 Nov)**: tool logos. The Tools form gets a **Tool** list of 44 tools, languages and media; the old name field becomes **Other tool**. Each tool on the home page shows its logo (29 from Simple Icons) or a plain generic icon, in the text colour. Entries saved before 0.7.0 keep working. Requested by Garrison; untested in a browser (section 1). **0.7.1 (25 Nov)**: Garrison's own substitute logos for Adobe (Photoshop and Illustrator), Maya and C# replace the generic icon for those four tools; untested (section 1).
+
+**0.8.0 (18 Dec)**: new vocabulary. Selected Work holds **artifacts**, each with a **Presentation**: Case study, Feature or Note (was Kind: Case study, Project, Brief). Folder, keys and values renamed (`content/artifacts/`, `presentation`, `feature`, `note`; Experience `artifact`); Order counts within each Presentation. Old names still read. Untested (section 1); existing sites need their content converted.
 
 **0.6.7 (24 Nov)**: case-study Sections rearranged. Side by side, each heading now sits above its text's column, so the picture's top lines up with the text's top rather than the heading's. Stacked (phones), the order is heading, picture, text (it was picture, heading, text), and the line between sections is drawn in the muted text colour so each section's start is easy to see. Raised by Garrison. Untested in a browser (section 1).
 
@@ -104,7 +107,7 @@ Hugo is a *static-site generator*: a program that reads a folder of text files a
 - The whole file is rewritten from the form, in the form's field order. Text loses unnecessary quotation marks, comments in the file are deleted, and **empty fields are removed from the file** (the templates treat a missing field as empty, so nothing changes on the site).
 - Keys that have no field in `.pages.yml` are dropped. That is why every key has a field (section 4, "Rules"). Pages CMS can merge instead (`settings: content: merge: true`); not switched on.
 - An uploaded image is committed at once, under its original name, to `static/images/`, as its own commit ("Create static/images/… (via Pages CMS)").
-- The save becomes one commit to the `main` branch ("Update content/projects/… (via Pages CMS)"). That commit is the whole of what Pages CMS does. Every earlier version stays in the repository's history.
+- The save becomes one commit to the `main` branch ("Update content/artifacts/… (via Pages CMS)"). That commit is the whole of what Pages CMS does. Every earlier version stays in the repository's history.
 
 **2. In GitHub Actions (about a minute)**
 
@@ -122,8 +125,8 @@ Saves made in quick succession each start a run. Runs wait their turn rather tha
 
 1. **Settings.** Hugo reads `hugo.toml`: the theme's name, which kinds of page to skip (no tag pages, no RSS), and the folder arrangement. `static/images/` is handed to Hugo's image processing, and the originals are excluded from the published site.
 2. **Content.** Hugo reads each Markdown file. The part between the `---` lines (front matter) becomes data the templates can use: title, caption, image, order and so on. The text below becomes HTML; images and links typed inside that text go through the same image and link handling as form fields (the "render hooks"). `data/tools.yaml`, `data/style.yaml` and `data/analytics.yaml` are read as data.
-3. **Deciding what exists.** `partials/sections.html` lists the sections that have content. Both the menu and the home page are drawn from that list. Projects are sorted by Order (a project with no Order goes last) and laid out by how many there are (section 5).
-4. **Pages.** Hugo writes one HTML file per page: home page, one page per project, the Gallery page and one page per gallery image, an unlinked All projects page, and a 404 page. Education entries feed the home page and get no pages of their own.
+3. **Deciding what exists.** `partials/sections.html` lists the sections that have content. Both the menu and the home page are drawn from that list. Artifacts are grouped by Presentation (case studies, features, notes), each group sorted by its own Order (an artifact with no Order goes last in its group), and laid out as in section 5.
+4. **Pages.** Hugo writes one HTML file per page: home page, one page per artifact, the Gallery page and one page per gallery image, an unlinked All work page, and a 404 page. Education entries feed the home page and get no pages of their own.
 5. **Images.** For every JPEG, PNG or WebP image the site uses (`partials/img.html`):
    - phone photos are turned upright using their orientation data;
    - copies are made in WebP format at 480, 800, 1200, 1600 and 2000 pixels wide (never wider than the original), at quality 80 with a high-quality resampling filter. A 2.6 MB PNG typically becomes about 50 KB at 1200 px;
@@ -132,7 +135,7 @@ Saves made in quick succession each start a run. Runs wait their turn rather tha
    - for sharing previews (links pasted into Slack, LinkedIn, Discord), a 1200 × 630 JPEG crop is made (`…-share.jpg`).
    GIF and SVG images are published unchanged. Processed images are cached between local builds, but not between GitHub builds, so each GitHub build redoes them (a few seconds).
 6. **Styles and fonts.** The two stylesheets are joined into one file, minified, and given a fingerprint (a code in the file name that changes whenever the styles change, so browsers never use an outdated copy). The theme's font files are copied as they are.
-7. **Page details.** Into each page's `<head>` go the title and description, the canonical address, sharing-preview tags, schema.org structured data (`Person` on the home page, `CreativeWork` on project pages), the AI-training opt-out tags (unless the student allowed training), a Search Console verification tag (if given), and the visitor-statistics script (only if the student chose a service).
+7. **Page details.** Into each page's `<head>` go the title and description, the canonical address, sharing-preview tags, schema.org structured data (`Person` on the home page, `CreativeWork` on artifact pages), the AI-training opt-out tags (unless the student allowed training), a Search Console verification tag (if given), and the visitor-statistics script (only if the student chose a service).
 8. **Site files.** `sitemap.xml` (for search engines) and `robots.txt` (AI-training opt-out and sitemap address) are written.
 9. **Minifying.** Unneeded spaces and line breaks are removed from the HTML to make pages smaller.
 10. **Output.** Everything goes into `public/`, which GitHub Actions publishes. Nothing is written back to the repository.
@@ -156,7 +159,7 @@ Alexander/                                  ← one repository per student (copi
 │
 ├── content/                              ── STUDENT CONTENT (portable Markdown) ──
 │   ├── _index.md                         Profile: name, expertise, email, linkedin, github, links, resume; body = About
-│   ├── projects/*.md                     one per project; body = description; each gets its own page
+│   ├── artifacts/*.md                    one per artifact (content/projects/ before 0.8.0); body = description; each gets its own page
 │   ├── gallery/*.md                      one per image; body = caption; each gets its own page
 │   ├── experience/*.md                   one per job; body = optional detail; no pages of their own
 │   └── education/*.md                    one per degree; body = optional detail; no pages of their own
@@ -181,9 +184,9 @@ Alexander/                                  ← one repository per student (copi
 │       ├── _default/_markup/render-image.html            images in Markdown → responsive image
 │       ├── _default/_markup/render-link.html             links in Markdown → repaired addresses
 │       ├── _default/_markup/render-heading.html          headings in Markdown: "Heading 1" → <h2>
-│       ├── index.html                    home page: projects, then sections
-│       ├── projects/single.html          a project's page, laid out by its kind
-│       ├── projects/list.html            All projects page, titled "Selected Work" (exists, not linked from the home page since 0.2.0)
+│       ├── index.html                    home page: Selected Work, then sections
+│       ├── artifacts/single.html         an artifact's page, laid out by its Presentation
+│       ├── artifacts/list.html           All work page, titled "Selected Work" (exists, not linked from the home page since 0.2.0)
 │       ├── gallery/list.html             Gallery page: square thumbnails with titles
 │       ├── gallery/single.html           one image, whole, with title and caption
 │       ├── robots.txt                    AI-training opt-out + sitemap address (published as /robots.txt)
@@ -192,15 +195,15 @@ Alexander/                                  ← one repository per student (copi
 │           ├── masthead.html             sticky header: name, menu, expertise
 │           ├── name-lines.html           splits the name into two even rows for the header
 │           ├── nav.html                  section menu (row on wide screens, Menu button on narrow)
-│           ├── project-card.html         image + title + caption card; wide cards show squarer images whole
-│           ├── project-sections.html     a project's Sections: picture and text rows, alternating sides; each opens in a dialog
+│           ├── artifact-card.html        image + title + caption card; wide cards show squarer images whole
+│           ├── artifact-sections.html    an artifact's Sections: picture and text rows, alternating sides; each opens in a dialog
 │           ├── img-full.html             address of an image's largest published copy (a Sections picture's link without script)
-│           ├── project-kind.html         a project's kind: case-study, project or brief
-│           ├── project-kind-label.html   its label: "Case study", "Project" or "Brief" (0.6.6)
-│           ├── project-groups.html       projects grouped by kind, in home-page order
+│           ├── presentation.html         an artifact's Presentation: case-study, feature or note (reads the pre-0.8.0 projectKind too)
+│           ├── presentation-label.html   its label: "Case study", "Feature" or "Note"
+│           ├── artifact-groups.html      artifacts grouped by Presentation, each in its own Order: the home-page order
 │           ├── gallery-items.html        gallery entries that have an image, in order
 │           ├── section-gallery.html      home-page Gallery section: chosen thumbnails + "See the full gallery" card
-│           ├── pager.html                previous / next links (project and gallery pages)
+│           ├── pager.html                previous / next links (artifact and gallery pages)
 │           ├── section-experience.html, section-education.html, section-tools.html, section-about.html, section-contact.html
 │           ├── experience-entries.html   experience entries that have content, in order
 │           ├── education-entries.html    education entries that have content, in order
@@ -241,21 +244,23 @@ The design reads these files and fields. A future theme can replace `themes/Alex
 | `resume` | file path | `files/…pdf`; Contact section button |
 | *body* | Markdown | The About section; empty = no About section |
 
-### `content/projects/<slug>.md` (Selected Work form, "Projects" until 0.6.5; one file per entry)
+### `content/artifacts/<slug>.md` (Artifacts form, 0.8.0; one file per artifact)
+
+Before 0.8.0: folder `content/projects/`, form "Selected Work" ("Projects" until 0.6.5), key `projectKind` with values `case-study`, `project`, `brief`. The templates still read all of these (`presentation.html`, `artifact-groups.html`, and a cascade in `hugo.toml` that gives `content/projects/` pages the artifact layouts), so a site keeps working between the template update and the content conversion. Pages CMS shows only the new form, so a site's content should be converted when its template is updated.
 
 | Field | Type | Notes |
 |---|---|---|
 | `title` | string, required | Card title, page title |
-| `projectKind` | `case-study`, `project` or `brief` | Form label "Kind"; default `project` (also when empty or unrecognised). Chooses the home-page card and the page layout (section 5), and the label shown with the title ("Case study", "Project", "Brief"; `partials/project-kind-label.html`, 0.6.6). Not `kind`: Hugo reserves that key |
+| `presentation` | `case-study`, `feature` or `note` | Form label "Presentation"; default `feature` (also when empty or unrecognised). Chooses the home-page card and the page layout (section 5), and the label shown with the title ("Case study", "Feature", "Note"; `partials/presentation-label.html`). Not `kind`: Hugo reserves that key |
 | `caption` | string | One line under the card image and page title |
-| `weight` | number | Order, 1 first. Layout by count: see section 5 |
+| `weight` | number | Order within the artifact's Presentation, 1 first. Layout by count: see section 5 |
 | `image` | path | `images/…`; 1800 × 1200 (3:2) recommended. On a wide card an image squarer than 1.4:1 is shown whole on a tinted band (0.6.3); 3:2 and wider are cropped to the frame |
 | `alt` | string | Alt text, for screen readers (form label "Alt text") |
-| `year`, `role` | string | Shown under the project page title |
-| `links` | list of `{label, url}` | Buttons on the project page; label defaults to "View project" |
-| `tags` | list of strings | Shown on the project page |
-| `sections` | list of `{heading, image, alt, text}` | After the description on the project page (`partials/project-sections.html`): picture beside text, picture left on the first row and swapping sides on each row, shrunk to fit the text's height whole (at least 14 rem), against the text side, its top level with the text's top; the heading sits above the text's column (0.6.7). Stacked, under 40rem of space: heading, then the picture whole, then text (0.6.7; before, picture first), with a darker rule between sections. Rows with only a picture or only text span the width and don't count toward the alternation. Headings join a case study's contents list. `text` is Markdown. A new project's form starts with seven entries holding only headings (Problem, My role, Research, Prototype, Iteration, Outcome, Reflection: `list.default` in `.pages.yml`); entries are folded and show their heading (`list.collapsible.summary`). Prose in front matter: less portable than the body (section 6) |
-| *body* | Markdown | The project description. Headings become the case-study contents list (three or more) |
+| `year`, `role` | string | Shown under the artifact page title |
+| `links` | list of `{label, url}` | Buttons on the artifact page; label defaults to "Open link" (0.8.0; "View project" before) |
+| `tags` | list of strings | Shown on the artifact page |
+| `sections` | list of `{heading, image, alt, text}` | After the description on the artifact page (`partials/artifact-sections.html`): picture beside text, picture left on the first row and swapping sides on each row, shrunk to fit the text's height whole (at least 14 rem), against the text side, its top level with the text's top; the heading sits above the text's column (0.6.7). Stacked, under 40rem of space: heading, then the picture whole, then text (0.6.7; before, picture first), with a darker rule between sections. Rows with only a picture or only text span the width and don't count toward the alternation. Headings join a case study's contents list. `text` is Markdown. A new project's form starts with seven entries holding only headings (Problem, My role, Research, Prototype, Iteration, Outcome, Reflection: `list.default` in `.pages.yml`); entries are folded and show their heading (`list.collapsible.summary`). Prose in front matter: less portable than the body (section 6) |
+| *body* | Markdown | The artifact's description. Headings become the case-study contents list (three or more) |
 
 ### `content/gallery/<slug>.md` (Gallery form; one file per image)
 
@@ -280,7 +285,7 @@ Entries without an image are left out of the Gallery page and the previous/next 
 | `location` | string | After the organization, e.g. "Columbus, OH" |
 | `dates` | string | At the right, e.g. "May–Aug 2026" |
 | `weight` | number | Order; 1 first |
-| `project` | path | A project file chosen from a dropdown (Pages CMS `reference` field): `content/projects/<slug>.md`. Shown as "Related project: <title>" linking to the project's page; omitted if no such project exists |
+| `artifact` | path | An artifact file chosen from a dropdown (Pages CMS `reference` field, label "Related work"): `content/artifacts/<slug>.md`. Shown as "Related work: <title>" linking to the artifact's page; omitted if no such artifact exists. Before 0.8.0 the key was `project` and the path `content/projects/<slug>.md`; both are still read, and an old path is also tried in `content/artifacts/` |
 | *body* | Markdown | Optional detail |
 
 Entries with neither `role` nor `organization` are skipped. Experience entries are not published as pages (the `[[cascade]]` in `hugo.toml`).
@@ -321,19 +326,19 @@ A list of `{tool, name, note}` (0.7.0; before, `{name, note}`). `tool` is a choi
 **Home page** (`index.html`), top to bottom:
 
 1. **Header** (`masthead.html`, sticky): name (the page's `<h1>`), section menu (`nav.html`), area of expertise. Wide screens (header 640 px and up): the name on two rows at the left, the menu at the right level with the top of the name, the expertise line across the full width below. Narrow screens: the name on one line, with the Menu button beside it.
-2. **Selected Work** ("Projects" until 0.6.5), under a visible "Selected Work" label, grouped by kind (`project-groups.html`), each kind in Order. Every card and brief line shows its kind before its title ("Case study", "Project", "Brief"; since 0.6.6, before which only case studies were marked); on small cards the label sits on its own line above the title:
+2. **Selected Work** (anchor `#selected-work` since 0.8.0, `#projects` before), under a visible "Selected Work" label: the student's artifacts grouped by Presentation (`artifact-groups.html`), each group in its own Order. Every card and note line shows its Presentation before its title ("Case study", "Feature", "Note"); on small cards the label sits on its own line above the title:
    - **Case studies**: each a wide card, at the top.
-   - **Projects**: with no case studies, laid out by how many there are:
+   - **Features**: with no case studies, laid out by how many there are:
 
-     | Projects | Layout | Row class |
+     | Features | Layout | Row class |
      |---|---|---|
-     | 1 | One wide project | none |
+     | 1 | One wide feature | none |
      | 2 | Two side by side (no wide feature) | `projects__row--2` |
      | 3 | One wide, then two side by side | `projects__row--2` |
      | 4 or more | One wide, then rows of three; a part-filled last row lines up from the left | `projects__row--3` |
 
-     After one or more case studies, all projects go in rows: two across for one or two projects, three across for more.
-   - **Briefs**: one line each (title, caption, year), in a list at the end of the section, each marked "Brief" (until 0.6.5 the list was headed "More projects" when cards came before it). The whole line is the link.
+     After one or more case studies, all features go in rows: two across for one or two features, three across for more.
+   - **Notes**: one line each (title, caption, year), in a list at the end of the section, each marked "Note" (`.notes`, `.note__…`; `.brief…` before 0.8.0). The whole line is the link.
 
    The template (`index.html`) decides which case applies and writes the row class; the CSS only says how many columns each class has. On narrow screens rows of three become one column (below about 480 px of projects area); pairs stay side by side down to about 350 px. Only the first wide card's image loads at once (`fetchpriority="high"`); with no wide card, the first two in the row do.
 3. **Gallery** (`section-gallery.html`): the images ticked "Show on home page", in Order, as many as are ticked (the first five if none is ticked), as square thumbnails with their titles under them, then a "See the full gallery →" tile linking to the Gallery page.
@@ -342,16 +347,16 @@ A list of `{tool, name, note}` (0.7.0; before, `{name, note}`). `tool` is a choi
 
 **One source of truth for sections.** `partials/sections.html` returns the list of sections that have content, in menu order: Selected Work, Gallery, Experience, Education, Tools, About, Contact, then LinkedIn and GitHub (outside links, not sections). `nav.html` draws a button for each; `index.html` draws a section for each. A menu button can therefore never point to an empty or missing section. The site is rebuilt on every save, so the menu always matches the content.
 
-**Project page** (`projects/single.html`), by kind. All three: header (name links home; menu links go to `home#section`), the kind label above the title (all three since 0.6.6), previous/next project in home-page order (case studies, projects, briefs), bottom block.
-- **Project** (since 0.6.1): title, year · role, caption and description in the outlined box (as a case study's); link buttons, tags; full image (uncropped); the Sections. No contents list or repeated title.
+**Artifact page** (`artifacts/single.html`), by Presentation. All three: header (name links home; menu links go to `home#section`), the Presentation label above the title, previous/next artifact in home-page order (case studies, features, notes), bottom block. CSS block names stay `.project` and `.study`; the modifier is the Presentation (`.project--feature`, `.project--note`).
+- **Feature** ("Project" before 0.8.0; this layout since 0.6.1): title, year · role, caption and description in the outlined box (as a case study's); link buttons, tags; full image (uncropped); the Sections. No contents list or repeated title.
 - **Case study** (one reading column, 40 rem, since 0.5.0): "Case study" label; title, caption and the description (set slightly larger), together in a box outlined in the accent colour; then the at-a-glance panel (role, year and tags in a row, link buttons, and a numbered contents list when the description's second-level headings and the Sections' headings number three or more); then the full image, if any; then the title again (when Sections are shown); then the Sections. Until 0.5.0 the panel sat in a 13 rem column at the left of the description, sticky on wide screens; changed at Garrison's request so the description follows the caption.
-- **Brief**: a narrower left-aligned column (44 rem), smaller title: title, year · role, caption, image, description, link buttons, tags. No outlined box and, since 0.6.1, no Sections.
+- **Note** ("Brief" before 0.8.0): a narrower left-aligned column (44 rem), smaller title: title, year · role, caption, image, description, link buttons, tags. No outlined box and, since 0.6.1, no Sections.
 
 **Gallery page** (`gallery/list.html`, at `/gallery/`): header (menu item "Gallery", which leads to the home-page section, marked as the current place), heading, optional intro text (body of `content/gallery/_index.md`, if one is added), square thumbnails, each with its title under it (two lines at most), in a grid that fits as many 10 rem columns as the width allows (two on a phone, six on a laptop). Each thumbnail links to its image page.
 
-**Gallery image page** (`gallery/single.html`): "← Gallery" link, the whole image (uncropped, at most 80% of the screen's height, centred on a tinted panel), title, caption, previous/next image (`pager.html`, shared with project pages), bottom block.
+**Gallery image page** (`gallery/single.html`): "← Gallery" link, the whole image (uncropped, at most 80% of the screen's height, centred on a tinted panel), title, caption, previous/next image (`pager.html`, shared with artifact pages), bottom block.
 
-**All projects page** (`projects/list.html`, titled "Selected Work" since 0.6.6): every project as a card, in home-page order. Since 0.2.0 the home page shows every project, so nothing links here; Hugo still builds it at `/projects/`.
+**All work page** (`artifacts/list.html`, titled "Selected Work"): every artifact as a card, in home-page order. Since 0.2.0 the home page shows every artifact, so nothing links here; Hugo still builds it at `/artifacts/` (`/projects/` before 0.8.0).
 
 **Every image** goes through `img.html`; every student-typed link goes through `url.html`, including images and links written inside Markdown (render hooks).
 
@@ -426,6 +431,9 @@ A reviewer found that the wide feature, directly under the name with no visible 
 
 **Project kinds: case study, project, brief** (0.5.0).
 Students' projects differ in depth: a capstone deserves a long account, a game-jam entry a line. One Kind field in the Projects form chooses both the home-page card and the page. Every field stays in one form, so switching kinds never loses text (Pages CMS drops keys a form doesn't define; its "block" field type would lose the other kinds' fields). Case studies come first and always wide, because they are the work a student most wants read; briefs come last as a list, so short work is present without taking a card's space. Case-study structure is prompted, not enforced: since 0.6.0 a new project's Sections start with seven suggested headings (Problem, My role, Research, Prototype, Iteration, Outcome, Reflection) that the student fills, renames, reorders or deletes, and the description's form hint asks for a short opening; three or more headings (in the description and the Sections) produce a contents list. Until 0.6.0 the description's hint suggested headings inside the description itself. This keeps one description field, portable Markdown, and the student's own judgement about what the story needs; the at-a-glance panel puts role, year, tags and links where a reviewer looks first. A brief links to a small page of its own rather than straight out, so every project has an address on the student's site. A heading set as "Heading 1" in the editor becomes `<h2>` (`render-heading.html`), keeping one `<h1>` per page. Set aside: separate fields for each part of a case study (firmer, but rigid and less portable); a second, medium-based choice (playable game, visual work, video); briefs linking directly to itch.io or GitHub.
+
+**Artifacts and Presentation** (0.8.0).
+The unit of Selected Work is now the **artifact**: anything a student made, from a sketch to a whole game. Its **Presentation** (case study, feature, note) decides how it is shown, and replaces Kind (case study, project, brief). Reasons: "Project" was both one of the kinds and what everyone called the unit; "Brief" means the assignment prompt to design students. The form says Artifacts and Presentation; visitors still see "Selected Work". Order counts within each Presentation, which matches the existing layout (each group was already sorted on its own) and how students think ("my best case study", "my third feature"). Stored keys, values and the folder were renamed too (`content/artifacts/`, `presentation`, `feature`, `note`, Experience `artifact`), so the files read the way the forms do. The templates still read the old names, so updating a site's template before converting its content breaks nothing. Tested on 18 Dec, before this change: a Pages CMS `block` field as the Presentation chooser (a form that changes with the choice). Switching block clears the old block's fields ("This clears the selected block and its fields"), and a saved switch removed a case study's Sections from the file, so Presentation stays a select field and every field stays in one form (Project doc `block-field-test-2026-12-18.md`). Set aside: "Work" as the unit (awkward as a count noun), "Brief" kept, and display-named Presentations (Spotlight, Card, Listing), which tie content to this theme's layout.
 
 **Cards with a "stretched link".**
 The title is the link; a CSS overlay makes the whole card clickable. Screen readers hear "Project Two", not the whole card read out as one long link.
@@ -545,7 +553,7 @@ Building at a subfolder address matters: it is how GitHub Pages serves student s
 ## 11. Known limitations and open questions
 
 - **Partly untested** (section 1): Safari, Firefox, real phones, and analytics with real accounts.
-- **The Experience form's project dropdown is awkward** (Pages CMS's own search box). It searches for the text already in it, so with a project chosen, clicking the arrow shows an empty or unopened list; deleting the text brings up every project. It saves correctly. It also sits at the bottom of the form. Options under discussion: move it up; a hint in its description; the multi-select style (chosen projects as removable tags, the search box always empty), possibly allowing two or three related projects; reporting it to Pages CMS.
+- **The Experience form's Related work dropdown is awkward** (Pages CMS's own search box). It searches for the text already in it, so with an artifact chosen, clicking the arrow shows an empty or unopened list; deleting the text brings up every project. It saves correctly. It also sits at the bottom of the form. Options under discussion: move it up; a hint in its description; the multi-select style (chosen projects as removable tags, the search box always empty), possibly allowing two or three related projects; reporting it to Pages CMS.
 - **Pages CMS rewrites files on save** (section 2): comments are deleted, so explanations belong in field descriptions in `.pages.yml`, not in content files.
 - **Header height:** 27% of a 1440 × 820 laptop screen since the name moved to two rows. Ways to reduce it: a slightly smaller name on wide screens, or a header that shrinks once the page scrolls (CSS only; Firefox lacks scroll-driven animation, so it would stay full size there).
 - **Very long names at tablet widths:** with a long two-row name (e.g. "Alexandria / Montgomery-Fitzgerald") at 700–900 px, the menu wraps into a narrow column of up to six lines beside it. Nothing overlaps or overflows.
@@ -555,8 +563,8 @@ Building at a subfolder address matters: it is how GitHub Pages serves student s
 - **Gallery thumbnails crop to squares**, so a panorama shows only its middle. A student can choose what is in the middle; a focal-point field would need one more form field.
 - **Rounded image corners (proposed 24 Nov, not built):** a checkbox in the Appearance form (`data/style.yaml`, written onto `<html>` like the palette) and one CSS rule would round cropped frames (cards, gallery thumbnails) and images shown at their own shape. Pictures shrunk to fit a box (side-by-side Sections, the section dialog, a squarer image on a wide card) would round the box, not the visible picture, unless they are re-sized so the image element is the picture (max inline/block size inside the box, pinned to the text side and top). Suggested defaults: off, one radius (about 0.5 rem). Waiting on a way to preview builds (section 9).
 - **Tool logos (0.7.0):** built (section 4, `data/tools.yaml`). 44 choices; 29 Simple Icons logos (16.38.1); from 0.7.1, 3 substitute logos drawn by Garrison (`adobe` for Photoshop and Illustrator, `maya`, `csharp`); 11 generic: 3ds Max, Ableton Live (removed from Simple Icons since early 2025), AI tools, Clip Studio Paint, disguise, Notch, Procreate, TouchDesigner, Traditional media, Twine, ZBrush. Other generic entries could get a logo the same way: an SVG in the format above and one line of the map. Each added tool is a template change copied into every site by hand. `dev/check_content.py` should compare the Tool list with the map and check every logo file exists (not yet written).
-- **Many projects:** every project appears on the home page, so a student with twelve projects gets four rows. A cap (e.g. show the first seven, link to All projects for the rest) is a one-line change if wanted.
-- **Number of case studies:** not limited. Each is a full-width card, so three or more push ordinary projects far down the page. A limit (e.g. the first two case studies wide, the rest shown as projects) is open.
+- **Many artifacts:** every artifact appears on the home page, so a student with twelve features gets four rows. A cap (e.g. show the first seven, link to All projects for the rest) is a one-line change if wanted.
+- **Number of case studies:** not limited. Each is a full-width card, so three or more push features far down the page. A limit (e.g. the first two case studies wide, the rest shown as projects) is open.
 - **Scripts covered:** Latin and Latin Extended only. Greek, Cyrillic or Vietnamese names would show in fallback fonts; add those subsets in `dev/build_fonts.py` if needed.
 - **Repository weight:** about 1 MB of font files (about 700 KB before 0.6.5) in every student repository (visitors download only what is used).
 - **Build time:** image processing adds a few seconds per build; Hugo's cache (`resources/_gen`) is not kept between GitHub builds.
@@ -694,6 +702,15 @@ Not built locally (no Hugo in the session). The student worksheet, Setup Instruc
 2. `data/tool_logos.yaml`: Photoshop and Illustrator → `adobe`; Maya → `maya`; C# → `csharp`.
 3. Version bumped to 0.7.1 (`theme.toml`, README prototype note and template-line example, this guide).
 No form changed, so the student worksheet needs no change. Not built locally (no Hugo in the session).
+
+18 December 2026 — version 0.8.0 (Artifacts and Presentation):
+1. Vocabulary: the unit of Selected Work is an **artifact**; its **Presentation** is Case study, Feature or Note (was Kind: Case study, Project, Brief). Decided by Garrison after a test of Pages CMS block fields (section 6).
+2. Content: folder `content/projects/` → `content/artifacts/`; key `projectKind` → `presentation`; values `project` → `feature`, `brief` → `note`; Experience key `project` → `artifact`, storing `content/artifacts/<slug>.md`. Addresses: `/projects/<slug>/` → `/artifacts/<slug>/`; home-page anchor `#projects` → `#selected-work`.
+3. `.pages.yml`: collection `artifacts`, labelled "Artifacts"; field "Presentation" (default Feature) with a new hint; Order hint: order within the Presentation; Sections, Description, link-text and Tools-note hints reworded; Experience "Related work" points to the artifacts collection. The Artifacts list in Pages CMS shows and sorts by Presentation.
+4. Templates: `projects/` → `artifacts/`; partials renamed (`artifact-groups`, `artifact-card`, `artifact-sections`, `presentation`, `presentation-label`); groups `studies`, `features`, `notes`. Old keys, values, folder and Experience paths still read; a `hugo.toml` cascade gives `content/projects/` pages the artifact layouts. "Related project:" → "Related work:"; default link text "View project" → "Open link".
+5. CSS: `.brief…` → `.note…`, `.briefs…` → `.notes…`, `.project--brief` → `.project--note`; comments. Block names `.project`, `.projects`, `.card`, `.study` unchanged.
+6. README and this guide updated; version 0.8.0 (`theme.toml`, README, this guide).
+Not built locally (no Hugo in the session); `.pages.yml` parses. Existing sites need their content converted (`content/projects/` renamed, `projectKind` values rewritten, Experience links re-pointed) when the template files are copied in.
 
 ---
 

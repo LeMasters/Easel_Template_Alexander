@@ -27,9 +27,9 @@
      5. Skip link ........... baseof.html
      6. Header .............. partials/masthead.html
      7. Section menu ........ partials/nav.html
-     8. Projects ............ index.html, partials/project-card.html
+     8. Selected Work ....... index.html, partials/artifact-card.html
      9. Experience, Education, Tools, About, Contact ... partials/section-*.html
-    10. Project page ........ projects/single.html
+    10. Artifact page ....... artifacts/single.html
     11. Gallery ............. partials/section-gallery.html, gallery/list.html, gallery/single.html
     12. Other pages ......... _default/single.html, _default/list.html, 404.html
     13. Buttons and pager ... partials/pager.html (previous / next)
@@ -515,8 +515,8 @@ a {
 }
 
 
-/* == 8. Projects (index.html, partials/project-card.html) =================== */
-/* Layout by number of projects (decided in index.html):
+/* == 8. Selected Work (index.html, partials/artifact-card.html) ============== */
+/* Layout by number of features when there is no case study (decided in index.html):
      1 → one wide;  2 → two side by side;  3 → wide + two;
      4 or more → wide + rows of three, filling from the left. */
 
@@ -590,7 +590,7 @@ a {
   block-size: min(50cqi, 58svh);
 }
 
-/* A wide card whose image is squarer than 1.4:1 (set in project-card.html): the
+/* A wide card whose image is squarer than 1.4:1 (set in artifact-card.html): the
    whole image, centred on the tinted placeholder band, instead of a crop. */
 .card__frame--whole img {
   object-fit: contain;
@@ -641,10 +641,10 @@ a {
   display: block;
 }
 
-/* A work's kind ("Case study", "Project", "Brief"; 0.6.6): before its title on
-   cards and brief lines, above it on its own page. */
+/* An artifact's Presentation ("Case study", "Feature", "Note"; 0.8.0): before its
+   title on cards and note lines, above it on its own page. */
 .card__kind,
-.brief__kind,
+.note__kind,
 .project__kind {
   font-size: var(--text-xs);
   font-weight: var(--weight-bold);
@@ -654,7 +654,7 @@ a {
 }
 
 .card__kind,
-.brief__kind {
+.note__kind {
   margin-inline-end: 0.6em;
 }
 
@@ -663,21 +663,21 @@ a {
   margin-block-start: var(--space-l);
 }
 
-/* Briefs: one line each, at the end of the section. The title link's ::after
+/* Notes: one line each, at the end of the section. The title link's ::after
    covers the whole row, as on the cards.
    Wide: title and caption at the left, year at the right. */
-.briefs {
+.notes {
   margin-block-start: var(--space-l);
 }
 
-.briefs__list {
+.notes__list {
   list-style: none;
   margin: 0;
   padding: 0;
   border-block-start: 1px solid var(--color-rule);
 }
 
-.brief {
+.note {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -686,52 +686,52 @@ a {
   border-block-end: 1px solid var(--color-rule);
 }
 
-.brief__link {
+.note__link {
   font-family: var(--font-title);
   font-weight: var(--weight-bold);
   text-decoration: none;
 }
 
-.brief__link::after {
+.note__link::after {
   content: "";
   position: absolute;
   inset: 0;
 }
 
-.brief__sub {
+.note__sub {
   grid-column: 1;
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 
-.brief__year {
+.note__year {
   grid-area: 1 / 2;
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 
 @media (hover: hover) {
-  .brief:hover .brief__link {
+  .note:hover .note__link {
     color: var(--color-accent);
   }
 }
 
 @supports selector(:has(*)) {
-  .brief__link:focus-visible {
+  .note__link:focus-visible {
     outline: none;
   }
 
-  .brief:has(.brief__link:focus-visible) {
+  .note:has(.note__link:focus-visible) {
     outline: 3px solid var(--color-accent);
     outline-offset: 2px;
   }
 }
 
 
-/* Rows of smaller projects (index.html decides how many share a row):
-     .projects__row--2   two side by side (2 or 3 projects in all)
+/* Rows of smaller cards (index.html decides how many share a row):
+     .projects__row--2   two side by side (2 or 3 features in all)
      .projects__row--3   three side by side (4 or more); further rows fill
-                         from the left, so a fifth project sits under the first
+                         from the left, so a fifth card sits under the first
    Narrow: one column. Fallback: without container queries, one column always. */
 .projects__row {
   display: grid;
@@ -816,7 +816,7 @@ a {
   margin: 0 0 0.5em;
 }
 
-/* Experience: organization link and related-project link. */
+/* Experience: organization link and related-work link. */
 .entry__sub a,
 .entry__related a {
   color: var(--color-accent);
@@ -894,7 +894,7 @@ a {
 }
 
 
-/* == 10. Project page (projects/single.html) ================================ */
+/* == 10. Artifact page (artifacts/single.html) =============================== */
 
 .project {
   padding-block: var(--space-l) var(--space-2xl);
@@ -1099,13 +1099,13 @@ a {
   font-size: var(--text-md);
 }
 
-/* Brief: a narrower column (left-aligned, like the rest of the site), smaller
+/* Note: a narrower column (left-aligned, like the rest of the site), smaller
    title and image. */
-.project--brief article {
+.project--note article {
   max-inline-size: 44rem;
 }
 
-.project--brief .project__title {
+.project--note .project__title {
   font-size: var(--title-xs);
 }
 

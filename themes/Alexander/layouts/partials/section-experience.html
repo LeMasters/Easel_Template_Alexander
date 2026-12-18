@@ -3,10 +3,12 @@
   laid out like Education: role, organization · location, dates at the right, optional detail.
   - website: the organization's website; the organization's name links to it.
              (Not "url": Hugo reserves that key for a page's own address.)
-  - project: chosen in Pages CMS from a dropdown of the student's projects, which stores
-             the project's file path (content/projects/x.md). Shown as a link to that
-             project's page. If the project has since been renamed or deleted, nothing
-             is shown (no broken link).
+  - artifact: chosen in Pages CMS ("Related work") from a dropdown of the student's
+             artifacts, which stores the artifact's file path (content/artifacts/x.md).
+             Shown as a link to that artifact's page. If the artifact has since been
+             renamed or deleted, nothing is shown (no broken link).
+             Before 0.8.0 the key was "project" and the path content/projects/x.md;
+             both are still read, and an old path is also tried in content/artifacts/.
 */ -}}
 <section id="experience" class="wrap section" aria-labelledby="experience-h">
   <h2 id="experience-h" class="section__title">Experience</h2>
@@ -14,8 +16,12 @@
     {{- range partial "experience-entries.html" . }}
     {{- $p := . -}}
     {{- $related := false -}}
-    {{- with trim (string $p.Params.project) " " -}}
-      {{- $related = site.GetPage (strings.TrimSuffix ".md" (strings.TrimPrefix "content/" .)) -}}
+    {{- with trim (string ($p.Params.artifact | default $p.Params.project)) " " -}}
+      {{- $path := strings.TrimSuffix ".md" (strings.TrimPrefix "content/" .) -}}
+      {{- $related = site.GetPage $path -}}
+      {{- if and (not $related) (hasPrefix $path "projects/") -}}
+        {{- $related = site.GetPage (replace $path "projects/" "artifacts/" 1) -}}
+      {{- end -}}
     {{- end }}
     <li class="entry">
       <div class="entry__main">
@@ -31,7 +37,7 @@
         {{- with $p.Params.location }}{{ $parts = $parts | append (. | htmlEscape) }}{{ end -}}
         {{- with $parts }}<p class="entry__sub">{{ delimit . " · " | safeHTML }}</p>{{ end }}
         {{- with $p.Content }}<div class="entry__body">{{ . }}</div>{{ end }}
-        {{- with $related }}<p class="entry__related">Related project: <a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}
+        {{- with $related }}<p class="entry__related">Related work: <a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}
       </div>
       {{- with $p.Params.dates }}<p class="entry__date">{{ . }}</p>{{ end }}
     </li>

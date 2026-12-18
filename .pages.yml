@@ -4,13 +4,16 @@
 # Eight forms:
 #   Profile     content/_index.md        name, expertise, email, LinkedIn, GitHub, links, résumé,
 #                                        body = About
-#   Selected Work  content/projects/*.md  one file per entry (case study, project or brief);
-#                                        body = description. Labelled "Projects" until 0.6.6;
-#                                        the folder and field names are unchanged
+#   Artifacts   content/artifacts/*.md   one file per artifact; its Presentation (case study,
+#                                        feature or note) decides how it is shown;
+#                                        body = description. Shown on the site under
+#                                        "Selected Work". Before 0.8.0: content/projects/,
+#                                        key projectKind (case-study, project, brief)
 #   Gallery     content/gallery/*.md     one file per image; body = caption;
 #                                        home = show on the home page
 #   Experience  content/experience/*.md  one file per job; body = optional detail;
-#                                        project = dropdown of the Selected Work entries
+#                                        artifact = dropdown of the artifacts ("project"
+#                                        before 0.8.0)
 #   Education   content/education/*.md   one file per degree; body = optional detail
 #   Tools       data/tools.yaml          a list: tool name + optional note
 #   Appearance  data/style.yaml          colour scheme; typeface for text and for titles
@@ -79,16 +82,16 @@ content:
             label: Address
             type: string
 
-  - name: projects
-    label: Selected Work
+  - name: artifacts
+    label: Artifacts
     type: collection
-    path: content/projects
+    path: content/artifacts
     format: yaml-frontmatter
     filename: "{primary}.md"
     view:
       primary: title
-      fields: [title, weight, year]
-      sort: [weight, title]
+      fields: [title, presentation, weight, year]
+      sort: [presentation, weight, title]
       default:
         sort: weight
         order: asc
@@ -97,19 +100,19 @@ content:
         label: Title
         type: string
         required: true
-      - name: projectKind
-        label: Kind
+      - name: presentation
+        label: Presentation
         type: select
-        default: project
-        description: "Case study: your fullest work, told as a story. A full-width card at the top of Selected Work and a long page. Project: a standard card and page. Brief: one line in a list at the end of Selected Work and a short page. The kind is shown as a small label before the title. You can change it at any time without losing anything."
+        default: feature
+        description: "How this artifact is shown. Case study: your fullest work, told as a story; a full-width card at the top of Selected Work and a long page. Feature: a standard card and page. Note: one line in a list at the end of Selected Work and a short page. Shown as a small label before the title. You can change it at any time without losing anything."
         options:
           values:
             - name: case-study
               label: Case study
-            - name: project
-              label: Project
-            - name: brief
-              label: Brief
+            - name: feature
+              label: Feature
+            - name: note
+              label: Note
       - name: caption
         label: Caption
         type: string
@@ -117,7 +120,7 @@ content:
       - name: body
         label: Description
         type: rich-text
-        description: "The text of its own page. For a case study, keep this to a short opening and tell the story in Sections, below. For a brief, two or three sentences are enough."
+        description: "The text of its own page. For a case study, keep this to a short opening and tell the story in Sections, below. For a note, two or three sentences are enough."
       - name: image
         label: Image
         type: image
@@ -143,7 +146,7 @@ content:
           - name: label
             label: Link text
             type: string
-            description: e.g. "Play it on itch.io". Defaults to "View project".
+            description: e.g. "Play it on itch.io". Defaults to "Open link".
           - name: url
             label: Address
             type: string
@@ -166,7 +169,7 @@ content:
             - heading: Iteration
             - heading: Outcome
             - heading: Reflection
-        description: "Each section is a picture beside a block of text, shown after the description; the picture swaps sides with every section, and on phones they stack. A new entry starts with seven suggested headings. Fill in the ones that fit, in any order (drag to reorder); rename, repeat or delete them. A section with neither a picture nor text doesn't appear. Case studies and projects only: a brief's page doesn't show Sections."
+        description: "Each section is a picture beside a block of text, shown after the description; the picture swaps sides with every section, and on phones they stack. A new entry starts with seven suggested headings. Fill in the ones that fit, in any order (drag to reorder); rename, repeat or delete them. A section with neither a picture nor text doesn't appear. Case studies and features only: a note's page doesn't show Sections."
         fields:
           - name: heading
             label: Heading
@@ -189,7 +192,7 @@ content:
       - name: weight
         label: Order
         type: number
-        description: 1 appears first (the wide feature, unless you have exactly two projects); the rest follow in rows, in this order.
+        description: "Order within this artifact's Presentation: 1 comes first among your case studies, among your features, or among your notes. Selected Work always shows case studies first, then features, then notes."
 
   - name: gallery
     label: Gallery
@@ -277,12 +280,12 @@ content:
         label: What you did (optional)
         type: rich-text
         description: One to three sentences, ideally with a result you can point to.
-      - name: project
+      - name: artifact
         label: Related work (optional)
         type: reference
-        description: Choose an entry from your Selected Work to link to it from this job.
+        description: Choose one of your artifacts to link to it from this job.
         options:
-          collection: projects
+          collection: artifacts
           label: "{title}"
           search: title
 
@@ -384,7 +387,7 @@ content:
       - name: note
         label: Note (optional)
         type: string
-        description: 'General only: how long, how much, or what kind of work, e.g. "C#; three years" or "used on two team projects". For Traditional media, name the media: "pen and ink, coloured pencil, acrylic on canvas". Shown under the tool on your home page. Leave out anything about one project; that belongs in the project''s own Sections.'
+        description: 'General only: how long, how much, or what kind of work, e.g. "C#; three years" or "used on two team projects". For Traditional media, name the media: "pen and ink, coloured pencil, acrylic on canvas". Shown under the tool on your home page. Leave out anything about one artifact; that belongs in that artifact''s own Sections.'
 
   - name: style
     label: Appearance

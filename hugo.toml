@@ -43,11 +43,18 @@ enableRobotsTXT = true
   [cascade.target]
     path = "{/experience,/experience/**,/education,/education/**}"
 
-# The All projects page (/projects/) is not linked from the home page, which shows
-# every project; keep it out of the sitemap so search engines see one list, not two.
+# The All work page (/artifacts/) is not linked from the home page, which shows
+# every artifact; keep it out of the sitemap so search engines see one list, not two.
 [[cascade]]
   [cascade.sitemap]
     disable = true
   [cascade.target]
     kind = "section"
-    path = "/projects"
+    path = "{/artifacts,/projects}"
+
+# Before 0.8.0, artifacts lived in content/projects/. Until a site's folder is renamed
+# to content/artifacts/, give those pages the artifact layouts.
+[[cascade]]
+  type = "artifacts"
+  [cascade.target]
+    path = "{/projects,/projects/**}"

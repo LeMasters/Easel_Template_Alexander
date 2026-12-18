@@ -1,0 +1,16 @@
+{{- /*
+  An artifact's Presentation (0.8.0), from the Presentation field of the Artifacts
+  form (front-matter key "presentation"):
+    "case-study"  full-width card on the home page; long page with an
+                  at-a-glance panel and a contents list
+    "feature"     standard card and page (also when the field is empty or unrecognised)
+    "note"        one line in a list on the home page; short page
+  Before 0.8.0 the key was "projectKind" and the values "case-study", "project" and
+  "brief". Those are still read, so a site whose content has not been converted yet
+  keeps working: project → feature, brief → note.
+  Usage: {{ $p := partial "presentation.html" $page }}
+*/ -}}
+{{- $v := lower (string (.Params.presentation | default .Params.projectKind | default "")) -}}
+{{- $v = index (dict "project" "feature" "brief" "note") $v | default $v -}}
+{{- if not (in (slice "case-study" "feature" "note") $v) }}{{ $v = "feature" }}{{ end -}}
+{{- return $v -}}

@@ -4,19 +4,21 @@
   section with no content is never drawn.
 
   Returns a slice of dicts, in menu order:
-    id       anchor on the home page (#projects) — empty for the others
+    id       anchor on the home page (#selected-work) — empty for the others
     label    menu text
     page     for pages of their own (none at present; nav.html still supports it)
     url      for outside links (LinkedIn, GitHub)
+    key      for index.html, where the id has a hyphen (Selected Work: "work")
 
   Usage: {{ $sections := partialCached "sections.html" . "sections" }}
 */ -}}
 {{- $home := site.Home -}}
 {{- $out := slice -}}
 
-{{- /* Selected Work ("Projects" until 0.6.5): any file in content/projects. */ -}}
-{{- if where site.RegularPages "Section" "projects" -}}
-  {{- $out = $out | append (dict "id" "projects" "label" "Selected Work") -}}
+{{- /* Selected Work: any artifact (content/artifacts; content/projects before 0.8.0).
+       Id "selected-work" (the anchor; "projects" before 0.8.0), key "work" in index.html. */ -}}
+{{- if (partialCached "artifact-groups.html" . "artifact-groups").all -}}
+  {{- $out = $out | append (dict "id" "selected-work" "key" "work" "label" "Selected Work") -}}
 {{- end -}}
 
 {{- /* Gallery: a home-page section (which links on to the full Gallery page), listed
