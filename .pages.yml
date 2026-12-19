@@ -188,7 +188,7 @@ content:
           - name: text
             label: Text
             type: text
-            description: "A paragraph or two. Leave a blank line between paragraphs; **bold** and [links](https://example.com) work."
+            description: "A paragraph or two. Leave a blank line between paragraphs; `**bold**` and `[links](https://example.com)` work."
       - name: weight
         label: Order
         type: number

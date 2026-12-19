@@ -4,7 +4,7 @@ A plain, fast portfolio site. You edit it in **Pages CMS**; **GitHub** builds it
 
 You never need to install anything or touch code. Everything you write is kept in ordinary text files that you own and can take to any other site.
 
-> **Prototype, version 0.8.0 (December 2026).** This is a bare starter for review by Miami faculty and a few students: it holds no content yet, so a new copy shows only "Your Name" until you fill in the forms. Comments and problems to Garrison LeMasters (ETBD).
+> **Prototype, version 0.8.1 (December 2026).** This is a bare starter for review by Miami faculty and a few students: it holds no content yet, so a new copy shows only "Your Name" until you fill in the forms. Comments and problems to Garrison LeMasters (ETBD).
 
 ## Starting a new site from this template
 
@@ -13,7 +13,7 @@ You need a free GitHub account. Allow about fifteen minutes.
 1. On this repository's GitHub page, choose **Use this template → Create a new repository**. Give it a name (it becomes part of your address), make it **Public**, and create it.
 2. In the new repository, open **Settings → Pages** and set **Source** to **GitHub Actions**. Ignore the suggested workflows.
 3. Open the **Actions** tab. The first run, made when the repository was created, will have failed with a red ✗ because Pages wasn't on yet. Open it and choose **Re-run all jobs**. When it turns green, your site is at the address shown under **Settings → Pages**.
-4. Go to [app.pagescms.org](https://app.pagescms.org) and sign in with GitHub. If your repository isn't listed, give Pages CMS access to it: on GitHub, open **Settings → Applications → Installed GitHub Apps → Pages CMS → Configure**, add the repository under **Repository access**, and save. Then reload Pages CMS.
+4. Go to [app.pagescms.org](https://app.pagescms.org) and sign in with **GitHub** (Pages CMS also offers Google and email sign-in; use GitHub, because your repository is there). The first time, it asks you to confirm your name and email. If your repository isn't listed, give Pages CMS access to it: on GitHub, open **Settings → Applications → Installed GitHub Apps → Pages CMS → Configure**, add the repository under **Repository access**, and save. Then reload Pages CMS.
 5. Open your repository in Pages CMS and start with **Profile**: replace "Your Name" and save.
 
 Don't download the files and upload them to a new repository by hand: GitHub's uploader silently skips the files whose names start with a dot (`.pages.yml`, `.github/…`), and the site then neither builds nor shows any forms.
@@ -34,6 +34,10 @@ Open [app.pagescms.org](https://app.pagescms.org), choose this repository, and u
 | **Analytics** | Visitor statistics (a service, GoatCounter or Cloudflare, and its code); whether AI companies may train on your site (off unless you turn it on); an optional Google Search Console code | (no visitor statistics; AI training stays refused) |
 
 Each save publishes the site again within a minute or two. The menu at the top lists only the sections that have something in them.
+
+**Only Save publishes.** If you leave a form without saving, Pages CMS keeps your changes as a draft in this browser only (listed under **Drafts** on its Overview page); nobody else sees them and the site doesn't change until you save.
+
+**Pages CMS's free plan is all you need.** Ignore its **View plans** offers and the **Roles**, **Cloud storage**, **API & MCP** and **Billing** pages. Don't use its **Start a new site** button either: it makes a private repository, which GitHub Pages won't publish on a free account. Start from this template instead (above).
 
 **Don't see your change?** Wait two minutes, then refresh the page (on a Mac, Cmd-Shift-R; on Windows, Ctrl-F5). Browsers often show a copy of a page they saved earlier. If it still hasn't changed, open your repository on GitHub and look at the **Actions** tab: a red ✗ means the site didn't rebuild, and your previous site is still online.
 
@@ -124,7 +128,7 @@ Your site starts at `https://your-username.github.io/your-repository/`. You can 
 
 ### Which template made your site
 
-The small print at the very bottom of your home page ends with the template's name and version, e.g. "Template: Alexander 0.8.0". It tells your instructors which version of the template your site was made from. It changes only if the template files in `themes/Alexander/` are updated.
+The small print at the very bottom of your home page ends with the template's name and version, e.g. "Template: Alexander 0.8.1". It tells your instructors which version of the template your site was made from. It changes only if the template files in `themes/Alexander/` are updated.
 
 ## Where your content lives
 

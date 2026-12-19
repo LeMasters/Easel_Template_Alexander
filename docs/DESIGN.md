@@ -1,6 +1,6 @@
 # Alexander — design and maintenance guide
 
-Version 0.8.0 · 18 December 2026 · Garrison LeMasters (ETBD, Miami University), with Claude
+Version 0.8.1 · 18 December 2026 · Garrison LeMasters (ETBD, Miami University), with Claude
 
 *In the starter template (`AlexanderTemplate`), the maintainer files this guide mentions, `CLAUDE.md` and the test scripts in `dev/`, are left out. They are kept in the maintainer's copy.*
 
@@ -59,6 +59,7 @@ Contents
 | Tool logos (0.7.0): Tool list and Other tool in the Tools form; each tool shown with its logo from `data/tool_logos.yaml`, or the generic icon; logos in the text colour, hidden from screen readers; old entries (name only) still shown | **Built on GitHub** (24 Nov) in all three persona repositories: builds green; live home pages show 0.7.0, logos for exact name matches (Figma, Blender, Unity, Perforce, Python) and the generic icon otherwise, 20 px, in the text colour, `aria-hidden`. Seen in Chrome on John Donne's site at 1440 px. Not yet tried in Pages CMS, Safari, Firefox or a phone |
 | Substitute logos (0.7.1): Adobe (Photoshop, Illustrator), Maya and C# logos drawn by Garrison replace the generic icon | **Not yet tested.** Added to Garrison's local copy on 25 Nov without a build (no Hugo in the session); the three SVGs were rendered and checked at 16 and 48 px on light and dark grounds before adding. Not yet on GitHub, in the persona sites or in a browser |
 | Artifacts and Presentation (0.8.0): `content/artifacts/`, `presentation` (case-study, feature, note), Experience `artifact`; old keys, values, folder and Experience paths still read; anchor `#selected-work` | **Not yet tested.** Edited in Garrison's local copy on 18 Dec without a build (no Hugo in the session); `.pages.yml` parses. Not yet on GitHub, in Pages CMS or in the persona sites |
+| Pages CMS 3 (3.4.1) with the 0.7.1 forms | **Checked in Pages CMS** (18 Dec, `portfolio_RobertHerrick` and `portfolio_JohnDonne`, nothing saved): forms load; a new Selected Work entry still gets the seven suggested headings, though the configuration editor warns "Property 'default' isn't valid and will be ignored" (section 11); Related work loads with its stored path; the Sections Text hint rendered its Markdown examples, fixed in 0.8.0 with backticks (tested on a scratch branch). The 0.8.0 forms themselves are not yet tested in Pages CMS |
 | Other browsers (Safari, Firefox), real phones | **Not yet tested** |
 
 **0.5.0 (21 Nov)** added project kinds, larger section labels, picture-and-text Sections and an eighth form, Analytics. **0.6.0 (22 Nov) closes this series**: the case-study page reworked in one column (outlined intro box, the title repeated before the Sections); Sections pictures shrunk whole to their text's height, rules between sections, and a click opening each section in a dialog; seven suggested section headings; forms reordered to follow the page; "Alt text" labels. Snapshot: `DrPhill-0.6.0.zip` (template with sample content). Carried forward: the Experience dropdown's position in the form and a workaround for its behaviour (section 11); the Analytics form and the suggested headings confirmed in Pages CMS; real phones, Safari and Firefox (the section dialog included); neutral sample content and the student-path rehearsal before the template goes to students. Open: whether to limit the number of case studies; a crop anchor for wide cards, in reserve since 0.6.3 (section 11).
@@ -71,7 +72,7 @@ Contents
 
 **0.7.0 (24 Nov)**: tool logos. The Tools form gets a **Tool** list of 44 tools, languages and media; the old name field becomes **Other tool**. Each tool on the home page shows its logo (29 from Simple Icons) or a plain generic icon, in the text colour. Entries saved before 0.7.0 keep working. Requested by Garrison; untested in a browser (section 1). **0.7.1 (25 Nov)**: Garrison's own substitute logos for Adobe (Photoshop and Illustrator), Maya and C# replace the generic icon for those four tools; untested (section 1).
 
-**0.8.0 (18 Dec)**: new vocabulary. Selected Work holds **artifacts**, each with a **Presentation**: Case study, Feature or Note (was Kind: Case study, Project, Brief). Folder, keys and values renamed (`content/artifacts/`, `presentation`, `feature`, `note`; Experience `artifact`); Order counts within each Presentation. Old names still read. Untested (section 1); existing sites need their content converted.
+**0.8.0 (18 Dec)**: new vocabulary. Selected Work holds **artifacts**, each with a **Presentation**: Case study, Feature or Note (was Kind: Case study, Project, Brief). Folder, keys and values renamed (`content/artifacts/`, `presentation`, `feature`, `note`; Experience `artifact`); Order counts within each Presentation. Old names still read. Untested (section 1); existing sites need their content converted. **0.8.1 (18 Dec)**: Pages CMS 3 notes; a form hint's Markdown put in backticks.
 
 **0.6.7 (24 Nov)**: case-study Sections rearranged. Side by side, each heading now sits above its text's column, so the picture's top lines up with the text's top rather than the heading's. Stacked (phones), the order is heading, picture, text (it was picture, heading, text), and the line between sections is drawn in the muted text colour so each section's start is easy to see. Raised by Garrison. Untested in a browser (section 1).
 
@@ -108,6 +109,7 @@ Hugo is a *static-site generator*: a program that reads a folder of text files a
 - Keys that have no field in `.pages.yml` are dropped. That is why every key has a field (section 4, "Rules"). Pages CMS can merge instead (`settings: content: merge: true`); not switched on.
 - An uploaded image is committed at once, under its original name, to `static/images/`, as its own commit ("Create static/images/… (via Pages CMS)").
 - The save becomes one commit to the `main` branch ("Update content/artifacts/… (via Pages CMS)"). That commit is the whole of what Pages CMS does. Every earlier version stays in the repository's history.
+- Pages CMS 3 (December 2026; 3.4.1 on 18 Dec) also keeps unsaved edits as a draft in the browser (Overview → Drafts); a draft changes nothing in the repository. Field descriptions in `.pages.yml` are rendered as Markdown (from 3.2.0), so a hint that shows Markdown syntax must put it in backticks.
 
 **2. In GitHub Actions (about a minute)**
 
@@ -553,7 +555,8 @@ Building at a subfolder address matters: it is how GitHub Pages serves student s
 ## 11. Known limitations and open questions
 
 - **Partly untested** (section 1): Safari, Firefox, real phones, and analytics with real accounts.
-- **The Experience form's Related work dropdown is awkward** (Pages CMS's own search box). It searches for the text already in it, so with an artifact chosen, clicking the arrow shows an empty or unopened list; deleting the text brings up every project. It saves correctly. It also sits at the bottom of the form. Options under discussion: move it up; a hint in its description; the multi-select style (chosen projects as removable tags, the search box always empty), possibly allowing two or three related projects; reporting it to Pages CMS.
+- **The Experience form's Related work dropdown was awkward** in Pages CMS 2 (its own search box); in Pages CMS 3 (18 Dec) it shows the chosen title with a × to clear it, which may settle this. Not yet tried by a student. As it was: It searches for the text already in it, so with an artifact chosen, clicking the arrow shows an empty or unopened list; deleting the text brings up every project. It saves correctly. It also sits at the bottom of the form. Options under discussion: move it up; a hint in its description; the multi-select style (chosen projects as removable tags, the search box always empty), possibly allowing two or three related projects; reporting it to Pages CMS.
+- **Suggested Section headings rely on `list.default`**, which Pages CMS 3's configuration editor marks "Property 'default' isn't valid and will be ignored" (18 Dec, 3.4.1). It is not ignored: new entries still start with the seven headings. A later Pages CMS release might enforce the warning; if the headings stop appearing, move the suggestion into the Sections hint.
 - **Pages CMS rewrites files on save** (section 2): comments are deleted, so explanations belong in field descriptions in `.pages.yml`, not in content files.
 - **Header height:** 27% of a 1440 × 820 laptop screen since the name moved to two rows. Ways to reduce it: a slightly smaller name on wide screens, or a header that shrinks once the page scrolls (CSS only; Firefox lacks scroll-driven animation, so it would stay full size there).
 - **Very long names at tablet widths:** with a long two-row name (e.g. "Alexandria / Montgomery-Fitzgerald") at 700–900 px, the menu wraps into a narrow column of up to six lines beside it. Nothing overlaps or overflows.
@@ -710,7 +713,13 @@ No form changed, so the student worksheet needs no change. Not built locally (no
 4. Templates: `projects/` → `artifacts/`; partials renamed (`artifact-groups`, `artifact-card`, `artifact-sections`, `presentation`, `presentation-label`); groups `studies`, `features`, `notes`. Old keys, values, folder and Experience paths still read; a `hugo.toml` cascade gives `content/projects/` pages the artifact layouts. "Related project:" → "Related work:"; default link text "View project" → "Open link".
 5. CSS: `.brief…` → `.note…`, `.briefs…` → `.notes…`, `.project--brief` → `.project--note`; comments. Block names `.project`, `.projects`, `.card`, `.study` unchanged.
 6. README and this guide updated; version 0.8.0 (`theme.toml`, README, this guide).
-Not built locally (no Hugo in the session); `.pages.yml` parses. Existing sites need their content converted (`content/projects/` renamed, `projectKind` values rewritten, Experience links re-pointed) when the template files are copied in.
+Not built locally (no Hugo in the session); `.pages.yml` parses. Existing sites need their content converted (`content/projects/` renamed, `projectKind` values rewritten, Experience links re-pointed) when the template files are copied in. Committed and pushed by Garrison as `2febc67` (18 Dec).
+
+18 December 2026 — version 0.8.1 (Pages CMS 3):
+1. Pages CMS 3 (a rewrite, 1 Dec; 3.4.1 on 18 Dec) renders Markdown in field descriptions (from 3.2.0), so the Sections "Text" hint showed real bold text and a link instead of the syntax. `.pages.yml`: the two examples wrapped in backticks. Tested in Pages CMS 3.4.1 on a scratch branch of `portfolio_RobertHerrick` (18 Dec; branch deleted): the examples show as code.
+2. README: Pages CMS 3 notes for students (sign in with GitHub; only Save publishes, unsaved changes are a browser draft; the free plan is enough; don't use "Start a new site", which makes a private repository).
+3. This guide: Pages CMS 3 in sections 1, 2 and 11 (forms checked on two persona sites; the `list.default` validator warning; the Related work dropdown).
+4. Version 0.8.1 (`theme.toml`, README, this guide). No layout or style changed: in a copy, swap in `.pages.yml`, `theme.toml`, README and this guide.
 
 ---
 
