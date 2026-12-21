@@ -1,5 +1,5 @@
 /* =============================================================================
-   Alexander — stylesheet
+   Alexander, a theme for Easel — stylesheet
    =============================================================================
 
    Plain CSS: no framework, no preprocessor, no requests to other sites.
@@ -87,7 +87,7 @@
   --text-card-sub-3: clamp(0.8rem, 0.6rem + 0.9cqi, 0.92rem); /* captions in rows of three (container units resolve where used) */
   --text-icon: 2rem;                                    /* the dialog's close button (×) */
   --title-xs: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);   /* gallery image title */
-  --title-sm: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);      /* project title, bottom-block name */
+  --title-sm: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);      /* artifact title, bottom-block name */
   --title-lg: clamp(2.1rem, 1.2rem + 4.2vw, 4.5rem);    /* the name in the header */
 
   --leading-none: 1;                /* the name in the header; icon buttons */
@@ -264,7 +264,7 @@ a {
   scroll-margin-block-start: calc(var(--space-s) - var(--space-xl));
 }
 
-/* Section labels (Projects, Gallery, Experience…), under a rule. */
+/* Section labels (Selected Work, Gallery, Experience…), under a rule. */
 .section__title {
   margin: 0 0 var(--space-m);
   padding-block-start: var(--space-xs);
@@ -596,7 +596,7 @@ a {
   object-fit: contain;
 }
 
-/* The three smaller projects: uniform 3:2 frames. */
+/* The smaller cards: uniform 3:2 frames. */
 .card--small .card__frame {
   aspect-ratio: 3 / 2;
 }
@@ -744,7 +744,7 @@ a {
   margin-block-start: var(--space-l);
 }
 
-/* Two side by side from about 350 px of projects area (most phones). */
+/* Two side by side from about 350 px of Selected Work area (most phones). */
 @container projects (min-width: 22rem) {
   .projects__row--2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1109,7 +1109,7 @@ a {
   font-size: var(--title-xs);
 }
 
-/* Sections (partials/project-sections.html): picture beside text, one row per
+/* Sections (partials/artifact-sections.html): picture beside text, one row per
    section, the picture swapping sides on each row and cropped to the text's
    height (below). Narrow (under 40rem of space): heading, then picture whole, then text. A row with only a picture or only text: one
    column; text keeps its reading width. */
@@ -1130,7 +1130,7 @@ a {
 
 /* A rule between sections that are shown: each section after another gets a line
    above it, centred in the space between. Empty sections are never written
-   (project-sections.html), so rules cannot stack. Stacked (narrow), the line is
+   (artifact-sections.html), so rules cannot stack. Stacked (narrow), the line is
    drawn in the muted text colour so a section's start is easy to see; side by
    side it goes back to the pale rule colour (below). */
 .sections__row + .sections__row {
@@ -1241,7 +1241,7 @@ a {
 }
 
 
-/* Opening a section (partials/project-sections.html): each picture is a link; the
+/* Opening a section (partials/artifact-sections.html): each picture is a link; the
    section opens in a <dialog>: heading large, picture whole, full text. The dialog
    has no padding of its own, so a click on it (outside .sections__dialog-body) is
    a click on the backdrop, which closes it (script in baseof.html). */
@@ -1481,7 +1481,7 @@ html:has(.sections__dialog[open]) {
 }
 
 
-/* == 12. Other pages (_default/*.html, projects/list.html, 404.html) ======== */
+/* == 12. Other pages (_default/*.html, artifacts/list.html, 404.html) ======== */
 
 .page {
   padding-block: var(--space-l) var(--space-2xl);
@@ -1500,7 +1500,7 @@ html:has(.sections__dialog[open]) {
 
 
 /* == 13. Buttons and pager (partials/pager.html) =========================== */
-/* Project links, résumé. */
+/* Artifact links, résumé. */
 
 .button {
   display: inline-block;
@@ -1517,7 +1517,7 @@ html:has(.sections__dialog[open]) {
   color: var(--color-bg);
 }
 
-/* Previous / next, at the foot of project and gallery pages. */
+/* Previous / next, at the foot of artifact and gallery pages. */
 .pager {
   display: flex;
   flex-wrap: wrap;

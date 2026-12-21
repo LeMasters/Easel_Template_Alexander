@@ -1,10 +1,14 @@
-# Alexander — design and maintenance guide
+> **Caveat lector:** Mostly written by Claude AI.
 
-Version 0.8.1 · 18 December 2026 · Garrison LeMasters (ETBD, Miami University), with Claude
+# Easel and the Alexander theme — design and maintenance guide
 
-*In the starter template (`AlexanderTemplate`), the maintainer files this guide mentions, `CLAUDE.md` and the test scripts in `dev/`, are left out. They are kept in the maintainer's copy.*
+Version 0.8.2 · 21 December 2026 · Garrison LeMasters (ETBD, Miami University), with Claude
 
-Alexander is a Hugo theme and site template for the portfolios of undergraduates in Miami's Department of Emerging Technology in Business and Design: ETBD and Games + Simulation majors. Students edit through Pages CMS; GitHub Actions builds with Hugo; GitHub Pages publishes. This guide records how it works, why it is built this way, what has and has not been tested, and how to change it.
+*In the starter template, the maintainer files this guide mentions, `CLAUDE.md` and the test scripts in `dev/`, are left out. They are kept in the maintainer's copy.*
+
+**Easel** is the portfolio system for undergraduates in Miami's Department of Emerging Technology in Business and Design (ETBD and Games + Simulation majors): a site template, the Pages CMS forms, and the build and publishing steps. **Alexander** is its first theme, the design. **Artifacts** are the pieces of work a student puts on it. Students edit through Pages CMS; GitHub Actions builds with Hugo; GitHub Pages publishes. This guide records how it works, why it is built this way, what has and has not been tested, and how to change it.
+
+*Words.* The name Easel dates from 0.8.2, and artifact and Presentation from 0.8.0. The dated entries in sections 1, 6 and 12 keep the words in use when they were written: "Alexander" there often means the whole system, "project" an artifact, "kind" a Presentation, and "brief" a note. CSS class names (`.project`, `.projects`, `.card__kind`) are also unchanged; they never appear on the page or in a form.
 
 Contents
 
@@ -58,7 +62,7 @@ Contents
 | Sections layout (0.6.7): side by side, the heading above the text's column and the picture's top level with the text's top; stacked, heading, then picture, then text; the rule between sections in the muted text colour when stacked | **Not yet tested.** Edited in Garrison's local copy on 24 Nov without a build (Hugo was not available to the session: `device_bash` cannot run his Mac's programs and the Hugo download is blocked there); checked by reading only. Committed and pushed by Garrison (`35b85e5`, then `3cbb3e2` with the version bump). **Built on GitHub** (24 Nov) in all three persona repositories: builds green, live home page shows the 0.6.7 line. Layout **checked in Chrome** on John Donne's live *Workshop of the World* (24 Nov): at 1440 px every two-column row has picture and text tops level and the heading 47 px above; at 500 px each section stacks heading, picture, text, with the darker rule; no sideways scrolling. Not yet on a real phone, Safari or Firefox |
 | Tool logos (0.7.0): Tool list and Other tool in the Tools form; each tool shown with its logo from `data/tool_logos.yaml`, or the generic icon; logos in the text colour, hidden from screen readers; old entries (name only) still shown | **Built on GitHub** (24 Nov) in all three persona repositories: builds green; live home pages show 0.7.0, logos for exact name matches (Figma, Blender, Unity, Perforce, Python) and the generic icon otherwise, 20 px, in the text colour, `aria-hidden`. Seen in Chrome on John Donne's site at 1440 px. Not yet tried in Pages CMS, Safari, Firefox or a phone |
 | Substitute logos (0.7.1): Adobe (Photoshop, Illustrator), Maya and C# logos drawn by Garrison replace the generic icon | **Not yet tested.** Added to Garrison's local copy on 25 Nov without a build (no Hugo in the session); the three SVGs were rendered and checked at 16 and 48 px on light and dark grounds before adding. Not yet on GitHub, in the persona sites or in a browser |
-| Artifacts and Presentation (0.8.0): `content/artifacts/`, `presentation` (case-study, feature, note), Experience `artifact`; old keys, values, folder and Experience paths still read; anchor `#selected-work` | **Not yet tested.** Edited in Garrison's local copy on 18 Dec without a build (no Hugo in the session); `.pages.yml` parses. Not yet on GitHub, in Pages CMS or in the persona sites |
+| Artifacts and Presentation (0.8.0): `content/artifacts/`, `presentation` (case-study, feature, note), Experience `artifact`; old keys, values, folder and Experience paths still read; anchor `#selected-work` | **Tested locally** (21 Dec, Hugo 0.147.0 at a subfolder address): the empty starter and all three persona sites' content build without warnings; labels, `/artifacts/` addresses and Related work links correct; John Donne's site also built with its content unconverted, and the old names still read; `dev/check_content.py`, `check_palettes.py` and a copy of `check_site.py` updated for the new addresses pass (console errors aside: the test machine blocked GoatCounter); looked at in Chrome at 1440 and 390 px. **Not yet tested**: a GitHub build, the forms in Pages CMS, Safari, Firefox, real phones |
 | Pages CMS 3 (3.4.1) with the 0.7.1 forms | **Checked in Pages CMS** (18 Dec, `portfolio_RobertHerrick` and `portfolio_JohnDonne`, nothing saved): forms load; a new Selected Work entry still gets the seven suggested headings, though the configuration editor warns "Property 'default' isn't valid and will be ignored" (section 11); Related work loads with its stored path; the Sections Text hint rendered its Markdown examples, fixed in 0.8.0 with backticks (tested on a scratch branch). The 0.8.0 forms themselves are not yet tested in Pages CMS |
 | Other browsers (Safari, Firefox), real phones | **Not yet tested** |
 
@@ -73,6 +77,8 @@ Contents
 **0.7.0 (24 Nov)**: tool logos. The Tools form gets a **Tool** list of 44 tools, languages and media; the old name field becomes **Other tool**. Each tool on the home page shows its logo (29 from Simple Icons) or a plain generic icon, in the text colour. Entries saved before 0.7.0 keep working. Requested by Garrison; untested in a browser (section 1). **0.7.1 (25 Nov)**: Garrison's own substitute logos for Adobe (Photoshop and Illustrator), Maya and C# replace the generic icon for those four tools; untested (section 1).
 
 **0.8.0 (18 Dec)**: new vocabulary. Selected Work holds **artifacts**, each with a **Presentation**: Case study, Feature or Note (was Kind: Case study, Project, Brief). Folder, keys and values renamed (`content/artifacts/`, `presentation`, `feature`, `note`; Experience `artifact`); Order counts within each Presentation. Old names still read. Untested (section 1); existing sites need their content converted. **0.8.1 (18 Dec)**: Pages CMS 3 notes; a form hint's Markdown put in backticks.
+
+**0.8.2 (21 Dec)**: the system named **Easel**; Alexander is its first theme. README, comments and this guide only: no form, layout, style or stored name changed.
 
 **0.6.7 (24 Nov)**: case-study Sections rearranged. Side by side, each heading now sits above its text's column, so the picture's top lines up with the text's top rather than the heading's. Stacked (phones), the order is heading, picture, text (it was picture, heading, text), and the line between sections is drawn in the muted text colour so each section's start is easy to see. Raised by Garrison. Untested in a browser (section 1).
 
@@ -151,7 +157,7 @@ GitHub Pages lets browsers keep a copy of each page for up to ten minutes. Someo
 ## 3. File map
 
 ```
-Alexander/                                  ← one repository per student (copied from the template)
+Easel site/                                 ← one repository per student (copied from the template)
 ├── README.md                             student-facing: how to edit, where content lives
 ├── CLAUDE.md                             instructions for Claude when maintaining the theme
 ├── hugo.toml                             site settings, image mounts, experience/education cascade
@@ -261,7 +267,7 @@ Before 0.8.0: folder `content/projects/`, form "Selected Work" ("Projects" until
 | `year`, `role` | string | Shown under the artifact page title |
 | `links` | list of `{label, url}` | Buttons on the artifact page; label defaults to "Open link" (0.8.0; "View project" before) |
 | `tags` | list of strings | Shown on the artifact page |
-| `sections` | list of `{heading, image, alt, text}` | After the description on the artifact page (`partials/artifact-sections.html`): picture beside text, picture left on the first row and swapping sides on each row, shrunk to fit the text's height whole (at least 14 rem), against the text side, its top level with the text's top; the heading sits above the text's column (0.6.7). Stacked, under 40rem of space: heading, then the picture whole, then text (0.6.7; before, picture first), with a darker rule between sections. Rows with only a picture or only text span the width and don't count toward the alternation. Headings join a case study's contents list. `text` is Markdown. A new project's form starts with seven entries holding only headings (Problem, My role, Research, Prototype, Iteration, Outcome, Reflection: `list.default` in `.pages.yml`); entries are folded and show their heading (`list.collapsible.summary`). Prose in front matter: less portable than the body (section 6) |
+| `sections` | list of `{heading, image, alt, text}` | After the description on the artifact page (`partials/artifact-sections.html`): picture beside text, picture left on the first row and swapping sides on each row, shrunk to fit the text's height whole (at least 14 rem), against the text side, its top level with the text's top; the heading sits above the text's column (0.6.7). Stacked, under 40rem of space: heading, then the picture whole, then text (0.6.7; before, picture first), with a darker rule between sections. Rows with only a picture or only text span the width and don't count toward the alternation. Headings join a case study's contents list. `text` is Markdown. A new artifact's form starts with seven entries holding only headings (Problem, My role, Research, Prototype, Iteration, Outcome, Reflection: `list.default` in `.pages.yml`); entries are folded and show their heading (`list.collapsible.summary`). Prose in front matter: less portable than the body (section 6) |
 | *body* | Markdown | The artifact's description. Headings become the case-study contents list (three or more) |
 
 ### `content/gallery/<slug>.md` (Gallery form; one file per image)
@@ -512,7 +518,7 @@ Also run `python3 -I dev/check_content.py` (configuration and content files pars
 
 Building at a subfolder address matters: it is how GitHub Pages serves student sites, and it catches paths with a leading slash.
 
-**What `dev/check_site.py` checks:** on the home, All projects and Gallery pages, and on one project page of each kind found on the home page, console errors; one `<h1>` and no skipped heading levels; alt text and dimensions on every image; no empty links (a link named by its image's alt text or an `aria-label` counts as named) or duplicate ids; keyboard order; and at phone, tablet and laptop sizes: header height, no sideways scrolling, feature caption above the fold, every menu jump landing just below the header, and the phone menu closing correctly.
+**What `dev/check_site.py` checks:** on the home, All work and Gallery pages, and on one artifact page of each Presentation found on the home page (the script itself still looks for the pre-0.8.0 `/projects/` addresses and needs updating), console errors; one `<h1>` and no skipped heading levels; alt text and dimensions on every image; no empty links (a link named by its image's alt text or an `aria-label` counts as named) or duplicate ids; keyboard order; and at phone, tablet and laptop sizes: header height, no sideways scrolling, feature caption above the fold, every menu jump landing just below the header, and the phone menu closing correctly.
 
 **Also checked by hand during development (19 Nov):** contrast ratios; every template class is styled and every styled class exists; every CSS custom property used is defined; empty-section builds (no Education, Tools, About or LinkedIn → no trace of them; nothing but a name → no menu); typeface pairings and an invalid value. For 0.2.0: builds with 1, 2, 3, 4, 5 and 7 projects, measuring each card's position and width at 1440 and 390 px. Gallery: thumbnail sizes and columns at 390 and 1440 px, portrait and panorama image pages fit the screen, previous/next order, menu item marked current, and a build with no gallery entries (no page, no menu item).
 
@@ -555,7 +561,7 @@ Building at a subfolder address matters: it is how GitHub Pages serves student s
 ## 11. Known limitations and open questions
 
 - **Partly untested** (section 1): Safari, Firefox, real phones, and analytics with real accounts.
-- **The Experience form's Related work dropdown was awkward** in Pages CMS 2 (its own search box); in Pages CMS 3 (18 Dec) it shows the chosen title with a × to clear it, which may settle this. Not yet tried by a student. As it was: It searches for the text already in it, so with an artifact chosen, clicking the arrow shows an empty or unopened list; deleting the text brings up every project. It saves correctly. It also sits at the bottom of the form. Options under discussion: move it up; a hint in its description; the multi-select style (chosen projects as removable tags, the search box always empty), possibly allowing two or three related projects; reporting it to Pages CMS.
+- **The Experience form's Related work dropdown was awkward** in Pages CMS 2 (its own search box); in Pages CMS 3 (18 Dec) it shows the chosen title with a × to clear it, which may settle this. Not yet tried by a student. As it was: It searches for the text already in it, so with an artifact chosen, clicking the arrow shows an empty or unopened list; deleting the text brings up every artifact. It saves correctly. It also sits at the bottom of the form. Options under discussion: move it up; a hint in its description; the multi-select style (chosen artifacts as removable tags, the search box always empty), possibly allowing two or three related artifacts; reporting it to Pages CMS.
 - **Suggested Section headings rely on `list.default`**, which Pages CMS 3's configuration editor marks "Property 'default' isn't valid and will be ignored" (18 Dec, 3.4.1). It is not ignored: new entries still start with the seven headings. A later Pages CMS release might enforce the warning; if the headings stop appearing, move the suggestion into the Sections hint.
 - **Pages CMS rewrites files on save** (section 2): comments are deleted, so explanations belong in field descriptions in `.pages.yml`, not in content files.
 - **Header height:** 27% of a 1440 × 820 laptop screen since the name moved to two rows. Ways to reduce it: a slightly smaller name on wide screens, or a header that shrinks once the page scrolls (CSS only; Firefox lacks scroll-driven animation, so it would stay full size there).
@@ -566,8 +572,8 @@ Building at a subfolder address matters: it is how GitHub Pages serves student s
 - **Gallery thumbnails crop to squares**, so a panorama shows only its middle. A student can choose what is in the middle; a focal-point field would need one more form field.
 - **Rounded image corners (proposed 24 Nov, not built):** a checkbox in the Appearance form (`data/style.yaml`, written onto `<html>` like the palette) and one CSS rule would round cropped frames (cards, gallery thumbnails) and images shown at their own shape. Pictures shrunk to fit a box (side-by-side Sections, the section dialog, a squarer image on a wide card) would round the box, not the visible picture, unless they are re-sized so the image element is the picture (max inline/block size inside the box, pinned to the text side and top). Suggested defaults: off, one radius (about 0.5 rem). Waiting on a way to preview builds (section 9).
 - **Tool logos (0.7.0):** built (section 4, `data/tools.yaml`). 44 choices; 29 Simple Icons logos (16.38.1); from 0.7.1, 3 substitute logos drawn by Garrison (`adobe` for Photoshop and Illustrator, `maya`, `csharp`); 11 generic: 3ds Max, Ableton Live (removed from Simple Icons since early 2025), AI tools, Clip Studio Paint, disguise, Notch, Procreate, TouchDesigner, Traditional media, Twine, ZBrush. Other generic entries could get a logo the same way: an SVG in the format above and one line of the map. Each added tool is a template change copied into every site by hand. `dev/check_content.py` should compare the Tool list with the map and check every logo file exists (not yet written).
-- **Many artifacts:** every artifact appears on the home page, so a student with twelve features gets four rows. A cap (e.g. show the first seven, link to All projects for the rest) is a one-line change if wanted.
-- **Number of case studies:** not limited. Each is a full-width card, so three or more push features far down the page. A limit (e.g. the first two case studies wide, the rest shown as projects) is open.
+- **Many artifacts:** every artifact appears on the home page, so a student with twelve features gets four rows. A cap (e.g. show the first seven, link to the All work page for the rest) is a one-line change if wanted.
+- **Number of case studies:** not limited. Each is a full-width card, so three or more push features far down the page. A limit (e.g. the first two case studies wide, the rest shown as features) is open.
 - **Scripts covered:** Latin and Latin Extended only. Greek, Cyrillic or Vietnamese names would show in fallback fonts; add those subsets in `dev/build_fonts.py` if needed.
 - **Repository weight:** about 1 MB of font files (about 700 KB before 0.6.5) in every student repository (visitors download only what is used).
 - **Build time:** image processing adds a few seconds per build; Hugo's cache (`resources/_gen`) is not kept between GitHub builds.
@@ -721,11 +727,19 @@ Not built locally (no Hugo in the session); `.pages.yml` parses. Existing sites 
 3. This guide: Pages CMS 3 in sections 1, 2 and 11 (forms checked on two persona sites; the `list.default` validator warning; the Related work dropdown).
 4. Version 0.8.1 (`theme.toml`, README, this guide). No layout or style changed: in a copy, swap in `.pages.yml`, `theme.toml`, README and this guide.
 
+21 December 2026 — version 0.8.2 (Easel):
+1. The whole system (template, forms, build, publishing) is named **Easel**; Alexander is its first theme; artifacts are the work. Named by Garrison.
+2. README: title, a short list of the three words, the prototype note (beta-testing students and faculty reviewers), credits; the pre-0.8.0 folder note removed, since a new copy never had that folder.
+3. Comments: `.pages.yml`, `hugo.toml`, `theme.toml` description, `main.css` (which still named `project-sections.html` and `projects/list.html`), `bottom-block.html`.
+4. This guide: title, introduction, a note on words, leftover "project" wording in the current-state sections.
+Not changed: forms, templates' output, styles, stored keys and folders, the footer line ("Template: Alexander 0.8.2"), the theme folder `themes/Alexander/`, CSS class names, and the code that reads pre-0.8.0 content (still needed until the persona sites are converted).
+Tested locally: built before and after with the empty starter and three persona sites; the published pages are identical except for the version number in the footer. First local build of 0.8.x (section 1). Not yet built on GitHub or opened in Pages CMS.
+
 ---
 
 ## 13. Credits and licences
 
-- **Theme:** © 2026 Garrison LeMasters; MIT licence (`themes/Alexander/LICENSE`).
+- **Easel and the Alexander theme:** © 2026 Garrison LeMasters; MIT licence (`themes/Alexander/LICENSE`).
 - **Fonts** (SIL Open Font License 1.1; licence files in `themes/Alexander/static/fonts/<key>/OFL.txt`):
   Atkinson Hyperlegible Next (Braille Institute of America), Inter (Rasmus Andersson / The Inter Project Authors), Source Serif 4 (Adobe; Frank Grießhammer), Fraunces (Undercase Type / The Fraunces Project Authors), Figtree (Erik Kennedy / The Figtree Project Authors), Literata (TypeTogether / The Literata Project Authors). Files from Fontsource (fontsource/font-files).
 - **Tool logos:** Simple Icons (CC0 1.0, simpleicons.org); the brands remain their owners' trademarks. `generic.svg` drawn for Alexander (MIT). `adobe.svg`, `maya.svg`, `csharp.svg` (0.7.1): substitutes drawn by Garrison LeMasters; the Adobe, Autodesk Maya and C# marks remain their owners' trademarks.

@@ -1,10 +1,16 @@
-# Alexander — student portfolio
+# Easel — student portfolio
 
-A plain, fast portfolio site. You edit it in **Pages CMS**; **GitHub** builds it with Hugo and publishes it at `https://your-username.github.io/your-repository/`.
+**Easel** is the portfolio system for students in Miami University's Department of Emerging Technology in Business and Design. This repository is its starter template: a plain, fast portfolio site. You edit it in **Pages CMS**; **GitHub** builds it with Hugo and publishes it at `https://your-username.github.io/your-repository/`.
 
 You never need to install anything or touch code. Everything you write is kept in ordinary text files that you own and can take to any other site.
 
-> **Prototype, version 0.8.1 (December 2026).** This is a bare starter for review by Miami faculty and a few students: it holds no content yet, so a new copy shows only "Your Name" until you fill in the forms. Comments and problems to Garrison LeMasters (ETBD).
+Three words to know:
+
+- **Easel** is the whole system: this template, the Pages CMS forms, and the free GitHub services that build and publish your site.
+- **Alexander** is the theme: how your site looks. It is Easel's first theme.
+- An **artifact** is one thing you made. Artifacts are what you put on Easel.
+
+> **Prototype, version 0.8.2 (December 2026).** This is a bare starter for beta-testing students and Miami faculty reviewers: it holds no content yet, so a new copy shows only "Your Name" until you fill in the forms. Comments and problems to Garrison LeMasters (ETBD).
 
 ## Starting a new site from this template
 
@@ -128,14 +134,14 @@ Your site starts at `https://your-username.github.io/your-repository/`. You can 
 
 ### Which template made your site
 
-The small print at the very bottom of your home page ends with the template's name and version, e.g. "Template: Alexander 0.8.1". It tells your instructors which version of the template your site was made from. It changes only if the template files in `themes/Alexander/` are updated.
+The small print at the very bottom of your home page ends with the template's name and version, e.g. "Template: Alexander 0.8.2". It tells your instructors which version of the template your site was made from. It changes only if the template files in `themes/Alexander/` are updated.
 
 ## Where your content lives
 
 | File | What it is |
 |---|---|
 | `content/_index.md` | Your profile; the text below the `---` lines is your About paragraph |
-| `content/artifacts/*.md` | One file per artifact (before 0.8.0: `content/projects/`) |
+| `content/artifacts/*.md` | One file per artifact |
 | `content/gallery/*.md` | One file per gallery image; the text below the `---` lines is its caption |
 | `content/experience/*.md` | One file per job, internship or assistantship |
 | `content/education/*.md` | One file per degree or certificate |
@@ -150,11 +156,11 @@ These are plain Markdown and YAML files. To move your portfolio somewhere else, 
 
 | Path | What it is |
 |---|---|
-| `themes/Alexander/` | The design (templates, styles, fonts). The same for every student. |
+| `themes/Alexander/` | The Alexander theme: the design (templates, styles, fonts). The same for every student. |
 | `hugo.toml` | Site settings |
 | `.pages.yml` | The Pages CMS forms |
 | `.github/workflows/hugo.yml` | Builds and publishes the site on every save |
-| `docs/DESIGN.md` | How the theme works and why (for instructors and maintainers) |
+| `docs/DESIGN.md` | How Easel and the Alexander theme work, and why (for instructors and maintainers) |
 
 ## Typefaces
 
@@ -173,4 +179,4 @@ All six are licensed under the SIL Open Font License 1.1; each licence is in its
 
 ## Credits
 
-Alexander theme © 2026 Garrison LeMasters, Miami University (Department of Emerging Technology in Business and Design). MIT licence (`themes/Alexander/LICENSE`). Built with [Hugo](https://gohugo.io) and [Pages CMS](https://pagescms.org); fonts via [Fontsource](https://fontsource.org).
+Easel and the Alexander theme © 2026 Garrison LeMasters, Miami University (Department of Emerging Technology in Business and Design). MIT licence (`themes/Alexander/LICENSE`). Built with [Hugo](https://gohugo.io) and [Pages CMS](https://pagescms.org); fonts via [Fontsource](https://fontsource.org).
