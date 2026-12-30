@@ -1,16 +1,16 @@
 {{ define "main" }}
 {{- /*
   An artifact's page. The Presentation field (partials/presentation.html) chooses
-  the layout. Every Presentation starts with its label, "Case study", "Feature" or
+  the layout. Every Presentation starts with its label, "Case Study", "Feature" or
   "Note" (partials/presentation-label.html), then:
-    feature     title, year · role, caption and description in a box outlined in the
+    feature     title, year | role, caption and description in a box outlined in the
                 accent colour; link buttons, tags; the image; then the Sections
     case-study  a long read, in one column: title, caption and the
                 description, together in a box outlined in the accent colour; the title
                 again, before the Sections; then an at-a-glance panel (role, year, tags, links, and
                 a contents list when the description and sections have three or more
                 headings), then the image
-    note        a narrower column, smaller title: title, year · role, caption, image,
+    note        a narrower column, smaller title: title, year | role, caption, image,
                 description, link buttons, tags. No Sections, even if the file has some.
   Case studies and features then show their Sections, if any
   (partials/artifact-sections.html): picture and text side by side, swapping sides.
@@ -33,7 +33,7 @@
       {{- $meta := slice -}}
       {{- with .Params.year }}{{ $meta = $meta | append . }}{{ end -}}
       {{- with .Params.role }}{{ $meta = $meta | append . }}{{ end -}}
-      {{- with $meta }}<p class="project__meta">{{ delimit . " · " }}</p>{{ end }}
+      {{- with $meta }}<p class="project__meta">{{ delimit . " | " }}</p>{{ end }}
       {{- end }}
       {{- with .Params.caption }}<p class="project__caption">{{ . }}</p>{{ end }}
       {{- if $boxed }}{{ with .Content }}<div class="project__body study__body">{{ . }}</div>{{ end }}{{ end }}
@@ -118,6 +118,6 @@
   </article>
 
   {{- /* Previous / next artifact, in the same order as the home page. */}}
-  {{ partial "pager.html" (dict "page" . "pages" $g.all "label" "More selected work") }}
+  {{ partial "pager.html" (dict "page" . "pages" $g.all "label" "More Artifacts") }}
 </main>
 {{ end }}

@@ -5,9 +5,9 @@
 {{ partial "masthead.html" . }}
 
 <main id="main">
-  {{- if $has.work }}
+  {{- if $has.artifacts }}
   {{- /*
-    Selected Work (the Artifacts form, 0.8.0), grouped by Presentation, each group in
+    Artifacts ("Selected Work" before 0.8.3), grouped by Presentation, each group in
     its own Order. Every card and note line is marked with its Presentation:
       Case studies  each one wide, at the top
       Features      without case studies, laid out by how many there are:
@@ -23,8 +23,8 @@
   {{- $rest := $g.features -}}
   {{- if and (not $wide) (ne (len $rest) 2) }}{{ $wide = first 1 $rest }}{{ $rest = after 1 $rest }}{{ end -}}
   {{- $columns := cond (le (len $rest) 2) 2 3 -}}
-  <section id="selected-work" class="wrap projects" aria-labelledby="selected-work-h">
-    <h2 id="selected-work-h" class="section__title">Selected Work</h2>
+  <section id="artifacts" class="wrap projects" aria-labelledby="artifacts-h">
+    <h2 id="artifacts-h" class="section__title">Artifacts</h2>
     {{- range $i, $p := $wide }}
     {{ partial "artifact-card.html" (dict "page" $p "size" "wide" "eager" (eq $i 0)) }}
     {{- end }}

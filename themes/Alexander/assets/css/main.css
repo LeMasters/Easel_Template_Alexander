@@ -27,7 +27,7 @@
      5. Skip link ........... baseof.html
      6. Header .............. partials/masthead.html
      7. Section menu ........ partials/nav.html
-     8. Selected Work ....... index.html, partials/artifact-card.html
+     8. Artifacts ........... index.html, partials/artifact-card.html
      9. Experience, Education, Tools, About, Contact ... partials/section-*.html
     10. Artifact page ....... artifacts/single.html
     11. Gallery ............. partials/section-gallery.html, gallery/list.html, gallery/single.html
@@ -73,7 +73,7 @@
   --tracking-title: -0.02em;        /* letter-spacing for large titles */
   --tracking-label: 0.06em;         /* section labels */
   --tracking-caps: 0.08em;          /* small capitals: menu, kind labels, contents title */
-  --tracking-caps-wide: 0.1em;      /* the "Case study" label above the box */
+  --tracking-caps-wide: 0.1em;      /* the "Case Study" label above the box */
 
   /* Type sizes. Fluid sizes mix rem and vw, so they still grow when a reader zooms. */
   --text-xs: 0.8rem;                                    /* menu, tags */
@@ -264,7 +264,7 @@ a {
   scroll-margin-block-start: calc(var(--space-s) - var(--space-xl));
 }
 
-/* Section labels (Selected Work, Gallery, Experience…), under a rule. */
+/* Section labels (Artifacts, Gallery, Experience…), under a rule. */
 .section__title {
   margin: 0 0 var(--space-m);
   padding-block-start: var(--space-xs);
@@ -515,7 +515,7 @@ a {
 }
 
 
-/* == 8. Selected Work (index.html, partials/artifact-card.html) ============== */
+/* == 8. Artifacts (index.html, partials/artifact-card.html) ================== */
 /* Layout by number of features when there is no case study (decided in index.html):
      1 → one wide;  2 → two side by side;  3 → wide + two;
      4 or more → wide + rows of three, filling from the left. */
@@ -633,7 +633,7 @@ a {
 }
 
 .card--wide .card__sub::before {
-  content: " · ";
+  content: " | ";
 }
 
 .card--small .card__title,
@@ -641,7 +641,7 @@ a {
   display: block;
 }
 
-/* An artifact's Presentation ("Case study", "Feature", "Note"; 0.8.0): before its
+/* An artifact's Presentation ("Case Study", "Feature", "Note"; 0.8.0): before its
    title on cards and note lines, above it on its own page. */
 .card__kind,
 .note__kind,
@@ -744,7 +744,7 @@ a {
   margin-block-start: var(--space-l);
 }
 
-/* Two side by side from about 350 px of Selected Work area (most phones). */
+/* Two side by side from about 350 px of Artifacts area (most phones). */
 @container projects (min-width: 22rem) {
   .projects__row--2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -816,7 +816,7 @@ a {
   margin: 0 0 0.5em;
 }
 
-/* Experience: organization link and related-work link. */
+/* Experience: organization link and Related Artifact link. */
 .entry__sub a,
 .entry__related a {
   color: var(--color-accent);

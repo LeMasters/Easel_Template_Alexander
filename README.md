@@ -1,16 +1,17 @@
 # Easel — student portfolio
 
-**Easel** is the portfolio system for students in Miami University's Department of Emerging Technology in Business and Design. This repository is its starter template: a plain, fast portfolio site. You edit it in **Pages CMS**; **GitHub** builds it with Hugo and publishes it at `https://your-username.github.io/your-repository/`.
+**Easel** is the Portfolio engine for students in Miami University's Department of Emerging Technology in Business and Design. This repository is its starter template: a plain, fast portfolio site. You edit it in **Pages CMS**; **GitHub** builds it with Hugo and publishes it at `https://your-username.github.io/your-repository/`.
 
 You never need to install anything or touch code. Everything you write is kept in ordinary text files that you own and can take to any other site.
 
-Three words to know:
+Four words to know:
 
-- **Easel** is the whole system: this template, the Pages CMS forms, and the free GitHub services that build and publish your site.
-- **Alexander** is the theme: how your site looks. It is Easel's first theme.
-- An **artifact** is one thing you made. Artifacts are what you put on Easel.
+- **Easel** is the Portfolio engine: this template, the Pages CMS forms, and the free GitHub services that build and publish your site.
+- **Alexander** is the Easel theme: how your site looks.
+- An **Artifact** is any piece of work, from a sketch to a whole game. Artifacts are what you put on Easel.
+- A **Presentation** is how an Artifact is shown: Case Study, Feature or Note.
 
-> **Prototype, version 0.8.2 (December 2026).** This is a bare starter for beta-testing students and Miami faculty reviewers: it holds no content yet, so a new copy shows only "Your Name" until you fill in the forms. Comments and problems to Garrison LeMasters (ETBD).
+> **Prototype, version 0.8.3 (December 2026).** This is a bare starter for beta-testing students and Miami faculty reviewers: it holds no content yet, so a new copy shows only "Your Name" until you fill in the forms. Comments and problems to Garrison LeMasters (ETBD).
 
 ## Starting a new site from this template
 
@@ -31,11 +32,11 @@ Open [app.pagescms.org](https://app.pagescms.org), choose this repository, and u
 | Form | What it holds | Leave it empty and… |
 |---|---|---|
 | **Profile** | Your name, area of expertise, your About paragraph, résumé (PDF), email, LinkedIn and GitHub addresses, and Custom Links (your other sites) | …the About section, Contact section, LinkedIn button or GitHub button disappears |
-| **Artifacts** | One entry per artifact (anything you made, from a sketch to a whole game): title, Presentation (case study, feature or note; shown as a small label before the title), caption, description, image and its alt text, year, role, links, tags, sections (case studies and features only: a picture beside text, swapping sides on each row; a new entry starts with seven suggested headings, Problem to Reflection, which you fill, reorder, rename or delete), order | …the Selected Work section disappears |
+| **Artifacts** | One entry per Artifact (anything you made, from a sketch to a whole game): title, Presentation (Case Study, Feature or Note; shown as a small label before the title), caption, description, image and its alt text, year, role, links, tags, sections (Case Studies and Features only: a picture beside text, swapping sides on each row; a new entry starts with seven suggested headings, Problem to Reflection, which you fill, reorder, rename or delete), order | …the Artifacts section disappears |
 | **Gallery** | One entry per image: title, image, whether to show it on the home page, alt text, order, caption | …the Gallery section, the Gallery page and the menu link disappear |
-| **Experience** | One entry per job, internship or assistantship: role, organization (and its website), location, dates, order, what you did, and related work chosen from a list of your artifacts | …the Experience section disappears |
+| **Experience** | One entry per job, internship or assistantship: role, organization (and its website), location, dates, order, what you did, and a Related Artifact chosen from a list of yours | …the Experience section disappears |
 | **Education** | One entry per degree or certificate: degree, school, year, order, optional detail | …the Education section disappears |
-| **Tools** | The software, languages and media you use. Choose each from the **Tool** list, which shows it with its logo (or a plain icon); if yours isn't listed, type it under **Other tool**. Each has an optional note that stays general (how long, how much, what kind of work: "C#; three years"), never about one artifact | …the Tools section disappears |
+| **Tools** | The software, languages and media you use. Choose each from the **Tool** list, which shows it with its logo (or a plain icon); if yours isn't listed, type it under **Other tool**. Each has an optional note that stays general (how long, how much, what kind of work: "C#; three years"), never about one Artifact | …the Tools section disappears |
 | **Appearance** | Colour scheme (Ink or Dusk), typeface for text, typeface for titles | (defaults are used: Ink, Atkinson, Fraunces) |
 | **Analytics** | Visitor statistics (a service, GoatCounter or Cloudflare, and its code); whether AI companies may train on your site (off unless you turn it on); an optional Google Search Console code | (no visitor statistics; AI training stays refused) |
 
@@ -50,37 +51,37 @@ Each save publishes the site again within a minute or two. The menu at the top l
 ### What happens when you save
 
 1. Pages CMS saves your words and images into your repository on GitHub (it records every version, so nothing is lost).
-2. GitHub notices the change and runs **Hugo**, a program that turns your files into a finished website. Hugo makes smaller copies of your images for phones and laptops, builds a page for each artifact and gallery image, and adds the details search engines and link previews need.
+2. GitHub notices the change and runs **Hugo**, a program that turns your files into a finished website. Hugo makes smaller copies of your images for phones and laptops, builds a page for each Artifact and gallery image, and adds the details search engines and link previews need.
 3. GitHub Pages publishes the result.
 
 Nothing runs on your site itself; it is plain web pages, which is why it's fast. The full details are in `docs/DESIGN.md`, section 2.
 
 ### Artifacts and their Presentation
 
-Each artifact is one thing you made, from a napkin sketch to a whole game. Its **Presentation** decides how it appears in the **Selected Work** section of your home page and on its own page. The Presentation is shown as a small label ("Case study", "Feature" or "Note") before the title on the home page and above the title on its own page:
+Each Artifact is one thing you made, from a napkin sketch to a whole game. Its **Presentation** decides how it appears in the **Artifacts** section of your home page and on its own page. The Presentation is shown as a small label ("Case Study", "Feature" or "Note") before the title on the home page and above the title on its own page:
 
 | Presentation | On the home page | Its own page |
 |---|---|---|
-| **Case study** | A full-width card at the top | A long read: your title, caption and description in an outlined box; role, year, tags and links, with a contents list when you use three or more headings; the image; then your Sections |
+| **Case Study** | A full-width card at the top | A long read: your title, caption and description in an outlined box; role, year, tags and links, with a contents list when you use three or more headings; the image; then your Sections |
 | **Feature** (the usual choice) | A card, laid out as below | Title, caption and description in an outlined box; links and tags; the image; then your Sections |
-| **Note** | One line in a list at the end of Selected Work | A short page: title, image, description, links, tags (no Sections) |
+| **Note** | One line in a list at the end of the Artifacts section | A short page: title, image, description, links, tags (no Sections) |
 
-For a case study, keep the description to a short opening and tell the story in **Sections**: each is a picture beside a paragraph or two. A new entry starts with seven suggested headings (*Problem · My role · Research · Prototype · Iteration · Outcome · Reflection*); fill the ones that fit and rename, reorder or delete the rest. A section with neither picture nor text doesn't appear. You can change an artifact's Presentation at any time; nothing you've written is lost (a note simply doesn't show its Sections).
+For a Case Study, keep the description to a short opening and tell the story in **Sections**: each is a picture beside a paragraph or two. A new entry starts with seven suggested headings (*Problem | My role | Research | Prototype | Iteration | Outcome | Reflection*); fill the ones that fit and rename, reorder or delete the rest. A section with neither picture nor text doesn't appear. You can change an Artifact's Presentation at any time; nothing you've written is lost (a Note simply doesn't show its Sections).
 
-Selected Work always shows case studies first, then features, then notes. **Order** counts within each Presentation: number your case studies 1, 2, …, your features 1, 2, … and your notes 1, 2, … separately. Without any case studies, the layout adjusts to how many features you have:
+The Artifacts section always shows Case Studies first, then Features, then Notes. **Order** counts within each Presentation: number your Case Studies 1, 2, …, your Features 1, 2, … and your Notes 1, 2, … separately. Without any Case Studies, the layout adjusts to how many Features you have:
 
 | Features | Layout |
 |---|---|
-| 1 | One wide feature |
+| 1 | One wide Feature |
 | 2 | Two side by side |
 | 3 | One wide, then two side by side |
 | 4 or more | One wide, then rows of three; a last row that isn't full lines up from the left |
 
-With case studies, the case studies are the wide ones, and all your features go in rows beneath them. On a phone, rows of three stack into one column; pairs stay side by side.
+With Case Studies, the Case Studies are the wide ones, and all your Features go in rows beneath them. On a phone, rows of three stack into one column; pairs stay side by side.
 
 ### Images
 
-Upload images through the Artifacts form. Recommended: **1800 × 1200 px (3:2), under about 400 KB**. The site makes smaller copies for phones automatically, with tidy names: spaces and unusual characters become underscores (`My level 2.png` → `My_level_2-800w.webp`). Your original keeps its name in the repository. On the home page, a wide card shows only about the middle 60% of a 3:2 image's height, so keep titles, HUD and faces away from the top and bottom edges. Squarer images (4:3, square or portrait) are shown whole there instead, on a tinted band. The artifact's own page always shows the whole image.
+Upload images through the Artifacts form. Recommended: **1800 × 1200 px (3:2), under about 400 KB**. The site makes smaller copies for phones automatically, with tidy names: spaces and unusual characters become underscores (`My level 2.png` → `My_level_2-800w.webp`). Your original keeps its name in the repository. On the home page, a wide card shows only about the middle 60% of a 3:2 image's height, so keep titles, HUD and faces away from the top and bottom edges. Squarer images (4:3, square or portrait) are shown whole there instead, on a tinted band. The Artifact's own page always shows the whole image.
 
 Gallery images can be any shape. Your home page has a Gallery section: tick **Show on home page** for each image you want there (as many as you like; they appear in Order). If you tick none, the first five appear. The section ends with a link to the full Gallery page, which shows every image as a square crop with its title under it; clicking one opens its own page with the whole image, its title and your caption, and links to the previous and next image. Up to 2000 px on the long side, under about 500 KB.
 
@@ -88,7 +89,7 @@ Always fill in **Alt text** ("alternative text"): one sentence saying what the i
 
 ### Experience
 
-List jobs, internships and assistantships, most recent first (**Order** 1). If a job relates to one of your artifacts (the tool you built during an internship, say), choose it under **Related work**: the job then links to that artifact's page. If you later delete or rename the artifact, the link simply disappears; choose again.
+List jobs, internships and assistantships, most recent first (**Order** 1). If a job relates to one of your Artifacts (the tool you built during an internship, say), choose it under **Related Artifact**: the job then links to that Artifact's page. If you later delete or rename the Artifact, the link simply disappears; choose again.
 
 ### Links
 
@@ -134,14 +135,14 @@ Your site starts at `https://your-username.github.io/your-repository/`. You can 
 
 ### Which template made your site
 
-The small print at the very bottom of your home page ends with the template's name and version, e.g. "Template: Alexander 0.8.2". It tells your instructors which version of the template your site was made from. It changes only if the template files in `themes/Alexander/` are updated.
+The small print at the very bottom of your home page ends with the template's name and version, e.g. "Template: Alexander 0.8.3". It tells your instructors which version of the template your site was made from. It changes only if the template files in `themes/Alexander/` are updated.
 
 ## Where your content lives
 
 | File | What it is |
 |---|---|
 | `content/_index.md` | Your profile; the text below the `---` lines is your About paragraph |
-| `content/artifacts/*.md` | One file per artifact |
+| `content/artifacts/*.md` | One file per Artifact |
 | `content/gallery/*.md` | One file per gallery image; the text below the `---` lines is its caption |
 | `content/experience/*.md` | One file per job, internship or assistantship |
 | `content/education/*.md` | One file per degree or certificate |

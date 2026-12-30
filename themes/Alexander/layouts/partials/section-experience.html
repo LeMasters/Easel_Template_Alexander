@@ -1,9 +1,9 @@
 {{- /*
   Experience: one row per entry in content/experience/ (jobs, internships, assistantships),
-  laid out like Education: role, organization · location, dates at the right, optional detail.
+  laid out like Education: role, organization | location, dates at the right, optional detail.
   - website: the organization's website; the organization's name links to it.
              (Not "url": Hugo reserves that key for a page's own address.)
-  - artifact: chosen in Pages CMS ("Related work") from a dropdown of the student's
+  - artifact: chosen in Pages CMS ("Related Artifact") from a dropdown of the student's
              artifacts, which stores the artifact's file path (content/artifacts/x.md).
              Shown as a link to that artifact's page. If the artifact has since been
              renamed or deleted, nothing is shown (no broken link).
@@ -35,9 +35,9 @@
           {{- end -}}
         {{- end -}}
         {{- with $p.Params.location }}{{ $parts = $parts | append (. | htmlEscape) }}{{ end -}}
-        {{- with $parts }}<p class="entry__sub">{{ delimit . " · " | safeHTML }}</p>{{ end }}
+        {{- with $parts }}<p class="entry__sub">{{ delimit . " | " | safeHTML }}</p>{{ end }}
         {{- with $p.Content }}<div class="entry__body">{{ . }}</div>{{ end }}
-        {{- with $related }}<p class="entry__related">Related work: <a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}
+        {{- with $related }}<p class="entry__related">Related Artifact: <a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}
       </div>
       {{- with $p.Params.dates }}<p class="entry__date">{{ . }}</p>{{ end }}
     </li>

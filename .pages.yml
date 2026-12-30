@@ -7,7 +7,7 @@
 #   Artifacts   content/artifacts/*.md   one file per artifact; its Presentation (case study,
 #                                        feature or note) decides how it is shown;
 #                                        body = description. Shown on the site under
-#                                        "Selected Work". Before 0.8.0: content/projects/,
+#                                        "Artifacts" too (0.8.3). Before 0.8.0: content/projects/,
 #                                        key projectKind (case-study, project, brief)
 #   Gallery     content/gallery/*.md     one file per image; body = caption;
 #                                        home = show on the home page
@@ -104,11 +104,11 @@ content:
         label: Presentation
         type: select
         default: feature
-        description: "How this artifact is shown. Case study: your fullest work, told as a story; a full-width card at the top of Selected Work and a long page. Feature: a standard card and page. Note: one line in a list at the end of Selected Work and a short page. Shown as a small label before the title. You can change it at any time without losing anything."
+        description: "How this Artifact is shown. Case Study: your fullest work, told as a story; a full-width card at the top of the Artifacts section and a long page. Feature: a standard card and page. Note: one line in a list at the end of the Artifacts section and a short page. Shown as a small label before the title. You can change it at any time without losing anything."
         options:
           values:
             - name: case-study
-              label: Case study
+              label: Case Study
             - name: feature
               label: Feature
             - name: note
@@ -116,11 +116,11 @@ content:
       - name: caption
         label: Caption
         type: string
-        description: One line under the image, e.g. "Puzzle game · Unity · solo".
+        description: One line under the image, e.g. "Puzzle game | Unity | solo".
       - name: body
         label: Description
         type: rich-text
-        description: "The text of its own page. For a case study, keep this to a short opening and tell the story in Sections, below. For a note, two or three sentences are enough."
+        description: "The text of its own page. For a Case Study, keep this to a short opening and tell the story in Sections, below. For a Note, two or three sentences are enough."
       - name: image
         label: Image
         type: image
@@ -169,7 +169,7 @@ content:
             - heading: Iteration
             - heading: Outcome
             - heading: Reflection
-        description: "Each section is a picture beside a block of text, shown after the description; the picture swaps sides with every section, and on phones they stack. A new entry starts with seven suggested headings. Fill in the ones that fit, in any order (drag to reorder); rename, repeat or delete them. A section with neither a picture nor text doesn't appear. Case studies and features only: a note's page doesn't show Sections."
+        description: "Each section is a picture beside a block of text, shown after the description; the picture swaps sides with every section, and on phones they stack. A new entry starts with seven suggested headings. Fill in the ones that fit, in any order (drag to reorder); rename, repeat or delete them. A section with neither a picture nor text doesn't appear. Case Studies and Features only: a Note's page doesn't show Sections."
         fields:
           - name: heading
             label: Heading
@@ -192,7 +192,7 @@ content:
       - name: weight
         label: Order
         type: number
-        description: "Order within this artifact's Presentation: 1 comes first among your case studies, among your features, or among your notes. Selected Work always shows case studies first, then features, then notes."
+        description: "Order within this Artifact's Presentation: 1 comes first among your Case Studies, among your Features, or among your Notes. Your site always shows Case Studies first, then Features, then Notes."
 
   - name: gallery
     label: Gallery
@@ -281,9 +281,9 @@ content:
         type: rich-text
         description: One to three sentences, ideally with a result you can point to.
       - name: artifact
-        label: Related work (optional)
+        label: Related Artifact (optional)
         type: reference
-        description: Choose one of your artifacts to link to it from this job.
+        description: Choose one of your Artifacts to link to it from this job.
         options:
           collection: artifacts
           label: "{title}"
@@ -387,7 +387,7 @@ content:
       - name: note
         label: Note (optional)
         type: string
-        description: 'General only: how long, how much, or what kind of work, e.g. "C#; three years" or "used on two team projects". For Traditional media, name the media: "pen and ink, coloured pencil, acrylic on canvas". Shown under the tool on your home page. Leave out anything about one artifact; that belongs in that artifact''s own Sections.'
+        description: 'General only: how long, how much, or what kind of work, e.g. "C#; three years" or "used on two team projects". For Traditional media, name the media: "pen and ink, coloured pencil, acrylic on canvas". Shown under the tool on your home page. Leave out anything about one Artifact; that belongs in that Artifact''s own Sections.'
 
   - name: style
     label: Appearance

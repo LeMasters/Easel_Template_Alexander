@@ -23,7 +23,7 @@
   <meta name="color-scheme" content="light">
   {{- $home := site.Home -}}
   {{- $name := $home.Params.name | default "Portfolio" -}}
-  {{- $title := cond .IsHome (printf "%s%s" $name (cond (ne ($home.Params.expertise | default "") "") (printf " · %s" $home.Params.expertise) "")) (printf "%s · %s" .Title $name) -}}
+  {{- $title := cond .IsHome (printf "%s%s" $name (cond (ne ($home.Params.expertise | default "") "") (printf " | %s" $home.Params.expertise) "")) (printf "%s | %s" .Title $name) -}}
   {{- $desc := cond .IsHome ($home.Params.expertise | default "") (.Params.caption | default (.Summary | plainify) | default "") -}}
   <title>{{ $title }}</title>
   {{- with $desc }}
