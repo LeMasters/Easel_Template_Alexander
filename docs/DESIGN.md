@@ -2,11 +2,11 @@
 
 # Easel and the Alexander theme — design and maintenance guide
 
-Version 0.8.3 | 29 December 2026 | Garrison LeMasters (ETBD, Miami University), with Claude
+Version 0.9.0 | 30 December 2026 | Garrison LeMasters (ETBD, Miami University), with Claude
 
 *In the starter template, the maintainer files this guide mentions, `CLAUDE.md` and the test scripts in `dev/`, are left out. They are kept in the maintainer's copy.*
 
-**Easel** is the Portfolio engine for undergraduates in Miami's Department of Emerging Technology in Business and Design (ETBD and Games + Simulation majors): a site template, the Pages CMS forms, and the build and publishing steps. **Alexander** is the Easel theme, the design. An **Artifact** is any piece of work a student puts on it; its **Presentation** is Case Study, Feature or Note. Students edit through Pages CMS; GitHub Actions builds with Hugo; GitHub Pages publishes. This guide records how it works, why it is built this way, what has and has not been tested, and how to change it.
+**Easel** is the Portfolio engine for undergraduates in Miami's Department of Emerging Technology in Business and Design (ETBD and Games + Simulation majors): a site template, the Pages CMS forms, and the build and publishing steps. **Alexander** is the Easel theme, the design. An **Artifact** is any piece of work a student puts on it; its **Presentation** is Case Study, Feature, Note or Gallery Image, and each has its own form. Students edit through Pages CMS; GitHub Actions builds with Hugo; GitHub Pages publishes. This guide records how it works, why it is built this way, what has and has not been tested, and how to change it.
 
 *Words.* The name Easel dates from 0.8.2, and Artifact and Presentation from 0.8.0. All of these, and Case Study, Feature and Note, are capitalized when they name Easel's own terms (27 Dec 2026). From 0.8.3 the published site uses the same words: the section is headed "Artifacts" ("Selected Work" before) and the label reads "Case Study" ("Case study" before). The dated entries in sections 1, 6 and 12 keep the words in use when they were written: "Alexander" there often means the whole system, "project" an Artifact, "kind" a Presentation, and "brief" a Note. CSS class names (`.project`, `.projects`, `.card__kind`) are also unchanged; they never appear on the page or in a form.
 
@@ -63,7 +63,8 @@ Contents
 | Tool logos (0.7.0): Tool list and Other tool in the Tools form; each tool shown with its logo from `data/tool_logos.yaml`, or the generic icon; logos in the text colour, hidden from screen readers; old entries (name only) still shown | **Built on GitHub** (24 Nov) in three sample sites: builds green; live home pages show 0.7.0, logos for exact name matches (Figma, Blender, Unity, Perforce, Python) and the generic icon otherwise, 20 px, in the text colour, `aria-hidden`. Seen in Chrome on a sample site at 1440 px. Not yet tried in Pages CMS, Safari, Firefox or a phone |
 | Substitute logos (0.7.1): Adobe (Photoshop, Illustrator), Maya and C# logos drawn by Garrison replace the generic icon | **Not yet tested.** Added to Garrison's local copy on 25 Nov without a build (no Hugo in the session); the three SVGs were rendered and checked at 16 and 48 px on light and dark grounds before adding. Not yet on GitHub, in the sample sites or in a browser |
 | Artifacts and Presentation (0.8.0): `content/artifacts/`, `presentation` (case-study, feature, note), Experience `artifact`; old keys, values, folder and Experience paths still read; anchor `#selected-work` | **Tested locally** (21 Dec, Hugo 0.147.0 at a subfolder address): the empty starter and three sample sites' content build without warnings; labels, `/artifacts/` addresses and Related work links correct; one site also built with its content unconverted, and the old names still read; `dev/check_content.py`, `check_palettes.py` and a copy of `check_site.py` updated for the new addresses pass (console errors aside: the test machine blocked GoatCounter); looked at in Chrome at 1440 and 390 px. **Not yet tested**: a GitHub build, the forms in Pages CMS, Safari, Firefox, real phones |
-| One set of words (0.8.3): section, menu item and All Artifacts page headed "Artifacts"; label "Case Study"; "Related Artifact" in Experience; anchor `#artifacts`; form hints capitalized | **Not yet built or tested** (27 Dec, no Hugo in the session). Checked by reading: no old wording left in the templates or forms, template blocks balance, `.pages.yml` parses |
+| One set of words (0.8.3): section, menu item and All Artifacts page headed "Artifacts"; label "Case Study"; "Related Artifact" in Experience; anchor `#artifacts`; form hints capitalized | **Tested locally** (30 Dec, Hugo 0.147.0): builds without warnings. Never built on GitHub or opened in Pages CMS as 0.8.3 |
+| Separate forms (0.9.0): Case Studies, Features and Notes, one folder each; three Related lists in Experience; addresses unchanged | **Tested locally** (30 Dec, Hugo 0.147.0 at a subfolder address), with invented content: the empty starter builds and shows no Artifacts section; seven Artifacts entered the 0.8.3 way and the 0.9.0 way give identical Artifact pages at the same addresses, and a home page that differs only in the job links; 0.8.x content left unconverted gives the same site as before; an Artifact moved between folders keeps its address, and a job's link follows it; a deleted one leaves no broken link; `.pages.yml` parses. **Not yet tested**: the forms in Pages CMS, a GitHub build. The scripts in `dev/` were not run |
 | Pages CMS 3 (3.4.1) with the 0.7.1 forms | **Checked in Pages CMS** (18 Dec, on two sample sites, nothing saved): forms load; a new Selected Work entry still gets the seven suggested headings, though the configuration editor warns "Property 'default' isn't valid and will be ignored" (section 11); Related work loads with its stored path; the Sections Text hint rendered its Markdown examples, fixed in 0.8.0 with backticks (tested on a scratch branch). The 0.8.0 forms themselves are not yet tested in Pages CMS |
 | Other browsers (Safari, Firefox), real phones | **Not yet tested** |
 
@@ -81,7 +82,9 @@ Contents
 
 **0.8.2 (21 Dec)**: the system named **Easel**; Alexander is its first theme. README, comments and this guide only: no form, layout, style or stored name changed.
 
-**0.8.3 (27 Dec)**: one set of words everywhere. The section visitors see is headed **Artifacts** (was Selected Work), and the label reads **Case Study** (was Case study), and the Experience form's Related work is **Related Artifact**. No field, stored value or address changed, except the home-page anchor. Requested by Garrison; not yet built (section 1).
+**0.9.0 (30 Dec)**: a form for each Presentation. The Artifacts form and its Presentation dropdown become three forms, Case Studies, Features and Notes, each with only the fields it needs, in the worksheets' order; Experience has three Related lists. Requested by Garrison; not yet tried in Pages CMS (section 1).
+
+**0.8.3 (27 Dec)**: one set of words everywhere. The section visitors see is headed **Artifacts** (was Selected Work), and the label reads **Case Study** (was Case study), and the Experience form's Related work is **Related Artifact**. No field, stored value or address changed, except the home-page anchor. Requested by Garrison.
 
 **0.6.7 (24 Nov)**: case-study Sections rearranged. Side by side, each heading now sits above its text's column, so the picture's top lines up with the text's top rather than the heading's. Stacked (phones), the order is heading, picture, text (it was picture, heading, text), and the line between sections is drawn in the muted text colour so each section's start is easy to see. Raised by Garrison. Untested in a browser (section 1).
 
@@ -164,7 +167,7 @@ Easel site/                                 ← one repository per student (copi
 ├── README.md                             student-facing: how to edit, where content lives
 ├── CLAUDE.md                             instructions for Claude when maintaining the theme
 ├── hugo.toml                             site settings, image mounts, experience/education cascade
-├── .pages.yml                            the eight Pages CMS forms
+├── .pages.yml                            the ten Pages CMS forms
 ├── .github/workflows/hugo.yml            build + deploy on every push (Hugo pinned)
 ├── .gitignore
 │
@@ -209,7 +212,7 @@ Easel site/                                 ← one repository per student (copi
 │           ├── artifact-card.html        image + title + caption card; wide cards show squarer images whole
 │           ├── artifact-sections.html    an artifact's Sections: picture and text rows, alternating sides; each opens in a dialog
 │           ├── img-full.html             address of an image's largest published copy (a Sections picture's link without script)
-│           ├── presentation.html         an artifact's Presentation: case-study, feature or note (reads the pre-0.8.0 projectKind too)
+│           ├── presentation.html         an artifact's Presentation, from its folder: case-study, feature or note (older sites: from the presentation or projectKind key)
 │           ├── presentation-label.html   its label: "Case Study", "Feature" or "Note"
 │           ├── artifact-groups.html      artifacts grouped by Presentation, each in its own Order: the home-page order
 │           ├── gallery-items.html        gallery entries that have an image, in order
@@ -255,14 +258,17 @@ The design reads these files and fields. A future theme can replace `themes/Alex
 | `resume` | file path | `files/…pdf`; Contact section button |
 | *body* | Markdown | The About section; empty = no About section |
 
-### `content/artifacts/<slug>.md` (Artifacts form, 0.8.0; one file per Artifact)
+### `content/artifacts/case-studies/<slug>.md`, `features/<slug>.md`, `notes/<slug>.md` (Case Studies, Features and Notes forms, 0.9.0; one file per Artifact)
 
-Before 0.8.0: folder `content/projects/`, form "Selected Work" ("Projects" until 0.6.5), key `projectKind` with values `case-study`, `project`, `brief`. The templates still read all of these (`presentation.html`, `artifact-groups.html`, and a cascade in `hugo.toml` that gives `content/projects/` pages the Artifact layouts), so a site keeps working between the template update and the content conversion. Pages CMS shows only the new form, so a site's content should be converted when its template is updated.
+The folder is the Presentation (`partials/presentation.html`). The three forms share the fields below, except that Notes has no `sections`. A `[permalinks]` rule in `hugo.toml` gives every Artifact the address `/artifacts/<slug>/`, whichever folder it is in, so moving the file changes how it is shown but not its address. Two Artifacts with the same file name in different folders would therefore share one address, and only one would show.
+
+In 0.8.x there was one Artifacts form, with files directly in `content/artifacts/` and a `presentation` key (`case-study`, `feature`, `note`; empty meant feature). Such files are still shown correctly, but no form in Pages CMS edits them: move each one to its Presentation's folder.
+
+Before 0.8.0: folder `content/projects/`, form "Selected Work" ("Projects" until 0.6.5), key `projectKind` with values `case-study`, `project`, `brief`. The templates still read all of these (`presentation.html`, `artifact-groups.html`, and a cascade in `hugo.toml` that gives `content/projects/` pages the Artifact layouts), so a site keeps working between the template update and the content conversion. Pages CMS shows only the new forms, so a site's content should be converted when its template is updated.
 
 | Field | Type | Notes |
 |---|---|---|
 | `title` | string, required | Card title, page title |
-| `presentation` | `case-study`, `feature` or `note` | Form label "Presentation"; default `feature` (also when empty or unrecognised). Chooses the home-page card and the page layout (section 5), and the label shown with the title ("Case study", "Feature", "Note"; `partials/presentation-label.html`). Not `kind`: Hugo reserves that key |
 | `caption` | string | One line under the card image and page title |
 | `weight` | number | Order within the Artifact's Presentation, 1 first. Layout by count: see section 5 |
 | `image` | path | `images/…`; 1800 × 1200 (3:2) recommended. On a wide card an image squarer than 1.4:1 is shown whole on a tinted band (0.6.3); 3:2 and wider are cropped to the frame |
@@ -270,7 +276,7 @@ Before 0.8.0: folder `content/projects/`, form "Selected Work" ("Projects" until
 | `year`, `role` | string | Shown under the Artifact page title |
 | `links` | list of `{label, url}` | Buttons on the Artifact page; label defaults to "Open link" (0.8.0; "View project" before) |
 | `tags` | list of strings | Shown on the Artifact page |
-| `sections` | list of `{heading, image, alt, text}` | After the description on the Artifact page (`partials/artifact-sections.html`): picture beside text, picture left on the first row and swapping sides on each row, shrunk to fit the text's height whole (at least 14 rem), against the text side, its top level with the text's top; the heading sits above the text's column (0.6.7). Stacked, under 40rem of space: heading, then the picture whole, then text (0.6.7; before, picture first), with a darker rule between sections. Rows with only a picture or only text span the width and don't count toward the alternation. Headings join a Case Study's contents list. `text` is Markdown. A new Artifact's form starts with seven entries holding only headings (Problem, My role, Research, Prototype, Iteration, Outcome, Reflection: `list.default` in `.pages.yml`); entries are folded and show their heading (`list.collapsible.summary`). Prose in front matter: less portable than the body (section 6) |
+| `sections` | list of `{heading, image, alt, text}` | After the description on the Artifact page (`partials/artifact-sections.html`): picture beside text, picture left on the first row and swapping sides on each row, shrunk to fit the text's height whole (at least 14 rem), against the text side, its top level with the text's top; the heading sits above the text's column (0.6.7). Stacked, under 40rem of space: heading, then the picture whole, then text (0.6.7; before, picture first), with a darker rule between sections. Rows with only a picture or only text span the width and don't count toward the alternation. Headings join a Case Study's contents list. `text` is Markdown. Not in the Notes form. A new Case Study starts with seven entries holding only headings, a new Feature with none (0.9.0; before, every new Artifact had the seven) (Problem, My role, Research, Prototype, Iteration, Outcome, Reflection: `list.default` in `.pages.yml`); entries are folded and show their heading (`list.collapsible.summary`). Prose in front matter: less portable than the body (section 6) |
 | *body* | Markdown | The Artifact's description. Headings become the Case Study contents list (three or more) |
 
 ### `content/gallery/<slug>.md` (Gallery form; one file per image)
@@ -296,7 +302,7 @@ Entries without an image are left out of the Gallery page and the previous/next 
 | `location` | string | After the organization, e.g. "Columbus, OH" |
 | `dates` | string | At the right, e.g. "May–Aug 2026" |
 | `weight` | number | Order; 1 first |
-| `artifact` | path | An Artifact file chosen from a dropdown (Pages CMS `reference` field, label "Related Artifact"; "Related work" before 0.8.3): `content/artifacts/<slug>.md`. Shown as "Related Artifact: <title>" linking to the Artifact's page; omitted if no such Artifact exists. Before 0.8.0 the key was `project` and the path `content/projects/<slug>.md`; both are still read, and an old path is also tried in `content/artifacts/` |
+| `related_case_study`, `related_feature`, `related_note` | path | Artifact files chosen from three dropdowns (Pages CMS `reference` fields; one field can draw on one form only), e.g. `content/artifacts/features/<slug>.md`. Shown together as "Related Artifact: <title>" ("Related Artifacts" if more than one), each linking to its page. If the file has moved to another Presentation's folder it is found by name; if it no longer exists, it is omitted. Older keys are still read: `artifact` (0.8.x) and `project` (before 0.8.0), whose `content/projects/` path is also tried in `content/artifacts/` |
 | *body* | Markdown | Optional detail |
 
 Entries with neither `role` nor `organization` are skipped. Experience entries are not published as pages (the `[[cascade]]` in `hugo.toml`).
@@ -443,7 +449,10 @@ A reviewer found that the wide feature, directly under the name with no visible 
 **Project kinds: case study, project, brief** (0.5.0).
 Students' projects differ in depth: a capstone deserves a long account, a game-jam entry a line. One Kind field in the Projects form chooses both the home-page card and the page. Every field stays in one form, so switching kinds never loses text (Pages CMS drops keys a form doesn't define; its "block" field type would lose the other kinds' fields). Case studies come first and always wide, because they are the work a student most wants read; briefs come last as a list, so short work is present without taking a card's space. Case-study structure is prompted, not enforced: since 0.6.0 a new project's Sections start with seven suggested headings (Problem, My role, Research, Prototype, Iteration, Outcome, Reflection) that the student fills, renames, reorders or deletes, and the description's form hint asks for a short opening; three or more headings (in the description and the Sections) produce a contents list. Until 0.6.0 the description's hint suggested headings inside the description itself. This keeps one description field, portable Markdown, and the student's own judgement about what the story needs; the at-a-glance panel puts role, year, tags and links where a reviewer looks first. A brief links to a small page of its own rather than straight out, so every project has an address on the student's site. A heading set as "Heading 1" in the editor becomes `<h2>` (`render-heading.html`), keeping one `<h1>` per page. Set aside: separate fields for each part of a case study (firmer, but rigid and less portable); a second, medium-based choice (playable game, visual work, video); briefs linking directly to itch.io or GitHub.
 
-**Artifacts and Presentation** (0.8.0).
+**A form for each Presentation** (0.9.0).
+Case Study and Feature had the same form and the same seven suggested headings, so nothing but the dropdown told them apart, and the dropdown defaulted to Feature: a Case Study entered without changing it was published as a Feature. The Notes form offered Sections that a Note never shows. Now the student chooses a form, as they already chose a worksheet, and sees only the fields that apply, in the worksheet's order. A Gallery Image is a Presentation too, with the form it always had. The folder records the choice, so no hidden field is needed and the files explain themselves. The costs, accepted by Garrison: Pages CMS has no documented way to move an entry between forms, so changing a Presentation means entering the Artifact again (or moving the file on GitHub); and Experience needs three Related lists. Set aside: one form without suggested headings (keeps easy switching, but a Note's form still shows Sections); an extra "All Artifacts" list to serve a single Related list (every Artifact would appear twice).
+
+**Artifacts and Presentation** (0.8.0; the single form was replaced in 0.9.0, above).
 The unit is now the **Artifact**: anything a student made, from a sketch to a whole game. Its **Presentation** (Case Study, Feature, Note) decides how it is shown, and replaces Kind (case study, project, brief). Reasons: "Project" was both one of the kinds and what everyone called the unit; "Brief" means the assignment prompt to design students. The form says Artifacts and Presentation; visitors saw "Selected Work" until 0.8.3, when Garrison chose one word everywhere. Order counts within each Presentation, which matches the existing layout (each group was already sorted on its own) and how students think ("my best Case Study", "my third Feature"). Stored keys, values and the folder were renamed too (`content/artifacts/`, `presentation`, `feature`, `note`, Experience `artifact`), so the files read the way the forms do. The templates still read the old names, so updating a site's template before converting its content breaks nothing. Tested on 18 Dec, before this change: a Pages CMS `block` field as the Presentation chooser (a form that changes with the choice). Switching block clears the old block's fields ("This clears the selected block and its fields"), and a saved switch removed a Case Study's Sections from the file, so Presentation stays a select field and every field stays in one form (Project doc `block-field-test-2026-12-18.md`). Set aside: "Work" as the unit (awkward as a count noun), "Brief" kept, and display-named Presentations (Spotlight, Card, Listing), which tie content to this theme's layout.
 
 **Cards with a "stretched link".**
@@ -564,8 +573,9 @@ Building at a subfolder address matters: it is how GitHub Pages serves student s
 ## 11. Known limitations and open questions
 
 - **Partly untested** (section 1): Safari, Firefox, real phones, and analytics with real accounts.
-- **The Experience form's Related Artifact dropdown ("Related work" before 0.8.3) was awkward** in Pages CMS 2 (its own search box); in Pages CMS 3 (18 Dec) it shows the chosen title with a × to clear it, which may settle this. Not yet tried by a student. As it was: It searches for the text already in it, so with an Artifact chosen, clicking the arrow shows an empty or unopened list; deleting the text brings up every Artifact. It saves correctly. It also sits at the bottom of the form. Options under discussion: move it up; a hint in its description; the multi-select style (chosen Artifacts as removable tags, the search box always empty), possibly allowing two or three related Artifacts; reporting it to Pages CMS.
-- **Suggested Section headings rely on `list.default`**, which Pages CMS 3's configuration editor marks "Property 'default' isn't valid and will be ignored" (18 Dec, 3.4.1). It is not ignored: new entries still start with the seven headings. A later Pages CMS release might enforce the warning; if the headings stop appearing, move the suggestion into the Sections hint.
+- **Changing an Artifact's Presentation** means entering it again in the other form and deleting the first, or moving its file on GitHub (0.9.0). If both are left in place they share an address and only one is shown; Hugo reports this only when run with `--printPathWarnings`.
+- **The Experience form's Related dropdowns (three since 0.9.0; one "Related Artifact" in 0.8.3, "Related work" before) were awkward** in Pages CMS 2 (its own search box); in Pages CMS 3 (18 Dec) it shows the chosen title with a × to clear it, which may settle this. Not yet tried by a student. As it was: It searches for the text already in it, so with an Artifact chosen, clicking the arrow shows an empty or unopened list; deleting the text brings up every Artifact. It saves correctly. It also sits at the bottom of the form. Options under discussion: move it up; a hint in its description; the multi-select style (chosen Artifacts as removable tags, the search box always empty), possibly allowing two or three related Artifacts; reporting it to Pages CMS.
+- **Suggested Section headings rely on `list.default`**, which Pages CMS 3's configuration editor marks "Property 'default' isn't valid and will be ignored" (18 Dec, 3.4.1). It is not ignored: new entries still start with the seven headings (since 0.9.0, only in the Case Studies form). A later Pages CMS release might enforce the warning; if the headings stop appearing, move the suggestion into the Sections hint.
 - **Pages CMS rewrites files on save** (section 2): comments are deleted, so explanations belong in field descriptions in `.pages.yml`, not in content files.
 - **Header height:** 27% of a 1440 × 820 laptop screen since the name moved to two rows. Ways to reduce it: a slightly smaller name on wide screens, or a header that shrinks once the page scrolls (CSS only; Firefox lacks scroll-driven animation, so it would stay full size there).
 - **Very long names at tablet widths:** with a long two-row name (e.g. "Alexandria / Montgomery-Fitzgerald") at 700–900 px, the menu wraps into a narrow column of up to six lines beside it. Nothing overlaps or overflows.
@@ -745,7 +755,16 @@ Tested locally: built before and after with the empty starter and three sample s
 4. `.pages.yml`: hints use Artifact, Case Study, Feature and Note, capitalized. No field added, removed or moved and no stored key changed, so the worksheets are still for 0.8.
 5. Comments, README, this guide; version 0.8.3 (`theme.toml`, README, this guide).
 6. Separators (29 December): the site and the forms use "|" where they used a middle dot (page titles, year and role, Experience entries, wide cards, the small print). Not yet built.
-Decided by Garrison, replacing his 18 December choice to keep "Selected Work" for visitors. Not built locally (no Hugo in the session).
+Decided by Garrison, replacing his 18 December choice to keep "Selected Work" for visitors. Not built locally at the time (no Hugo in the session); built locally on 30 December (section 1).
+
+30 December 2026 — version 0.9.0 (a form for each Presentation):
+1. `.pages.yml`: the Artifacts form becomes Case Studies, Features and Notes. No Presentation field. Fields in the worksheets' order (Order, Title, Year, Your role, Caption, Image, Alt text, Description, Sections, Links, Tags), with hints written for each. Suggested headings only in Case Studies; no Sections in Notes. Ten forms in all.
+2. Content: `content/artifacts/case-studies/`, `features/` and `notes/`.
+3. `presentation.html` reads the folder first, then the old `presentation` and `projectKind` keys.
+4. `hugo.toml`: a permalink rule keeps every Artifact at `/artifacts/<slug>/`.
+5. Experience: `related_case_study`, `related_feature` and `related_note` in place of `artifact`, which is still read (`section-experience.html`).
+6. README, this guide, `single.html`'s comment; version 0.9.0 (`theme.toml`).
+The home page, Artifact pages and CSS are unchanged. The worksheets need restamping for 0.9 and a line changed in each Artifact tab. Decided by Garrison. Tested locally (section 1); not yet on GitHub or in Pages CMS.
 
 ---
 

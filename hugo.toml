@@ -10,6 +10,12 @@ disableKinds = ["taxonomy", "term", "RSS"]
 # Publish robots.txt from the theme's template (AI-training opt-out, sitemap).
 enableRobotsTXT = true
 
+# Artifacts live in one folder per Presentation (content/artifacts/case-studies/,
+# features/, notes/), but every artifact's address is /artifacts/<name>/, so moving a
+# file from one folder to another doesn't change its address.
+[permalinks.page]
+  artifacts = "/artifacts/:contentbasename/"
+
 [markup.goldmark.renderer]
   # Pages CMS rich-text saves Markdown, but may write a little HTML (e.g. underline).
   unsafe = true

@@ -1,19 +1,22 @@
 # Pages CMS configuration for Easel, the ETBD student portfolio system (theme: Alexander).
 # See https://pagescms.org/docs/configuration/
 #
-# Eight forms:
+# Ten forms:
 #   Profile     content/_index.md        name, expertise, email, LinkedIn, GitHub, links, résumé,
 #                                        body = About
-#   Artifacts   content/artifacts/*.md   one file per artifact; its Presentation (case study,
-#                                        feature or note) decides how it is shown;
-#                                        body = description. Shown on the site under
-#                                        "Artifacts" too (0.8.3). Before 0.8.0: content/projects/,
-#                                        key projectKind (case-study, project, brief)
+#   Case Studies, Features, Notes
+#               content/artifacts/case-studies/*.md, features/*.md, notes/*.md
+#                                        one file per Artifact; the folder is its
+#                                        Presentation and decides how it is shown;
+#                                        body = description (0.9.0). In 0.8.x: one
+#                                        Artifacts form, content/artifacts/*.md, with a
+#                                        Presentation dropdown (key presentation)
 #   Gallery     content/gallery/*.md     one file per image; body = caption;
 #                                        home = show on the home page
 #   Experience  content/experience/*.md  one file per job; body = optional detail;
-#                                        artifact = dropdown of the artifacts ("project"
-#                                        before 0.8.0)
+#                                        related_case_study, related_feature, related_note
+#                                        = dropdowns of the Artifacts (one "artifact"
+#                                        dropdown in 0.8.x)
 #   Education   content/education/*.md   one file per degree; body = optional detail
 #   Tools       data/tools.yaml          a list: tool name + optional note
 #   Appearance  data/style.yaml          colour scheme; typeface for text and for titles
@@ -82,78 +85,55 @@ content:
             label: Address
             type: string
 
-  - name: artifacts
-    label: Artifacts
+  - name: case-studies
+    label: Case Studies
     type: collection
-    path: content/artifacts
+    path: content/artifacts/case-studies
     format: yaml-frontmatter
     filename: "{primary}.md"
     view:
       primary: title
-      fields: [title, presentation, weight, year]
-      sort: [presentation, weight, title]
+      fields: [title, weight, year]
+      sort: [weight, title]
       default:
         sort: weight
         order: asc
     fields:
+      - name: weight
+        label: Order
+        type: number
+        description: "1 comes first among your Case Studies. On your home page, Case Studies always come before Features and Notes. Use them sparingly: most Portfolios have only one or two."
       - name: title
         label: Title
         type: string
         required: true
-      - name: presentation
-        label: Presentation
-        type: select
-        default: feature
-        description: "How this Artifact is shown. Case Study: your fullest work, told as a story; a full-width card at the top of the Artifacts section and a long page. Feature: a standard card and page. Note: one line in a list at the end of the Artifacts section and a short page. Shown as a small label before the title. You can change it at any time without losing anything."
-        options:
-          values:
-            - name: case-study
-              label: Case Study
-            - name: feature
-              label: Feature
-            - name: note
-              label: Note
+        description: "The name of the work. Appears on your home page and as the heading of the Case Study's own page."
+      - name: year
+        label: Year
+        type: string
+        description: Optional. Year or years of production.
+      - name: role
+        label: Your role
+        type: string
+        description: 'e.g. "Lead level designer" or "Artist, team of four". Shown on the Case Study''s own page.'
       - name: caption
         label: Caption
         type: string
-        description: One line under the image, e.g. "Puzzle game | Unity | solo".
-      - name: body
-        label: Description
-        type: rich-text
-        description: "The text of its own page. For a Case Study, keep this to a short opening and tell the story in Sections, below. For a Note, two or three sentences are enough."
+        description: 'One line under the image, e.g. "Co-op stealth game; a year-long capstone built in Unreal".'
       - name: image
         label: Image
         type: image
-        description: "1800 × 1200 (3:2), under about 400 KB. On the home page, a wide card shows only about the middle 60% of a 3:2 image's height, so keep titles, HUD and faces away from the top and bottom edges. Squarer images (4:3, square, portrait) are shown whole there, on a tinted band. Its own page always shows the whole image."
+        description: "1800 × 1200 (3:2), under about 400 KB. Your home page shows it as a wide card, with only about the middle 60% of a 3:2 image's height, so keep titles, HUD and faces away from the top and bottom edges. Squarer images (4:3, square, portrait) are shown whole there, on a tinted band. The Case Study's own page always shows the whole image."
         options:
           media: images
       - name: alt
         label: Alt text
         type: string
         description: "Alt text: one sentence saying what the image shows, read aloud to people who cannot see it (and used by search engines)."
-      - name: year
-        label: Year
-        type: string
-      - name: role
-        label: Your role
-        type: string
-      - name: links
-        label: Links
-        type: object
-        list: true
-        description: e.g. itch.io, Steam, a trailer.
-        fields:
-          - name: label
-            label: Link text
-            type: string
-            description: e.g. "Play it on itch.io". Defaults to "Open link".
-          - name: url
-            label: Address
-            type: string
-      - name: tags
-        label: Tags
-        type: string
-        list: true
+      - name: body
+        label: Description
+        type: rich-text
+        description: "A short opening, two or three sentences, that sets up the story your Sections will tell."
       - name: sections
         label: Sections (picture and text)
         type: object
@@ -169,7 +149,7 @@ content:
             - heading: Iteration
             - heading: Outcome
             - heading: Reflection
-        description: "Each section is a picture beside a block of text, shown after the description; the picture swaps sides with every section, and on phones they stack. A new entry starts with seven suggested headings. Fill in the ones that fit, in any order (drag to reorder); rename, repeat or delete them. A section with neither a picture nor text doesn't appear. Case Studies and Features only: a Note's page doesn't show Sections."
+        description: "Each Section is a picture beside a block of text, shown after the Description; the picture swaps sides with every Section, and on phones they stack. A new Case Study starts with seven suggested headings. Fill in the ones that fit, in any order (drag to reorder); rename, repeat or delete them. A Section with neither a picture nor text doesn't appear."
         fields:
           - name: heading
             label: Heading
@@ -189,10 +169,187 @@ content:
             label: Text
             type: text
             description: "A paragraph or two. Leave a blank line between paragraphs; `**bold**` and `[links](https://example.com)` work."
+      - name: links
+        label: Links
+        type: object
+        list: true
+        description: Optional. e.g. itch.io, Steam, a trailer.
+        fields:
+          - name: label
+            label: Link text
+            type: string
+            description: e.g. "Play it on itch.io". Defaults to "Open link".
+          - name: url
+            label: Address
+            type: string
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+        description: Optional.
+
+  - name: features
+    label: Features
+    type: collection
+    path: content/artifacts/features
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, weight, year]
+      sort: [weight, title]
+      default:
+        sort: weight
+        order: asc
+    fields:
       - name: weight
         label: Order
         type: number
-        description: "Order within this Artifact's Presentation: 1 comes first among your Case Studies, among your Features, or among your Notes. Your site always shows Case Studies first, then Features, then Notes."
+        description: "1 comes first among your Features. On your home page, Features always come after Case Studies and before Notes."
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: "The name of the work. Appears on your home page and as the heading of the Feature's own page."
+      - name: year
+        label: Year
+        type: string
+        description: Optional. Year or years of production.
+      - name: role
+        label: Your role
+        type: string
+        description: 'e.g. "Lead level designer" or "Artist, team of four". Shown on the Feature''s own page.'
+      - name: caption
+        label: Caption
+        type: string
+        description: 'One line under the image, e.g. "Superhero-themed puzzler; built over five months in Godot".'
+      - name: image
+        label: Image
+        type: image
+        description: "1800 × 1200 (3:2), under about 400 KB. Shown as a card on your home page, where it may be cropped. With no Case Studies, your first Feature gets a wide card (unless you have exactly two), which shows only about the middle 60% of a 3:2 image's height. The Feature's own page always shows the whole image."
+        options:
+          media: images
+      - name: alt
+        label: Alt text
+        type: string
+        description: "Alt text: one sentence saying what the image shows, read aloud to people who cannot see it (and used by search engines)."
+      - name: body
+        label: Description
+        type: rich-text
+        description: "A paragraph or two: what the work is, and what it shows about you."
+      - name: sections
+        label: Sections (picture and text)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.heading}"
+        description: "Optional. You will probably want one or two, or none. Each Section is a picture beside a block of text, shown after the Description; the picture swaps sides with every Section, and on phones they stack. A Section with neither a picture nor text doesn't appear."
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            description: e.g. "First prototype". Optional.
+          - name: image
+            label: Picture
+            type: image
+            description: Any shape; shown whole, about half the page wide.
+            options:
+              media: images
+          - name: alt
+            label: Alt text
+            type: string
+            description: "Alt text: one sentence saying what the image shows, read aloud to people who cannot see it (and used by search engines)."
+          - name: text
+            label: Text
+            type: text
+            description: "A paragraph or two. Leave a blank line between paragraphs; `**bold**` and `[links](https://example.com)` work."
+      - name: links
+        label: Links
+        type: object
+        list: true
+        description: Optional. e.g. itch.io, Steam, a trailer.
+        fields:
+          - name: label
+            label: Link text
+            type: string
+            description: e.g. "Play it on itch.io". Defaults to "Open link".
+          - name: url
+            label: Address
+            type: string
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+        description: Optional.
+
+  - name: notes
+    label: Notes
+    type: collection
+    path: content/artifacts/notes
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, weight, year]
+      sort: [weight, title]
+      default:
+        sort: weight
+        order: asc
+    fields:
+      - name: weight
+        label: Order
+        type: number
+        description: "1 comes first among your Notes. On your home page, Notes always come last, one line each."
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: "The name of the work. Appears on your home page and as the heading of the Note's own page."
+      - name: year
+        label: Year
+        type: string
+        description: Optional. Year or years of production.
+      - name: role
+        label: Your role
+        type: string
+        description: 'e.g. "Lead level designer" or "Artist, team of four". Shown on the Note''s own page.'
+      - name: caption
+        label: Caption
+        type: string
+        description: 'A short phrase shown beside the title, e.g. "Puzzle game; a passion project built in Godot".'
+      - name: image
+        label: Image
+        type: image
+        description: "About 1800 px on the long side, under about 400 KB. Shown whole on the Note's own page. It does not appear on your home page."
+        options:
+          media: images
+      - name: alt
+        label: Alt text
+        type: string
+        description: "Alt text: one sentence saying what the image shows, read aloud to people who cannot see it (and used by search engines)."
+      - name: body
+        label: Description
+        type: rich-text
+        description: "Two or three sentences: what the work is, and what it shows about you."
+      - name: links
+        label: Links
+        type: object
+        list: true
+        description: Optional. e.g. itch.io, Steam, a trailer.
+        fields:
+          - name: label
+            label: Link text
+            type: string
+            description: e.g. "Play it on itch.io". Defaults to "Open link".
+          - name: url
+            label: Address
+            type: string
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+        description: Optional.
 
   - name: gallery
     label: Gallery
@@ -280,12 +437,28 @@ content:
         label: What you did (optional)
         type: rich-text
         description: One to three sentences, ideally with a result you can point to.
-      - name: artifact
-        label: Related Artifact (optional)
+      - name: related_case_study
+        label: Related Case Study (optional)
         type: reference
-        description: Choose one of your Artifacts to link to it from this job.
+        description: Did one of your Case Studies come out of this job? Choose it to link to it.
         options:
-          collection: artifacts
+          collection: case-studies
+          label: "{title}"
+          search: title
+      - name: related_feature
+        label: Related Feature (optional)
+        type: reference
+        description: Did one of your Features come out of this job? Choose it to link to it.
+        options:
+          collection: features
+          label: "{title}"
+          search: title
+      - name: related_note
+        label: Related Note (optional)
+        type: reference
+        description: Did one of your Notes come out of this job? Choose it to link to it.
+        options:
+          collection: notes
           label: "{title}"
           search: title
 
