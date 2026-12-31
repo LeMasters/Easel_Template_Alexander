@@ -1,4 +1,4 @@
-{{- /* Colour scheme and typefaces chosen in data/style.yaml; anything unrecognised
+{{- /* Color scheme and typefaces chosen in data/style.yaml; anything unrecognized
        falls back to the defaults (ink; Atkinson for text, Fraunces for titles). */ -}}
 {{- $fonts := dict
     "source-serif" "source-serif/source-serif-4-latin-wght-normal.woff2"
@@ -36,9 +36,9 @@
          These tags travel with every page, so they work even where robots.txt
          cannot be read (sites in a subfolder, such as username.github.io/repo/).
          - tdm-reservation: W3C TDM Reservation Protocol; reserves text-and-data-
-           mining rights (the opt-out recognised by EU copyright law, Art. 4 CDSM).
+           mining rights (the opt-out recognized by EU copyright law, Art. 4 CDSM).
          - robots noai, noimageai: informal tags some AI crawlers and dataset
-           builders honour. Ignored by search engines; search is unaffected. */}}
+           builders honor. Ignored by search engines; search is unaffected. */}}
   {{- $set := site.Data.analytics | default dict -}}
   {{- if not $set.aiTraining }}
   <meta name="tdm-reservation" content="1">

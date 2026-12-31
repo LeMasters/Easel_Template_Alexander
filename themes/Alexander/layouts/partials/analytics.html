@@ -4,7 +4,7 @@
     code:     GoatCounter: the code chosen at sign-up ("janedoe"), or its address
               Cloudflare:  the site token, or the whole snippet copied from Cloudflare
   Students may paste a whole address or snippet; the code is picked out of it.
-  Nothing is added when the choice is "none", the code is missing or unrecognised
+  Nothing is added when the choice is "none", the code is missing or unrecognized
   (the build log then shows a warning), or the site is being previewed locally
   (hugo server), so a student's own previews are not counted.
   Both services set no cookies.
@@ -20,7 +20,7 @@
     {{- else }}{{ if findRE `^[a-z0-9][a-z0-9-]*$` $c 1 }}{{ $code = $c }}{{ end }}{{ end -}}
     {{- if $code }}
   <script data-goatcounter="https://{{ $code }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-    {{- else }}{{ warnf "Analytics: GoatCounter is chosen but the code %q was not recognised; no analytics added." $raw }}{{ end -}}
+    {{- else }}{{ warnf "Analytics: GoatCounter is chosen but the code %q was not recognized; no analytics added." $raw }}{{ end -}}
   {{- else if eq $service "cloudflare" -}}
     {{- $token := "" -}}
     {{- with findRESubmatch `token\\?"\s*:\s*\\?"([A-Za-z0-9]+)` $raw 1 }}{{ $token = index (index . 0) 1 }}

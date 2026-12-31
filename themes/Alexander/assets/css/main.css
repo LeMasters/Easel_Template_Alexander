@@ -10,7 +10,7 @@
    - Mobile first. Base rules are for the narrowest screens; wider layouts are
      added with container queries, which respond to the space a component
      actually has rather than to the size of the window.
-   - Every colour, typeface, size and space is a custom property in section 1.
+   - Every color, typeface, size and space is a custom property in section 1.
      Change the look there; the rest of the file only refers to them.
    - Class names follow the template file that outputs them, in BEM style:
      block (.masthead), element (.masthead__name), variant (.masthead--has-nav).
@@ -20,8 +20,8 @@
      by older browsers or preceded by a fallback. See "Fallback:" comments.
 
    Contents (search for the number, e.g. "== 5.")
-     1. Settings ............ custom properties (colours, type, space, layout)
-     2. Student choices ..... colour scheme and typefaces (data/style.yaml)
+     1. Settings ............ custom properties (colors, type, space, layout)
+     2. Student choices ..... color scheme and typefaces (data/style.yaml)
      3. Base ................ element defaults
      4. Layout .............. page width, sections
      5. Skip link ........... baseof.html
@@ -34,7 +34,7 @@
     12. Other pages ......... _default/single.html, _default/list.html, 404.html
     13. Buttons and pager ... partials/pager.html (previous / next)
     14. Bottom block ........ partials/bottom-block.html
-    15. User preferences .... reduced motion, forced colours
+    15. User preferences .... reduced motion, forced colors
     16. Print
    ========================================================================== */
 
@@ -44,8 +44,8 @@
 :root {
   color-scheme: light;
 
-  /* Colours: the default scheme ("ink"). The other schemes are in section 2.
-     Contrast ratios are against the background each colour is used on; every
+  /* Colors: the default scheme ("ink"). The other schemes are in section 2.
+     Contrast ratios are against the background each color is used on; every
      scheme meets WCAG AA (4.5:1) for every text pairing. */
   --color-text: #16181b;            /* 17.8:1 on the background */
   --color-text-muted: #5d636b;      /* 6.1:1 */
@@ -135,9 +135,9 @@
 /* baseof.html writes the student's choices from data/style.yaml onto <html>,
    e.g. <html data-palette="dusk" data-text-font="inter" data-title-font="fraunces">.
    Contrast (lowest text pairing): ink 5.2:1, dusk 5.5:1.
-   Checked with dev/check_palettes.py; run it after changing any colour. */
+   Checked with dev/check_palettes.py; run it after changing any color. */
 
-/* Colour schemes. "ink" is the default (section 1). */
+/* Color schemes. "ink" is the default (section 1). */
 [data-palette="dusk"] {             /* lavender-white, violet accent */
   --color-text: #1c1a25;
   --color-text-muted: #5f5a70;
@@ -230,7 +230,7 @@ a {
   text-underline-offset: 0.18em;
 }
 
-/* Links in running text, and contact links, take the scheme's accent colour. */
+/* Links in running text, and contact links, take the scheme's accent color. */
 .about__text a,
 .project__body a,
 .entry__body a,
@@ -248,7 +248,7 @@ a {
 
 /* == 4. Layout ============================================================== */
 
-/* Centres content and keeps it off the screen edges. */
+/* Centers content and keeps it off the screen edges. */
 .wrap {
   inline-size: 100%;
   max-inline-size: var(--page-max-width);
@@ -591,7 +591,7 @@ a {
 }
 
 /* A wide card whose image is squarer than 1.4:1 (set in artifact-card.html): the
-   whole image, centred on the tinted placeholder band, instead of a crop. */
+   whole image, centered on the tinted placeholder band, instead of a crop. */
 .card__frame--whole img {
   object-fit: contain;
 }
@@ -845,7 +845,7 @@ a {
   font-weight: var(--weight-bold);
 }
 
-/* Tool logo (0.7.0): inlined SVG in the text colour, about a capital's height and a half. */
+/* Tool logo (0.7.0): inlined SVG in the text color, about a capital's height and a half. */
 .tool__logo {
   flex: none;
   inline-size: 1.15em;
@@ -1004,7 +1004,7 @@ a {
 }
 
 /* Case study: label, title, caption and description in a box outlined in the
-   colour scheme's accent, as wide as its content (the description keeps its
+   color scheme's accent, as wide as its content (the description keeps its
    40rem measure). */
 .study__intro {
   inline-size: fit-content;
@@ -1129,10 +1129,10 @@ a {
 }
 
 /* A rule between sections that are shown: each section after another gets a line
-   above it, centred in the space between. Empty sections are never written
+   above it, centered in the space between. Empty sections are never written
    (artifact-sections.html), so rules cannot stack. Stacked (narrow), the line is
-   drawn in the muted text colour so a section's start is easy to see; side by
-   side it goes back to the pale rule colour (below). */
+   drawn in the muted text color so a section's start is easy to see; side by
+   side it goes back to the pale rule color (below). */
 .sections__row + .sections__row {
   padding-block-start: var(--space-xl);
   border-block-start: 1px solid var(--color-text-muted);
@@ -1145,6 +1145,16 @@ a {
 
 .sections__image img {
   inline-size: 100%;
+}
+
+/* A picture's own caption (0.10.0), under it. The background hides the tint that
+   shows behind a picture while it loads. */
+.sections__caption {
+  padding-block-start: var(--space-xs);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-text-muted);
+  background: var(--color-bg);
 }
 
 .sections__text {
@@ -1233,6 +1243,36 @@ a {
     object-position: left top;      /* picture on the right: against the text */
   }
 
+  /* With a caption (0.10.0): picture and caption share the box as a column. The
+     picture gives up height until both fit, so the caption stays right under it. */
+  .sections__row--left .sections__image--captioned,
+  .sections__row--right .sections__image--captioned {
+    contain: size;                  /* its content doesn't set the row's height */
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sections__row--left .sections__image--captioned .sections__open,
+  .sections__row--right .sections__image--captioned .sections__open {
+    position: static;
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+
+  .sections__row--left .sections__image--captioned img,
+  .sections__row--right .sections__image--captioned img {
+    position: static;
+    flex: 0 1 auto;
+    min-block-size: 0;
+    block-size: auto;
+  }
+
+  .sections__row--left .sections__caption {
+    text-align: end;                /* against the text, like the picture */
+  }
+
   /* The text's top lines up with the picture's top. */
   .sections__row--left .sections__text,
   .sections__row--right .sections__text {
@@ -1315,7 +1355,8 @@ html:has(.sections__dialog[open]) {
 
 .sections__dialog-image {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   margin: 0;
 }
 
@@ -1324,6 +1365,13 @@ html:has(.sections__dialog[open]) {
   max-block-size: 60vh;
   max-block-size: 60svh;
   object-fit: contain;
+}
+
+.sections__dialog-caption {
+  margin-block-start: var(--space-xs);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-text-muted);
 }
 
 .sections__dialog-text {
@@ -1446,7 +1494,7 @@ html:has(.sections__dialog[open]) {
   margin: 0;
 }
 
-/* The whole image, centred on a tinted band; never taller than most of the
+/* The whole image, centered on a tinted band; never taller than most of the
    screen. Fallback first (vh), then svh. */
 .gallery-item__frame {
   display: flex;
@@ -1616,7 +1664,7 @@ html:has(.sections__dialog[open]) {
   }
 }
 
-/* Windows High Contrast and similar: the system replaces colours, so borders
+/* Windows High Contrast and similar: the system replaces colors, so borders
    and outlines carry the structure. */
 @media (forced-colors: active) {
   .button,

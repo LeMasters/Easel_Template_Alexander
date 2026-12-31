@@ -12,14 +12,14 @@
 #                                        Artifacts form, content/artifacts/*.md, with a
 #                                        Presentation dropdown (key presentation)
 #   Gallery     content/gallery/*.md     one file per image; body = caption;
-#                                        home = show on the home page
+#                                        home = show on the Portfolio Main Page
 #   Experience  content/experience/*.md  one file per job; body = optional detail;
 #                                        related_case_study, related_feature, related_note
 #                                        = dropdowns of the Artifacts (one "artifact"
 #                                        dropdown in 0.8.x)
 #   Education   content/education/*.md   one file per degree; body = optional detail
 #   Tools       data/tools.yaml          a list: tool name + optional note
-#   Appearance  data/style.yaml          colour scheme; typeface for text and for titles
+#   Appearance  data/style.yaml          color scheme; typeface for text and for titles
 #   Analytics   data/analytics.yaml      visitor statistics (service, code); AI-training
 #                                        choice; Google Search Console code
 #
@@ -48,7 +48,7 @@ content:
         label: Your name
         type: string
         required: true
-        description: Shown in large letters at the top of your home page.
+        description: Shown in large letters at the top of every page.
       - name: expertise
         label: Area of expertise
         type: string
@@ -56,6 +56,7 @@ content:
       - name: body
         label: About you (the About section; leave empty to hide it)
         type: rich-text
+        description: "Pasting from Google Docs? Use Cmd-Shift-V (Windows: Ctrl-Shift-V), or it arrives in bold."
       - name: resume
         label: Résumé (PDF)
         type: file
@@ -102,12 +103,13 @@ content:
       - name: weight
         label: Order
         type: number
-        description: "1 comes first among your Case Studies. On your home page, Case Studies always come before Features and Notes. Use them sparingly: most Portfolios have only one or two."
+        required: true
+        description: "1 comes first among your Case Studies. On your Portfolio Main Page, Case Studies always come before Features and Notes. Use them sparingly: most Portfolios have only one or two."
       - name: title
         label: Title
         type: string
         required: true
-        description: "The name of the work. Appears on your home page and as the heading of the Case Study's own page."
+        description: "The name of the work. Appears on your Portfolio Main Page and as the heading of the Case Study's own page."
       - name: year
         label: Year
         type: string
@@ -115,15 +117,18 @@ content:
       - name: role
         label: Your role
         type: string
+        required: true
         description: 'e.g. "Lead level designer" or "Artist, team of four". Shown on the Case Study''s own page.'
       - name: caption
         label: Caption
         type: string
+        required: true
         description: 'One line under the image, e.g. "Co-op stealth game; a year-long capstone built in Unreal".'
       - name: image
         label: Image
         type: image
-        description: "1800 × 1200 (3:2), under about 400 KB. Your home page shows it as a wide card, with only about the middle 60% of a 3:2 image's height, so keep titles, HUD and faces away from the top and bottom edges. Squarer images (4:3, square, portrait) are shown whole there, on a tinted band. The Case Study's own page always shows the whole image."
+        required: true
+        description: "Wait for the picture to appear here before you click Create entry or Save. 1800 × 1200 (3:2), under about 400 KB. Your Portfolio Main Page shows it as a wide card, with only about the middle 60% of a 3:2 image's height, so keep titles, HUD and faces away from the top and bottom edges. Squarer images (4:3, square, portrait) are shown whole there, on a tinted band. The Case Study's own page always shows the whole image."
         options:
           media: images
       - name: alt
@@ -133,7 +138,8 @@ content:
       - name: body
         label: Description
         type: rich-text
-        description: "A short opening, two or three sentences, that sets up the story your Sections will tell."
+        required: true
+        description: "A short opening, two or three sentences, that sets up the story your Sections will tell. Pasting from Google Docs? Use Cmd-Shift-V (Windows: Ctrl-Shift-V), or it arrives in bold."
       - name: sections
         label: Sections (picture and text)
         type: object
@@ -158,17 +164,21 @@ content:
           - name: image
             label: Picture
             type: image
-            description: Any shape; shown whole, about half the page wide.
+            description: Any shape; shown whole, about half the page wide. Wait for the picture to appear here before you save.
             options:
               media: images
           - name: alt
             label: Alt text
             type: string
             description: "Alt text: one sentence saying what the image shows, read aloud to people who cannot see it (and used by search engines)."
+          - name: caption
+            label: Picture caption
+            type: string
+            description: 'Optional. One line shown under the picture, e.g. "Second prototype, photographed after the first playtest".'
           - name: text
             label: Text
-            type: text
-            description: "A paragraph or two. Leave a blank line between paragraphs; `**bold**` and `[links](https://example.com)` work."
+            type: rich-text
+            description: "A paragraph or two. It is shown beside the picture. Pasting from Google Docs? Use Cmd-Shift-V (Windows: Ctrl-Shift-V), or it arrives in bold."
       - name: links
         label: Links
         type: object
@@ -186,7 +196,7 @@ content:
         label: Tags
         type: string
         list: true
-        description: Optional.
+        description: Optional. One tag in each box; Add item gives you another.
 
   - name: features
     label: Features
@@ -205,12 +215,13 @@ content:
       - name: weight
         label: Order
         type: number
-        description: "1 comes first among your Features. On your home page, Features always come after Case Studies and before Notes."
+        required: true
+        description: "1 comes first among your Features. On your Portfolio Main Page, Features always come after Case Studies and before Notes."
       - name: title
         label: Title
         type: string
         required: true
-        description: "The name of the work. Appears on your home page and as the heading of the Feature's own page."
+        description: "The name of the work. Appears on your Portfolio Main Page and as the heading of the Feature's own page."
       - name: year
         label: Year
         type: string
@@ -218,15 +229,18 @@ content:
       - name: role
         label: Your role
         type: string
+        required: true
         description: 'e.g. "Lead level designer" or "Artist, team of four". Shown on the Feature''s own page.'
       - name: caption
         label: Caption
         type: string
+        required: true
         description: 'One line under the image, e.g. "Superhero-themed puzzler; built over five months in Godot".'
       - name: image
         label: Image
         type: image
-        description: "1800 × 1200 (3:2), under about 400 KB. Shown as a card on your home page, where it may be cropped. With no Case Studies, your first Feature gets a wide card (unless you have exactly two), which shows only about the middle 60% of a 3:2 image's height. The Feature's own page always shows the whole image."
+        required: true
+        description: "Wait for the picture to appear here before you click Create entry or Save. 1800 × 1200 (3:2), under about 400 KB. Shown as a card on your Portfolio Main Page, where it may be cropped. With no Case Studies, your first Feature gets a wide card (unless you have exactly two), which shows only about the middle 60% of a 3:2 image's height. The Feature's own page always shows the whole image."
         options:
           media: images
       - name: alt
@@ -236,7 +250,8 @@ content:
       - name: body
         label: Description
         type: rich-text
-        description: "A paragraph or two: what the work is, and what it shows about you."
+        required: true
+        description: "A paragraph or two: what the work is, and what it shows about you. Pasting from Google Docs? Use Cmd-Shift-V (Windows: Ctrl-Shift-V), or it arrives in bold."
       - name: sections
         label: Sections (picture and text)
         type: object
@@ -253,17 +268,21 @@ content:
           - name: image
             label: Picture
             type: image
-            description: Any shape; shown whole, about half the page wide.
+            description: Any shape; shown whole, about half the page wide. Wait for the picture to appear here before you save.
             options:
               media: images
           - name: alt
             label: Alt text
             type: string
             description: "Alt text: one sentence saying what the image shows, read aloud to people who cannot see it (and used by search engines)."
+          - name: caption
+            label: Picture caption
+            type: string
+            description: 'Optional. One line shown under the picture, e.g. "Second prototype, photographed after the first playtest".'
           - name: text
             label: Text
-            type: text
-            description: "A paragraph or two. Leave a blank line between paragraphs; `**bold**` and `[links](https://example.com)` work."
+            type: rich-text
+            description: "A paragraph or two. It is shown beside the picture. Pasting from Google Docs? Use Cmd-Shift-V (Windows: Ctrl-Shift-V), or it arrives in bold."
       - name: links
         label: Links
         type: object
@@ -281,7 +300,7 @@ content:
         label: Tags
         type: string
         list: true
-        description: Optional.
+        description: Optional. One tag in each box; Add item gives you another.
 
   - name: notes
     label: Notes
@@ -300,12 +319,13 @@ content:
       - name: weight
         label: Order
         type: number
-        description: "1 comes first among your Notes. On your home page, Notes always come last, one line each."
+        required: true
+        description: "1 comes first among your Notes. On your Portfolio Main Page, Notes always come last, one line each."
       - name: title
         label: Title
         type: string
         required: true
-        description: "The name of the work. Appears on your home page and as the heading of the Note's own page."
+        description: "The name of the work. Appears on your Portfolio Main Page and as the heading of the Note's own page."
       - name: year
         label: Year
         type: string
@@ -313,15 +333,18 @@ content:
       - name: role
         label: Your role
         type: string
+        required: true
         description: 'e.g. "Lead level designer" or "Artist, team of four". Shown on the Note''s own page.'
       - name: caption
         label: Caption
         type: string
+        required: true
         description: 'A short phrase shown beside the title, e.g. "Puzzle game; a passion project built in Godot".'
       - name: image
         label: Image
         type: image
-        description: "About 1800 px on the long side, under about 400 KB. Shown whole on the Note's own page. It does not appear on your home page."
+        required: true
+        description: "Wait for the picture to appear here before you click Create entry or Save. About 1800 px on the long side, under about 400 KB. Shown whole on the Note's own page. It does not appear on your Portfolio Main Page."
         options:
           media: images
       - name: alt
@@ -331,7 +354,8 @@ content:
       - name: body
         label: Description
         type: rich-text
-        description: "Two or three sentences: what the work is, and what it shows about you."
+        required: true
+        description: "Two or three sentences: what the work is, and what it shows about you. Pasting from Google Docs? Use Cmd-Shift-V (Windows: Ctrl-Shift-V), or it arrives in bold."
       - name: links
         label: Links
         type: object
@@ -349,7 +373,7 @@ content:
         label: Tags
         type: string
         list: true
-        description: Optional.
+        description: Optional. One tag in each box; Add item gives you another.
 
   - name: gallery
     label: Gallery
@@ -365,11 +389,21 @@ content:
         sort: weight
         order: asc
     fields:
+      - name: weight
+        label: Order
+        type: number
+        required: true
+        description: 1 appears first. Delete every entry to hide the Gallery.
       - name: title
         label: Title
         type: string
         required: true
         description: Shown under the thumbnail in the Gallery and above the caption on the image's own page.
+      - name: body
+        label: Caption
+        type: rich-text
+        required: true
+        description: "Shown under the image on its own page. Write it like a museum label. Pasting from Google Docs? Use Cmd-Shift-V (Windows: Ctrl-Shift-V), or it arrives in bold."
       - name: image
         label: Image
         type: image
@@ -377,23 +411,15 @@ content:
         description: Any shape. The gallery shows a square crop; the image's own page shows it whole. Up to 2000 px on the long side, under about 500 KB.
         options:
           media: images
-      - name: home
-        label: Show on home page
-        type: boolean
-        default: false
-        description: Ticked images appear in the Gallery section of your home page, in Order, as many as you tick. If you tick none, the first five appear. Every image is always on the full Gallery page.
       - name: alt
         label: Alt text
         type: string
         description: "Alt text: one sentence saying what the image shows, read aloud to people who cannot see it (and used by search engines)."
-      - name: weight
-        label: Order
-        type: number
-        description: 1 appears first.
-      - name: body
-        label: Caption
-        type: rich-text
-        description: The explainer text under the image on its own page. Delete every entry to hide the Gallery.
+      - name: home
+        label: Show on Portfolio Main Page
+        type: boolean
+        default: false
+        description: Ticked images appear in the Gallery section of your Portfolio Main Page, in Order, as many as you tick. If you tick none, the first five appear. Every image is always on the full Gallery page.
 
   - name: experience
     label: Experience
@@ -409,6 +435,11 @@ content:
         sort: weight
         order: asc
     fields:
+      - name: weight
+        label: Order
+        type: number
+        required: true
+        description: "1 appears first. Usually, current roles come first, then the most recent. If another role matters more to the work you want, put it first."
       - name: role
         label: Role
         type: string
@@ -417,6 +448,7 @@ content:
       - name: organization
         label: Organization
         type: string
+        required: true
       - name: website
         label: Organization's website (optional)
         type: string
@@ -428,19 +460,16 @@ content:
       - name: dates
         label: Dates
         type: string
+        required: true
         description: e.g. "May–Aug 2026" or "Fall 2025 – present".
-      - name: weight
-        label: Order
-        type: number
-        description: 1 appears first. Usually the most recent.
       - name: body
         label: What you did (optional)
         type: rich-text
-        description: One to three sentences, ideally with a result you can point to.
+        description: "One to three sentences, ideally with a result you can point to. Pasting from Google Docs? Use Cmd-Shift-V (Windows: Ctrl-Shift-V), or it arrives in bold."
       - name: related_case_study
         label: Related Case Study (optional)
         type: reference
-        description: Did one of your Case Studies come out of this job? Choose it to link to it.
+        description: Did one of your Case Studies come out of this job? Click the box, then choose it from the list to link to it.
         options:
           collection: case-studies
           label: "{title}"
@@ -448,7 +477,7 @@ content:
       - name: related_feature
         label: Related Feature (optional)
         type: reference
-        description: Did one of your Features come out of this job? Choose it to link to it.
+        description: Did one of your Features come out of this job? Click the box, then choose it from the list to link to it.
         options:
           collection: features
           label: "{title}"
@@ -456,7 +485,7 @@ content:
       - name: related_note
         label: Related Note (optional)
         type: reference
-        description: Did one of your Notes come out of this job? Choose it to link to it.
+        description: Did one of your Notes come out of this job? Click the box, then choose it from the list to link to it.
         options:
           collection: notes
           label: "{title}"
@@ -476,6 +505,11 @@ content:
         sort: weight
         order: asc
     fields:
+      - name: weight
+        label: Order
+        type: number
+        required: true
+        description: 1 appears first.
       - name: degree
         label: Degree or certificate
         type: string
@@ -484,17 +518,16 @@ content:
       - name: school
         label: School
         type: string
+        required: true
       - name: year
         label: Year
         type: string
+        required: true
         description: e.g. "2027" or "2023–2027".
-      - name: weight
-        label: Order
-        type: number
-        description: 1 appears first.
       - name: body
         label: Details (optional)
         type: rich-text
+        description: "Pasting from Google Docs? Use Cmd-Shift-V (Windows: Ctrl-Shift-V), or it arrives in bold."
 
   - name: tools
     label: Tools
@@ -560,7 +593,7 @@ content:
       - name: note
         label: Note (optional)
         type: string
-        description: 'General only: how long, how much, or what kind of work, e.g. "C#; three years" or "used on two team projects". For Traditional media, name the media: "pen and ink, coloured pencil, acrylic on canvas". Shown under the tool on your home page. Leave out anything about one Artifact; that belongs in that Artifact''s own Sections.'
+        description: 'General only: how long, how much, or what kind of work, e.g. "C#; three years" or "used on two team projects". For Traditional media, name the media: "pen and ink, colored pencil, acrylic on canvas". Shown under the tool on your Portfolio Main Page. Leave out anything about one Artifact; that belongs in that Artifact''s own Sections.'
 
   - name: style
     label: Appearance
@@ -569,7 +602,7 @@ content:
     format: yaml
     fields:
       - name: palette
-        label: Colour scheme
+        label: Color scheme
         type: select
         description: Applies to every page. Both are checked for readability.
         options:
