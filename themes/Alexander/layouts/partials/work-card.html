@@ -50,7 +50,7 @@
     {{- end }}
   </div>
   <div class="card__caption">
-    <span class="card__kind">{{ partial "presentation-format-label.html" $p }}</span>
+    <span class="card__format">{{ partial "presentation-format-label.html" $p }}</span>
     {{ printf "<%s class=\"card__title\">" $h | safeHTML }}<a class="card__link" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ printf "</%s>" $h | safeHTML }}
     {{- with $p.Params.caption }}<p class="card__sub">{{ . }}</p>{{ end }}
   </div>

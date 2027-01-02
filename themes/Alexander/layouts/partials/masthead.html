@@ -3,20 +3,33 @@
   menu (small type), and their area of expertise. On wide screens the name is set on two
   rows (partials/name-lines.html) with the menu beside it, aligned to its top; on narrow
   screens the rows run together on one line, beside the Menu button.
-  On the home page the name is the page's main heading; elsewhere it links back home.
+  On the home page the name is the page's main heading, with the word "Portfolio" under
+  it, set exactly as wide as the name's widest row; elsewhere the name links back home.
+
+  The word's width: its letters are spread across the name's box (CSS, space-between), so
+  it always fits. Its size is worked out here from the number of characters in the name's
+  longest row (--word-rows, wide screens) or in the whole name (--word-line, narrow
+  screens), so short names get small letters and long names larger, more open ones.
 */ -}}
 {{- $home := site.Home -}}
 {{- $name := $home.Params.name | default "Your Name" -}}
 {{- $lines := partial "name-lines.html" $name -}}
 {{- $rows := slice -}}
 {{- range $lines }}{{ $rows = $rows | append (printf `<span class="masthead__name-row">%s</span>` (. | htmlEscape)) }}{{ end -}}
+{{- $longest := 0 -}}
+{{- range $lines }}{{ $longest = math.Max $longest (strings.RuneCount .) }}{{ end -}}
+{{- /* em of the name's size; 0.066 ≈ a name character's width ÷ the word's width, at 1em. */ -}}
+{{- $wordRows := math.Min 0.6 (math.Max 0.2 (mul 0.066 $longest)) -}}
+{{- $wordLine := math.Min 0.6 (math.Max 0.2 (mul 0.066 (strings.RuneCount $name))) -}}
 {{- $nameHTML := delimit $rows " " | safeHTML -}}
 {{- $hasNav := gt (len (partialCached "sections.html" . "sections")) 0 -}}
 <header class="masthead{{ if $hasNav }} masthead--has-nav{{ end }}">
   <div class="wrap">
     {{ partial "nav.html" . }}
     {{- if .IsHome }}
-    <h1 class="masthead__name">{{ $nameHTML }}</h1>
+    <h1 class="masthead__name">{{ $nameHTML }}
+      {{- /* Read as one word, not nine letters: role="img" with a label. */}}
+      <span class="masthead__word" role="img" aria-label="Portfolio" style="--word-rows: {{ printf "%.3f" $wordRows | safeCSS }}em; --word-line: {{ printf "%.3f" $wordLine | safeCSS }}em">{{ range split "Portfolio" "" }}<span>{{ . }}</span>{{ end }}</span></h1>
     {{- else }}
     <p class="masthead__name"><a href="{{ $home.RelPermalink }}">{{ $nameHTML }}</a></p>
     {{- end }}

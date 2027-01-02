@@ -42,7 +42,7 @@
       <ul class="samples__list">
         {{- range . }}
         <li class="sample">
-          <span class="sample__title"><span class="sample__kind">{{ partial "presentation-format-label.html" . }}</span><a class="sample__link" href="{{ .RelPermalink }}">{{ .Title }}</a></span>
+          <span class="sample__title"><span class="sample__format">{{ partial "presentation-format-label.html" . }}</span><a class="sample__link" href="{{ .RelPermalink }}">{{ .Title }}</a></span>
           {{- with .Params.caption }}<span class="sample__sub">{{ . }}</span>{{ end }}
           {{- with .Params.year }}<span class="sample__year">{{ . }}</span>{{ end }}
         </li>

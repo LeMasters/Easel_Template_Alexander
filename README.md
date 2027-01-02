@@ -66,7 +66,7 @@ Each work is one thing you made or contributed to, from a napkin sketch to a who
 
 | Presentation Format | On the Portfolio Main Page | Its own page |
 |---|---|---|
-| **Case Study** (demonstrates judgment) | A full-width card at the top | A long read: your title, caption and description in an outlined box; role, year, tags and links, plus a contents list when you use three or more headings; the image; then your Sections |
+| **Case Study** (demonstrates judgment) | A full-width card at the top, image and title in one outlined box | A long read: your title, in color; caption and description in an outlined box; role, year, tags and links, plus a contents list when you use three or more headings; the image; then your Sections |
 | **Project** (demonstrates accomplishment) | A card, laid out as below | Title, caption and description in an outlined box; links and tags; the image; then your Sections |
 | **Sample** (demonstrates skill) | One line in a list at the end of the Work section | A short page: title, image, description, links, tags (no Sections) |
 
@@ -141,7 +141,7 @@ Your site starts at `https://your-username.github.io/your-repository/`. You can 
 
 ### Which template made your site
 
-The small print at the very bottom of your Portfolio Main Page ends with the template's name and version, e.g. "Template: Alexander 0.11.0". It tells your instructors which version of the template your site was made from. It changes only if the template files in `themes/Alexander/` are updated.
+The small print at the very bottom of your Portfolio Main Page ends with the template's name and version, e.g. "Template: Alexander 0.11.1". It tells your instructors which version of the template your site was made from. It changes only if the template files in `themes/Alexander/` are updated.
 
 ## Where your content lives
 

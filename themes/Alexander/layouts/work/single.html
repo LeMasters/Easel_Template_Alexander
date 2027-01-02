@@ -5,11 +5,10 @@
   "Sample" (partials/presentation-format-label.html), then:
     project     title, year | role, caption and description in a box outlined in the
                 accent color; link buttons, tags; the image; then the Sections
-    case-study  a long read, in one column: title, caption and the
-                description, together in a box outlined in the accent color; the title
-                again, before the Sections; then an at-a-glance panel (role, year, tags, links, and
-                a contents list when the description and sections have three or more
-                headings), then the image
+    case-study  a long read, in one column: title, in the accent color; caption and
+                description in a box outlined in the same color; then an at-a-glance
+                panel (role, year, tags, links, and a contents list when the description
+                and Sections have three or more headings), then the image
     sample      a narrower column, smaller title: title, year | role, caption, image,
                 description, link buttons, tags. No Sections, even if the file has some.
   Case Studies and Projects then show their Sections, if any
@@ -17,19 +16,24 @@
   The outlined box is .study__intro for both (Case Study and Project).
   CSS blocks: .work for every work, .study for the parts only a Case Study has.
 */ -}}
-{{- $kind := partial "presentation-format.html" . -}}
-{{- $boxed := in (slice "case-study" "project") $kind -}}
+{{- $format := partial "presentation-format.html" . -}}
+{{- $boxed := in (slice "case-study" "project") $format -}}
 {{- $g := partialCached "work-groups.html" . "work-groups" -}}
 {{- $links := where (.Params.links | default slice) "url" "!=" "" -}}
-{{- $sizes := cond (eq $kind "sample") "(min-width: 48rem) 44rem, 94vw" "(min-width: 74rem) 69rem, 94vw" -}}
+{{- $sizes := cond (eq $format "sample") "(min-width: 48rem) 44rem, 94vw" "(min-width: 74rem) 69rem, 94vw" -}}
 {{ partial "masthead.html" . }}
 
-<main id="main" class="wrap work work--{{ $kind }}">
+<main id="main" class="wrap work work--{{ $format }}">
   <article>
-    <p class="work__kind{{ if eq $kind "case-study" }} study__kind{{ end }}">{{ partial "presentation-format-label.html" . }}</p>
+    <p class="work__format{{ if eq $format "case-study" }} study__format{{ end }}">{{ partial "presentation-format-label.html" . }}</p>
+    {{- if eq $format "case-study" }}
+    <h1 class="work__title study__title">{{ .Title }}</h1>
+    {{- end }}
     <header class="work__head{{ if $boxed }} study__intro{{ end }}">
+      {{- if ne $format "case-study" }}
       <h1 class="work__title">{{ .Title }}</h1>
-      {{- if ne $kind "case-study" }}
+      {{- end }}
+      {{- if ne $format "case-study" }}
       {{- $meta := slice -}}
       {{- with .Params.year }}{{ $meta = $meta | append . }}{{ end -}}
       {{- with .Params.role }}{{ $meta = $meta | append . }}{{ end -}}
@@ -39,7 +43,7 @@
       {{- if $boxed }}{{ with .Content }}<div class="work__body study__body">{{ . }}</div>{{ end }}{{ end }}
     </header>
 
-    {{- if eq $kind "case-study" }}
+    {{- if eq $format "case-study" }}
     {{- /* Contents: the description's second-level headings, then the sections'
            headings, if there are three or more in all. */ -}}
     {{- $toc := slice -}}
@@ -78,16 +82,9 @@
       {{ partial "img.html" (dict "src" . "alt" ($.Params.alt | default "") "sizes" $sizes) }}
     </figure>
     {{- end }}
-    {{- /* The title again, leading into the Sections (when any are shown). A
-           visual repeat: hidden from screen readers, which already have the h1. */ -}}
-    {{- $shown := false -}}
-    {{- range (.Params.sections | default slice) }}{{ if or .image .text }}{{ $shown = true }}{{ end }}{{ end -}}
-    {{- if $shown }}
-    <p class="study__retitle" aria-hidden="true">{{ .Title }}</p>
-    {{- end }}
 
     {{- else }}
-    {{- if eq $kind "sample" }}
+    {{- if eq $format "sample" }}
     {{- with .Params.image }}
     <figure class="work__image">
       {{ partial "img.html" (dict "src" . "alt" ($.Params.alt | default "") "eager" true "sizes" $sizes) }}
@@ -103,7 +100,7 @@
     {{- with .Params.tags }}
     <ul class="work__tags" aria-label="Tags">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
     {{- end }}
-    {{- if eq $kind "project" }}
+    {{- if eq $format "project" }}
     {{- with .Params.image }}
     <figure class="work__image">
       {{ partial "img.html" (dict "src" . "alt" ($.Params.alt | default "") "eager" true "sizes" $sizes) }}
@@ -112,7 +109,7 @@
     {{- end }}
     {{- end }}
 
-    {{- if ne $kind "sample" }}
+    {{- if ne $format "sample" }}
     {{ partial "work-sections.html" (dict "page" .) }}
     {{- end }}
   </article>

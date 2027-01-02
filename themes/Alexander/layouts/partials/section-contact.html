@@ -1,9 +1,11 @@
-{{- /* Contact: email, other links, résumé — from content/_index.md. */ -}}
+{{- /* Contact: email, LinkedIn, GitHub, other links, résumé (the order the bottom block uses) — from content/_index.md. */ -}}
 {{- $home := site.Home -}}
 <section id="contact" class="wrap section" aria-labelledby="contact-h">
   <h2 id="contact-h" class="section__title">Contact</h2>
   <ul class="contact__list">
     {{- with $home.Params.email }}<li><a href="mailto:{{ . }}">{{ . }}</a></li>{{ end }}
+    {{- with $home.Params.linkedin }}<li><a href="{{ partial "url.html" . }}" rel="me">LinkedIn</a></li>{{ end }}
+    {{- with $home.Params.github }}<li><a href="{{ partial "url.html" . }}" rel="me">GitHub</a></li>{{ end }}
     {{- range where ($home.Params.links | default slice) "url" "!=" "" }}<li><a href="{{ partial "url.html" .url }}" rel="me">{{ .label | default .url }}</a></li>{{ end }}
     {{- with $home.Params.resume }}<li><a class="button" href="{{ partial "url.html" . }}">Résumé (PDF)</a></li>{{ end }}
   </ul>

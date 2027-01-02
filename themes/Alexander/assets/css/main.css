@@ -51,6 +51,7 @@
   --color-text-muted: #5d636b;      /* 6.1:1 */
   --color-bg: #ffffff;
   --color-rule: #e3e5e8;            /* thin dividing lines */
+  --color-outline: #aeb4bc;         /* box around a wide card (decorative) */
   --color-placeholder: #eceef0;     /* behind images while they load */
   --color-accent: #2a4bc4;          /* links, buttons, focus rings, menu: 7.2:1 */
   --color-block-bg: #16181b;        /* bottom block */
@@ -72,7 +73,7 @@
   --font-title: var(--typeface-fraunces);
   --tracking-title: -0.02em;        /* letter-spacing for large titles */
   --tracking-label: 0.06em;         /* section labels */
-  --tracking-caps: 0.08em;          /* small capitals: menu, kind labels, contents title */
+  --tracking-caps: 0.08em;          /* small capitals: menu, Presentation Format labels, contents title */
   --tracking-caps-wide: 0.1em;      /* the "Case Study" label above the box */
 
   /* Type sizes. Fluid sizes mix rem and vw, so they still grow when a reader zooms. */
@@ -86,7 +87,7 @@
   --text-menu: 1.05rem;                                 /* links in the phone menu */
   --text-card-sub-3: clamp(0.8rem, 0.6rem + 0.9cqi, 0.92rem); /* captions in rows of three (container units resolve where used) */
   --text-icon: 2rem;                                    /* the dialog's close button (×) */
-  --title-xs: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);   /* gallery image title */
+  --title-xs: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);   /* Gallery Item title */
   --title-sm: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);      /* title of a work, bottom-block name */
   --title-lg: clamp(2.1rem, 1.2rem + 4.2vw, 4.5rem);    /* the name in the header */
 
@@ -116,6 +117,8 @@
 
   /* Layout */
   --page-max-width: 72rem;                              /* widest the content gets */
+  --measure: 40rem;                                     /* widest a column of reading text gets */
+  --indent: clamp(1.25rem, 0.9rem + 1.2vw, 2rem);       /* Experience and Education entries, under their dates */
   --page-gutter: clamp(1rem, 0.6rem + 1.8vw, 1.75rem);  /* space at the left and right edges */
   --section-image-min: 14rem;                           /* shortest a Sections picture gets beside its text */
   /* --header-height is set by the script in baseof.html (the sticky header's
@@ -143,6 +146,7 @@
   --color-text-muted: #5f5a70;
   --color-bg: #faf9fd;
   --color-rule: #e3e0ee;
+  --color-outline: #b7b0cb;
   --color-placeholder: #ebe9f4;
   --color-accent: #5b34b8;
   --color-block-bg: #221b3a;
@@ -359,6 +363,21 @@ a {
   line-height: var(--leading-none);
 }
 
+/* "PORTFOLIO", under the name on the home page: the letters are spread over the
+   name's box, which is as wide as the name's widest row. Sizes come from
+   masthead.html. */
+.masthead__word {
+  display: flex;
+  justify-content: space-between;
+  margin-block-start: 0.45em;
+  font-family: var(--font-text);
+  font-size: var(--word-line);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
 .masthead__name a {
   text-decoration: none;
 }
@@ -399,7 +418,8 @@ a {
 }
 
 .masthead--has-nav .masthead__name {
-  padding-inline-end: 6rem;         /* keeps a long name clear of the Menu button */
+  inline-size: fit-content;         /* so the word under the name is as wide as the name */
+  max-inline-size: calc(100% - 6rem); /* keeps a long name clear of the Menu button */
 }
 
 .sitenav__menu summary {
@@ -461,7 +481,11 @@ a {
   }
 
   .masthead--has-nav .masthead__name {
-    padding-inline-end: 0;
+    max-inline-size: none;
+  }
+
+  .masthead__word {
+    font-size: var(--word-rows);
   }
 
   /* Name (two rows) at the left, menu at the right aligned to the name's top,
@@ -632,8 +656,24 @@ a {
   color: var(--color-text-muted);
 }
 
-.card--wide .card__sub::before {
-  content: " | ";
+.card--wide .card__sub {
+  margin-inline-start: 0.5em;       /* the change of typeface and weight does the rest */
+}
+
+/* Wide card: a thin box ties the image to the line under it. */
+.card--wide {
+  border: 1px solid var(--color-outline);
+}
+
+.card--wide .card__caption {
+  margin: 0;
+  padding: var(--space-s);
+}
+
+@media (hover: hover) {
+  .card--wide:hover {
+    border-color: var(--color-accent);
+  }
 }
 
 .card--small .card__title,
@@ -643,9 +683,9 @@ a {
 
 /* A work's Presentation Format ("Case Study", "Project", "Sample"): before its
    title on cards and Sample lines, above it on its own page. */
-.card__kind,
-.sample__kind,
-.work__kind {
+.card__format,
+.sample__format,
+.work__format {
   font-size: var(--text-xs);
   font-weight: var(--weight-bold);
   letter-spacing: var(--tracking-caps);
@@ -653,8 +693,8 @@ a {
   color: var(--color-accent);
 }
 
-.card__kind,
-.sample__kind {
+.card__format,
+.sample__format {
   margin-inline-end: 0.6em;
 }
 
@@ -770,29 +810,34 @@ a {
 /* Each appears only when it has content (partials/sections.html). Section
    spacing and titles are in section 4. */
 
-/* Experience and Education: one row per entry, dates at the right. */
+/* Experience and Education: the date at the left margin, in the muted color; the
+   entry itself indented under it. No rules: the dates and the white space
+   separate the entries. */
 .entry-list {
+  display: grid;
+  gap: var(--space-l);
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.entry {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-3xs) var(--space-m);
-  padding-block: 0.85rem;
-  border-block-end: 1px solid var(--color-rule);
+.entry__date {
+  margin: 0 0 var(--space-3xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
 }
 
-.entry:first-child {
-  padding-block-start: 0;
+.entry__main {
+  padding-inline-start: var(--indent);
 }
 
 .entry__title {
   margin: 0;
   font-size: var(--text-md);
   font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
 }
 
 .entry__sub {
@@ -800,14 +845,8 @@ a {
   color: var(--color-text-muted);
 }
 
-.entry__date {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-variant-numeric: tabular-nums;
-}
-
 .entry__body {
-  max-inline-size: 40rem;
+  max-inline-size: var(--measure);
   margin-block-start: var(--space-2xs);
   font-size: var(--text-sm);
 }
@@ -926,7 +965,7 @@ a {
 }
 
 .work__body {
-  max-inline-size: 40rem;
+  max-inline-size: var(--measure);
 }
 
 .work__body img {
@@ -978,40 +1017,41 @@ a {
   margin-block-start: 0;
 }
 
-.work__kind {
+.work__format {
   margin: 0 0 var(--space-2xs);
 }
 
 /* Case study: the label sits above the outlined box, a step larger. */
-.study__kind {
+.study__format {
   margin-block-end: var(--space-xs);
   font-size: var(--text-sm);
   letter-spacing: var(--tracking-caps-wide);
 }
 
-/* The title again, between the main image and the Sections. */
-.study__retitle {
-  margin: var(--space-xl) 0 0;
-  font-family: var(--font-title);
-  font-size: var(--title-sm);
-  font-weight: var(--weight-heavy);
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-title);
+/* Case Study: the title stands above the box, in the accent color; the label above
+   it steps back to the muted color. */
+.study__title {
+  margin-block-end: var(--space-m);
+  color: var(--color-accent);
 }
 
-.study__retitle + .sections {
-  margin-block-start: var(--space-m);
+.study__format {
+  color: var(--color-text-muted);
 }
 
-/* Case study: label, title, caption and description in a box outlined in the
-   color scheme's accent, as wide as its content (the description keeps its
-   40rem measure). */
+/* Case Study: caption and description in a box outlined in the accent color.
+   Project: the same box, with the title and year | role in it too. The box is one
+   width on every page: the reading measure plus its own padding. */
 .study__intro {
-  inline-size: fit-content;
-  max-inline-size: 100%;
-  box-sizing: border-box;
-  padding: var(--space-m) clamp(1rem, 3vw, 2rem) var(--space-m);
+  --pad: clamp(1rem, 3vw, 2rem);
+  max-inline-size: calc(var(--measure) + 2 * var(--pad) + 4px);
+  padding: var(--space-m) var(--pad);
   border: 2px solid var(--color-accent);
+}
+
+.work--case-study .work__caption {
+  margin: 0;
+  font-weight: var(--weight-semibold);
 }
 
 .study__intro .study__body {
@@ -1032,7 +1072,7 @@ a {
 .study {
   display: grid;
   gap: var(--space-l);
-  max-inline-size: 40rem;
+  max-inline-size: var(--measure);
   margin-block-start: var(--space-m);
 }
 
@@ -1158,12 +1198,12 @@ a {
 }
 
 .sections__text {
-  max-inline-size: 40rem;
+  max-inline-size: var(--measure);
   font-size: var(--text-md);
 }
 
 .sections__heading {
-  max-inline-size: 40rem;
+  max-inline-size: var(--measure);
   margin: 0;
   font-family: var(--font-title);
   font-size: var(--title-xs);
@@ -1375,7 +1415,7 @@ html:has(.sections__dialog[open]) {
 }
 
 .sections__dialog-text {
-  max-inline-size: 40rem;
+  max-inline-size: var(--measure);
   font-size: var(--text-md);
 }
 
@@ -1510,7 +1550,7 @@ html:has(.sections__dialog[open]) {
 }
 
 .gallery-item__caption {
-  max-inline-size: 40rem;
+  max-inline-size: var(--measure);
   margin-block-start: var(--space-m);
 }
 
@@ -1542,7 +1582,7 @@ html:has(.sections__dialog[open]) {
 }
 
 .page__body {
-  max-inline-size: 40rem;
+  max-inline-size: var(--measure);
   margin-block-start: var(--space-m);
 }
 
@@ -1699,7 +1739,7 @@ html:has(.sections__dialog[open]) {
   }
 
   .masthead--has-nav .masthead__name {
-    padding-inline-end: 0;
+    max-inline-size: none;
   }
 
   .card__link::after {

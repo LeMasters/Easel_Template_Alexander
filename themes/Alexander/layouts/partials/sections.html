@@ -15,6 +15,12 @@
 {{- $home := site.Home -}}
 {{- $out := slice -}}
 
+{{- /* About: the body of content/_index.md. First in the menu (0.11.1), though the
+       section itself comes after Tools on the home page (index.html). */ -}}
+{{- if trim (string $home.RawContent) " \n\t" -}}
+  {{- $out = $out | append (dict "id" "about" "label" "About") -}}
+{{- end -}}
+
 {{- /* Work: any Case Study, Project or Sample (work-groups.html).
        Id "work" is the anchor ("artifacts" in 0.8.3-0.10.0). */ -}}
 {{- if (partialCached "work-groups.html" . "work-groups").all -}}
@@ -46,17 +52,12 @@
   {{- $out = $out | append (dict "id" "tools" "label" "Tools") -}}
 {{- end -}}
 
-{{- /* About: the body of content/_index.md. */ -}}
-{{- if trim (string $home.RawContent) " \n\t" -}}
-  {{- $out = $out | append (dict "id" "about" "label" "About") -}}
-{{- end -}}
-
-{{- /* Contact: email, résumé, or any link with an address. */ -}}
-{{- if or $home.Params.email $home.Params.resume (where ($home.Params.links | default slice) "url" "!=" "") -}}
+{{- /* Contact: email, LinkedIn, GitHub, résumé, or any link with an address. */ -}}
+{{- if or $home.Params.email $home.Params.linkedin $home.Params.github $home.Params.resume (where ($home.Params.links | default slice) "url" "!=" "") -}}
   {{- $out = $out | append (dict "id" "contact" "label" "Contact") -}}
 {{- end -}}
 
-{{- /* LinkedIn and GitHub: outside links, not sections. */ -}}
+{{- /* LinkedIn and GitHub: outside links, not sections. Also listed under Contact. */ -}}
 {{- with $home.Params.linkedin -}}
   {{- $out = $out | append (dict "id" "" "label" "LinkedIn" "url" (partial "url.html" .)) -}}
 {{- end -}}

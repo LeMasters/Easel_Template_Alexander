@@ -2,7 +2,7 @@
 
 # Easel and the Alexander theme — design and maintenance guide
 
-Version 0.11.0 | 1 January 2027 | Garrison LeMasters (ETBD, Miami University), with Claude
+Version 0.11.1 | 2 January 2027 | Garrison LeMasters (ETBD, Miami University), with Claude
 
 *In the starter template, the maintainer files this guide mentions, `CLAUDE.md` and the test scripts in `dev/`, are left out. They are kept in the maintainer's copy.*
 
@@ -78,6 +78,7 @@ Contents
 | Separate forms (0.9.0): Case Studies, Features and Notes, one folder each; three Related lists in Experience; addresses unchanged | **Tested locally** (30 Dec, Hugo 0.147.0 at a subfolder address), with invented content: the empty starter builds and shows no Artifacts section; seven Artifacts entered the 0.8.3 way and the 0.9.0 way give identical Artifact pages at the same addresses, and a home page that differs only in the job links; 0.8.x content left unconverted gives the same site as before; an Artifact moved between folders keeps its address, and a job's link follows it; a deleted one leaves no broken link; `.pages.yml` parses. **On GitHub** and **in Pages CMS** (30 Dec): the Whitman sample site, made from 0.9.0, was filled through the forms (all but Appearance and Analytics, left at their defaults); every entry saved and every page published. The scripts in `dev/` were not run |
 | Fixes from the first full test (0.10.0): rich-text Section text, picture captions, Order first, required fields, wording | **Tested locally** (30 Dec, Hugo 0.147.0 at a subfolder address): the empty starter and the Whitman sample site build without warnings; captions looked at in Chrome at 1440 and 390 px, beside the text, stacked and in the dialog, with no sideways scrolling; `.pages.yml` parses. **On GitHub** and **in Pages CMS** (30 Dec, the Whitman sample site): 0.9.0 entries open with their text and paragraphs intact; a caption and a link added through the forms and published; an entry with required fields empty is refused; two paragraphs pasted from Google Docs stay apart but arrive in bold (section 11). The scripts in `dev/` were not run. **Not yet tested**: Safari, Firefox, real phones |
 | New terms (0.11.0): Work, Project, Sample, Gallery Item; folder `content/work/`, addresses `/work/<slug>/`; new suggested headings | **Tested on GitHub** (1 Jan, Hugo 0.147.0, on a temporary branch, without warnings): the empty starter shows no Work section; the Whitman sample's content, converted, gives the same pages as 0.10.0 apart from names and addresses; the same content left unconverted still builds at its old addresses; pre-0.8.0 `content/projects/` entries get the right formats; every `.work…` and `.sample…` style is used. `.pages.yml` parses. **Not yet tested:** the forms in Pages CMS, including whether the three suggested Project headings appear |
+| Layout changes (0.11.1): "Portfolio" under the name; boxed wide cards; Case Study title above its box, once; one box width; dates at the left in Experience and Education; About first in the menu; LinkedIn and GitHub under Contact | **Tested locally** (2 Jan, Hugo 0.147.0 at a subfolder address, with the content of a sample site): builds without warnings; looked at in Chrome at 1280, 760 and 390 px, with names of 5 to 32 characters and both color schemes, with no sideways scrolling; the empty starter builds; no old class name is left in the templates or the CSS, and every custom property is defined. **Not yet tested:** a GitHub build, Safari, Firefox, real phones |
 | Pages CMS 3 (3.4.1) with the 0.7.1 forms | **Checked in Pages CMS** (18 Dec, on two sample sites, nothing saved): forms load; a new Selected Work entry still gets the seven suggested headings, though the configuration editor warns "Property 'default' isn't valid and will be ignored" (section 11); Related work loads with its stored path; the Sections Text hint rendered its Markdown examples, fixed in 0.8.0 with backticks (tested on a scratch branch). The 0.8.0 forms themselves are not yet tested in Pages CMS |
 | Other browsers (Safari, Firefox), real phones | **Not yet tested** |
 
@@ -94,6 +95,8 @@ Contents
 **0.8.0 (18 Dec)**: new vocabulary. Selected Work holds **artifacts**, each with a **Presentation**: Case study, Feature or Note (was Kind: Case study, Project, Brief). Folder, keys and values renamed (`content/artifacts/`, `presentation`, `feature`, `note`; Experience `artifact`); Order counts within each Presentation. Old names still read. Untested (section 1); existing sites need their content converted. **0.8.1 (18 Dec)**: Pages CMS 3 notes; a form hint's Markdown put in backticks.
 
 **0.8.2 (21 Dec)**: the system named **Easel**; Alexander is its first theme. README, comments and this guide only: no form, layout, style or stored name changed.
+
+**0.11.1 (2 Jan 2027)**: layout changes from Garrison's look at a filled sample site (section 12). No field changed, so the worksheets for 0.11 still apply.
 
 **0.11.0 (1 Jan 2027)**: new vocabulary and a new account of the formats. Artifact becomes **a work**, Feature **Project**, Note **Sample**, Gallery Image **Gallery Item**, and Presentation **Presentation Format**. Folders, addresses, keys, templates and CSS renamed to match; older content is still read. New Case Study headings, and three suggested headings in a new Project. Requested by Garrison.
 
@@ -269,8 +272,8 @@ The design reads these files and fields. A future theme can replace `themes/Alex
 | `name` | string, required | Header, browser tab, favicon initials, bottom block |
 | `expertise` | string | One line under the name; also the page description |
 | `email` | string | Contact section and bottom block |
-| `linkedin` | string (URL) | Menu button (opens LinkedIn), bottom block, structured data; empty = no button |
-| `github` | string (URL) | Menu button (opens GitHub), bottom block, structured data; empty = no button |
+| `linkedin` | string (URL) | Menu button (opens LinkedIn), Contact section, bottom block, structured data; empty = no button |
+| `github` | string (URL) | Menu button (opens GitHub), Contact section, bottom block, structured data; empty = no button |
 | `links` | list of `{label, url}` | Other sites; Contact section and bottom block |
 | `resume` | file path | `files/…pdf`; Contact section button |
 | *body* | Markdown | The About section; empty = no About section |
@@ -315,7 +318,7 @@ Entries without an image are left out of the Gallery page and the previous/next 
 | `organization` | string | Under the title |
 | `website` | string (URL) | Links the organization's name (through `url.html`). Not `url`: Hugo reserves that key for a page's own address |
 | `location` | string | After the organization, e.g. "Columbus, OH" |
-| `dates` | string | At the right, e.g. "May–Aug 2026" |
+| `dates` | string | At the left margin, above the entry, which is indented under it (0.11.1), e.g. "May–Aug 2026" |
 | `weight` | number | Order; 1 first |
 | `related_case_study`, `related_project`, `related_sample` | path | Files of works chosen from three dropdowns (Pages CMS `reference` fields; one field can draw on one form only), e.g. `content/work/projects/<slug>.md`. Shown together as "Related Work: <title>, <title>", each linking to its page. If the file has moved to another Presentation Format's folder it is found by name; if it no longer exists, it is omitted. Older keys are still read: `related_feature` and `related_note` (0.9.0 and 0.10.0), `artifact` (0.8.x) and `project` (before 0.8.0) |
 | *body* | Markdown | Optional detail |
@@ -357,9 +360,9 @@ A list of `{tool, name, note}` (0.7.0; before, `{name, note}`). `tool` is a choi
 
 **Home page** (`index.html`), top to bottom:
 
-1. **Header** (`masthead.html`, sticky): name (the page's `<h1>`), section menu (`nav.html`), area of expertise. Wide screens (header 640 px and up): the name on two rows at the left, the menu at the right level with the top of the name, the expertise line across the full width below. Narrow screens: the name on one line, with the Menu button beside it.
+1. **Header** (`masthead.html`, sticky): name (the page's `<h1>`), section menu (`nav.html`), area of expertise. On the home page only, the word "Portfolio" (0.11.1) sits under the name in the accent color, its letters spread to the width of the name's widest row. Wide screens (header 640 px and up): the name on two rows at the left, the menu at the right level with the top of the name, the expertise line across the full width below. Narrow screens: the name on one line, with the Menu button beside it.
 2. **Work** (anchor `#work`; `#artifacts` from 0.8.3 to 0.10.0), under a visible "Work" label: the student's works grouped by Presentation Format (`work-groups.html`), each group in its own Order. Every card and Sample line shows its Presentation Format before its title ("Case Study", "Project", "Sample"); on small cards the label sits on its own line above the title:
-   - **Case Studies**: each a wide card, at the top.
+   - **Case Studies**: each a wide card, at the top. A wide card has a thin box around image and text (0.11.1).
    - **Projects**: with no Case Studies, laid out by how many there are:
 
      | Projects | Layout | Row class |
@@ -377,11 +380,11 @@ A list of `{tool, name, note}` (0.7.0; before, `{name, note}`). `tool` is a choi
 4. **Experience**, **Education**, **Tools**, **About**, **Contact**, each only if it has content.
 5. **Bottom block** (`bottom-block.html`): name, expertise, contact links, copyright, build month; on the home page also "Template: Alexander <version>".
 
-**One source of truth for sections.** `partials/sections.html` returns the list of sections that have content, in menu order: Work, Gallery, Experience, Education, Tools, About, Contact, then LinkedIn and GitHub (outside links, not sections). `nav.html` draws a button for each; `index.html` draws a section for each. A menu button can therefore never point to an empty or missing section. The site is rebuilt on every save, so the menu always matches the content.
+**One source of truth for sections.** `partials/sections.html` returns the list of sections that have content, in menu order: About, Work, Gallery, Experience, Education, Tools, Contact, then LinkedIn and GitHub (outside links, not sections; also listed under Contact). About comes first in the menu only (0.11.1, Garrison); on the page it still follows Tools, in the order written in `index.html`. `nav.html` draws a button for each; `index.html` draws a section for each. A menu button can therefore never point to an empty or missing section. The site is rebuilt on every save, so the menu always matches the content.
 
 **Page of a work** (`work/single.html`), by Presentation Format. All three: header (name links home; menu links go to `home#section`), the Presentation Format label above the title, previous/next work in home-page order (Case Studies, Projects, Samples), bottom block. The CSS blocks are `.work` and, for the parts only a Case Study has, `.study`; the modifier is the Presentation Format (`.work--project`, `.work--sample`).
 - **Project** (this layout since 0.6.1): title, year | role, caption and description in the outlined box (as a Case Study's); link buttons, tags; full image (uncropped); the Sections. No contents list or repeated title.
-- **Case Study** (one reading column, 40 rem, since 0.5.0): "Case Study" label; title, caption and the description (set slightly larger), together in a box outlined in the accent color; then the at-a-glance panel (role, year and tags in a row, link buttons, and a numbered contents list when the description's second-level headings and the Sections' headings number three or more); then the full image, if any; then the title again (when Sections are shown); then the Sections. Until 0.5.0 the panel sat in a 13 rem column at the left of the description, sticky on wide screens; changed at Garrison's request so the description follows the caption.
+- **Case Study** (one reading column, 40 rem, since 0.5.0): "Case Study" label; title, in the accent color; caption and the description (set slightly larger) in a box outlined in the same color; then the at-a-glance panel (role, year and tags in a row, link buttons, and a numbered contents list when the description's second-level headings and the Sections' headings number three or more); then the full image, if any; then the Sections. (0.6.0 to 0.11.0: the title was inside the box, and repeated before the Sections.) Until 0.5.0 the panel sat in a 13 rem column at the left of the description, sticky on wide screens; changed at Garrison's request so the description follows the caption.
 - **Sample**: a narrower left-aligned column (44 rem), smaller title: title, year | role, caption, image, description, link buttons, tags. No outlined box and, since 0.6.1, no Sections.
 
 **Gallery page** (`gallery/list.html`, at `/gallery/`): header (menu item "Gallery", which leads to the home-page section, marked as the current place), heading, optional intro text (body of `content/gallery/_index.md`, if one is added), square thumbnails, each with its title under it (two lines at most), in a grid that fits as many 10 rem columns as the width allows (two on a phone, six on a laptop). Each thumbnail links to its image page.
@@ -805,6 +808,18 @@ Decided by Garrison.
 5. Older folders, keys and Experience paths are still read (section 4).
 6. README, this guide; version 0.11.0 (`theme.toml`).
 Requested by Garrison. Tested on GitHub; the forms not yet in Pages CMS (section 1).
+
+2 January 2027 — version 0.11.1 (layout changes):
+1. `masthead.html`: "Portfolio" under the name on the home page, as wide as the name's widest row. No script: the letters are spread by CSS, and their size is worked out from the length of the name.
+2. Wide cards: a thin box (`--color-outline`) around image and text; no pipe between title and caption.
+3. Case Study page: title above the box, in the accent color, and no longer repeated after the image (`.study__retitle` removed); the label above it is muted.
+4. The outlined box has one width on Case Study and Project pages: the reading measure (`--measure`, 40 rem) plus its padding. A long caption used to stretch it.
+5. Experience and Education: date first, at the left margin; entry indented under it (`--indent`); no rules between entries.
+6. Menu: About first. Contact: LinkedIn and GitHub added, so the section also appears when those are the only links.
+7. CSS classes `…__kind` renamed `…__format`, to match Presentation Format.
+8. `.pages.yml`: the LinkedIn and GitHub hints say where the links appear. No field changed.
+9. README, this guide; version 0.11.1 (`theme.toml`).
+Requested by Garrison.
 
 ---
 

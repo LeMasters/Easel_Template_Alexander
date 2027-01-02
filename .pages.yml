@@ -66,11 +66,11 @@ content:
       - name: linkedin
         label: LinkedIn address
         type: string
-        description: e.g. https://www.linkedin.com/in/yourname. Leave empty to hide the LinkedIn button.
+        description: e.g. https://www.linkedin.com/in/yourname. Shown in the menu and under Contact. Leave empty to leave it out.
       - name: github
         label: GitHub address
         type: string
-        description: e.g. https://github.com/yourname. Leave empty to hide the GitHub button.
+        description: e.g. https://github.com/yourname. Shown in the menu and under Contact. Leave empty to leave it out.
       - name: links
         label: Custom Links
         type: object

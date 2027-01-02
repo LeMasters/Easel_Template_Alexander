@@ -1,6 +1,7 @@
 {{- /*
   Experience: one row per entry in content/experience/ (jobs, internships, assistantships),
-  laid out like Education: role, organization | location, dates at the right, optional detail.
+  laid out like Education: dates, then, indented under them, role, organization | location,
+  optional detail.
   - website: the organization's website; the organization's name links to it.
              (Not "url": Hugo reserves that key for a page's own address.)
   - related_case_study, related_project, related_sample: chosen in Pages CMS from
@@ -32,6 +33,7 @@
       {{- end -}}
     {{- end }}
     <li class="entry">
+      {{- with $p.Params.dates }}<p class="entry__date">{{ . }}</p>{{ end }}
       <div class="entry__main">
         {{- with $p.Params.role }}<p class="entry__title">{{ . }}</p>{{ end }}
         {{- $parts := slice -}}
@@ -47,7 +49,6 @@
         {{- with $p.Content }}<div class="entry__body">{{ . }}</div>{{ end }}
         {{- with $related }}<p class="entry__related">Related Work: {{ range $i, $a := . }}{{ if $i }}, {{ end }}<a href="{{ $a.RelPermalink }}">{{ $a.Title }}</a>{{ end }}</p>{{ end }}
       </div>
-      {{- with $p.Params.dates }}<p class="entry__date">{{ . }}</p>{{ end }}
     </li>
     {{- end }}
   </ul>
