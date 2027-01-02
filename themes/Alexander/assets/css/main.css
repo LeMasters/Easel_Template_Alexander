@@ -356,44 +356,91 @@ a {
   }
 }
 
+/* The largest size at which no row of the name wraps, up to --title-lg. A name's
+   character is about 0.6em wide; --name-room is what the row can't use (page
+   gutters, and the menu or the Menu button). --name-chars comes from masthead.html.
+   Fallback: without container units the name keeps --title-lg, and may wrap. */
+.masthead .wrap {
+  --name-room: calc(2 * var(--page-gutter) + 6rem);
+  --name-size: var(--title-lg);
+  --name-gap: calc(var(--name-size) * 0.34); /* name to "PORTFOLIO", and that to the expertise */
+}
+
+@supports (width: 1cqi) {
+  .masthead .wrap {
+    --name-size: clamp(1.25rem, (100cqi - var(--name-room)) / (0.6 * var(--name-chars)), var(--title-lg));
+  }
+}
+
 .masthead__name {
-  margin: 0;
-  font-size: var(--title-lg);
+  inline-size: fit-content;         /* so the word under the name is as wide as the name */
+  margin: calc(var(--name-size) * 0.2) 0 0; /* a little below the menu */
+  font-size: var(--name-size);
   font-weight: var(--weight-heavy);
   line-height: var(--leading-none);
 }
 
+.masthead__link {
+  display: block;
+  text-decoration: none;
+}
+
+.masthead__name-row {
+  display: block;
+}
+
 /* "PORTFOLIO", under the name on the home page: the letters are spread over the
-   name's box, which is as wide as the name's widest row. Sizes come from
-   masthead.html. */
+   name's box, which is as wide as the name's widest row. */
 .masthead__word {
   display: flex;
   justify-content: space-between;
-  margin-block-start: 0.45em;
+  margin-block-start: calc(var(--name-size) * 0.13);
   font-family: var(--font-text);
-  font-size: var(--word-line);
+  font-size: var(--word-size);
   font-weight: var(--weight-bold);
   letter-spacing: 0;
   text-transform: uppercase;
   color: var(--color-accent);
 }
 
-.masthead__name a {
-  text-decoration: none;
-}
-
 .masthead__expertise {
-  margin: var(--space-2xs) 0 0;
+  margin: calc(var(--name-size) * 0.2 - 0.35em) 0 0;
   font-size: var(--text-lead);
   line-height: var(--leading-lead);
   color: var(--color-text-muted);
 }
 
+.masthead__expertise--under-word {
+  margin-block-start: calc(var(--name-size) * 0.26 - 0.35em);
+}
+
+/* Equal space above and below "PORTFOLIO", measured from the letters themselves
+   (baseline to top of capitals) whatever the typeface.
+   Fallback: without text-box, the estimated margins above come close. */
+@supports (text-box: trim-both cap alphabetic) {
+  .masthead__name-row--last {
+    text-box: trim-end cap alphabetic;
+  }
+
+  .masthead__word > span {
+    text-box: trim-both cap alphabetic;
+  }
+
+  .masthead__expertise {
+    text-box: trim-start cap alphabetic;
+  }
+
+  .masthead__word,
+  .masthead__expertise,
+  .masthead__expertise--under-word {
+    margin-block-start: var(--name-gap);
+  }
+}
+
 
 /* == 7. Section menu (partials/nav.html) ==================================== */
 /* Narrow: one Menu button beside the name, opening a list (<details>).
-   Wide: a row of small links beside the name (set on two rows), aligned right and
-   level with the top of the name.
+   Wide: a row of small links beside the name, aligned right, at the top of the header.
    Fallback: without container queries, the Menu button is used at every width. */
 
 .sitenav ul {
@@ -418,7 +465,6 @@ a {
 }
 
 .masthead--has-nav .masthead__name {
-  inline-size: fit-content;         /* so the word under the name is as wide as the name */
   max-inline-size: calc(100% - 6rem); /* keeps a long name clear of the Menu button */
 }
 
@@ -484,11 +530,11 @@ a {
     max-inline-size: none;
   }
 
-  .masthead__word {
-    font-size: var(--word-rows);
+  .masthead .wrap {
+    --name-room: calc(2 * var(--page-gutter) + 12rem); /* the menu's 9rem and the gap */
   }
 
-  /* Name (two rows) at the left, menu at the right aligned to the name's top,
+  /* Name (two rows) at the left, menu at the right, a little higher than the name,
      expertise across the full width below. The menu wraps before the name does;
      a name row wraps only when the menu is down to 9rem. */
   .masthead--has-nav .wrap {
@@ -504,15 +550,11 @@ a {
 
   .masthead--has-nav .sitenav {
     grid-area: 1 / 2;
-    padding-block-start: 0.35em;    /* lines the menu up with the top of the capitals */
+    padding-block-start: 0.35em;
   }
 
   .masthead--has-nav .masthead__expertise {
     grid-column: 1 / -1;
-  }
-
-  .masthead__name-row {
-    display: block;
   }
 
   .sitenav__row {
@@ -714,7 +756,6 @@ a {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-block-start: 1px solid var(--color-rule);
 }
 
 .sample {
@@ -722,8 +763,7 @@ a {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.1rem var(--space-m);
-  padding-block: 0.75rem;
-  border-block-end: 1px solid var(--color-rule);
+  padding-block: var(--space-xs);
 }
 
 .sample__link {
@@ -855,8 +895,7 @@ a {
   margin: 0 0 0.5em;
 }
 
-/* Experience: organization link and Related Work link. */
-.entry__sub a,
+/* Experience: Related Work link. */
 .entry__related a {
   color: var(--color-accent);
 }

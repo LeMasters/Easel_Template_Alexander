@@ -2,8 +2,7 @@
   Experience: one row per entry in content/experience/ (jobs, internships, assistantships),
   laid out like Education: dates, then, indented under them, role, organization | location,
   optional detail.
-  - website: the organization's website; the organization's name links to it.
-             (Not "url": Hugo reserves that key for a page's own address.)
+  - organization: plain text, never a link. A "website" key (before 0.12.0) is ignored.
   - related_case_study, related_project, related_sample: chosen in Pages CMS from
              dropdowns of the student's Case Studies, Projects and Samples, which store the
              work's file path (content/work/projects/x.md). Each one chosen is shown as a
@@ -38,11 +37,7 @@
         {{- with $p.Params.role }}<p class="entry__title">{{ . }}</p>{{ end }}
         {{- $parts := slice -}}
         {{- with $p.Params.organization -}}
-          {{- if $p.Params.website -}}
-            {{- $parts = $parts | append (printf `<a href="%s">%s</a>` (partial "url.html" $p.Params.website) (. | htmlEscape)) -}}
-          {{- else -}}
-            {{- $parts = $parts | append (. | htmlEscape) -}}
-          {{- end -}}
+          {{- $parts = $parts | append (. | htmlEscape) -}}
         {{- end -}}
         {{- with $p.Params.location }}{{ $parts = $parts | append (. | htmlEscape) }}{{ end -}}
         {{- with $parts }}<p class="entry__sub">{{ delimit . " | " | safeHTML }}</p>{{ end }}

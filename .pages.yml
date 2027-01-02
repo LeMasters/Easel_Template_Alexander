@@ -451,10 +451,6 @@ content:
         label: Organization
         type: string
         required: true
-      - name: website
-        label: Organization's website (optional)
-        type: string
-        description: Makes the organization's name a link.
       - name: location
         label: Location (optional)
         type: string

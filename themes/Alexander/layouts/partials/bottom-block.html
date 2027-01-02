@@ -11,7 +11,7 @@
 {{- $name := $home.Params.name | default "Your Name" -}}
 <footer class="bottom-block">
   <div class="wrap">
-    <p class="bottom-block__name">{{ if .IsHome }}{{ $name }}{{ else }}<a href="{{ $home.RelPermalink }}">{{ $name }}</a>{{ end }}</p>
+    <p class="bottom-block__name"><a href="{{ if .IsHome }}#top{{ else }}{{ $home.RelPermalink }}{{ end }}">{{ $name }}</a></p>
     {{- with $home.Params.expertise }}<p class="bottom-block__expertise">{{ . }}</p>{{ end }}
 
     {{- $links := where ($home.Params.links | default slice) "url" "!=" "" -}}

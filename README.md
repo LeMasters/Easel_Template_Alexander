@@ -36,7 +36,7 @@ Open [app.pagescms.org](https://app.pagescms.org), choose this repository, and u
 | **Projects** | One entry per Project: the same fields. A new entry starts with three suggested Sections: The Project, My Contribution and The Result | …there are no Projects |
 | **Samples** | One entry per Sample: the same fields, without Sections | …there are no Samples. With no Case Studies, Projects or Samples, the Work section disappears |
 | **Gallery** | One entry per Gallery Item: order, title, caption, image, alt text, whether to show it on the Portfolio Main Page | …the Gallery section, the Gallery page and the menu link disappear |
-| **Experience** | One entry per job, internship or assistantship: order, role, organization (and its website), location, dates, what you did, and optionally a Related Case Study, Related Project or Related Sample, each chosen from a list of yours | …the Experience section disappears |
+| **Experience** | One entry per job, internship or assistantship: order, role, organization, location, dates, what you did, and optionally a Related Case Study, Related Project or Related Sample, each chosen from a list of yours | …the Experience section disappears |
 | **Education** | One entry per degree or certificate: order, degree, school, year, optional detail | …the Education section disappears |
 | **Tools** | The software, languages and media you use. Choose each from the **Tool** list, which shows it with its logo (or a plain icon); if yours isn't listed, type it under **Other tool**. Each has an optional note that stays general (how long, how much, what kind of work: "C#; three years"), never about a single work | …the Tools section disappears |
 | **Appearance** | Color scheme (Ink or Dusk), typeface for text, typeface for titles | (defaults are used: Ink, Atkinson, Fraunces) |
@@ -141,7 +141,7 @@ Your site starts at `https://your-username.github.io/your-repository/`. You can 
 
 ### Which template made your site
 
-The small print at the very bottom of your Portfolio Main Page ends with the template's name and version, e.g. "Template: Alexander 0.11.1". It tells your instructors which version of the template your site was made from. It changes only if the template files in `themes/Alexander/` are updated.
+The small print at the very bottom of your Portfolio Main Page ends with the template's name and version, e.g. "Template: Alexander 0.12.0". It tells your instructors which version of the template your site was made from. It changes only if the template files in `themes/Alexander/` are updated.
 
 ## Where your content lives
 

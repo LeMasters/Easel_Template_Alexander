@@ -2,7 +2,7 @@
 
 # Easel and the Alexander theme — design and maintenance guide
 
-Version 0.11.1 | 2 January 2027 | Garrison LeMasters (ETBD, Miami University), with Claude
+Version 0.12.0 | 2 January 2027 | Garrison LeMasters (ETBD, Miami University), with Claude
 
 *In the starter template, the maintainer files this guide mentions, `CLAUDE.md` and the test scripts in `dev/`, are left out. They are kept in the maintainer's copy.*
 
@@ -79,6 +79,7 @@ Contents
 | Fixes from the first full test (0.10.0): rich-text Section text, picture captions, Order first, required fields, wording | **Tested locally** (30 Dec, Hugo 0.147.0 at a subfolder address): the empty starter and the Whitman sample site build without warnings; captions looked at in Chrome at 1440 and 390 px, beside the text, stacked and in the dialog, with no sideways scrolling; `.pages.yml` parses. **On GitHub** and **in Pages CMS** (30 Dec, the Whitman sample site): 0.9.0 entries open with their text and paragraphs intact; a caption and a link added through the forms and published; an entry with required fields empty is refused; two paragraphs pasted from Google Docs stay apart but arrive in bold (section 11). The scripts in `dev/` were not run. **Not yet tested**: Safari, Firefox, real phones |
 | New terms (0.11.0): Work, Project, Sample, Gallery Item; folder `content/work/`, addresses `/work/<slug>/`; new suggested headings | **Tested on GitHub** (1 Jan, Hugo 0.147.0, on a temporary branch, without warnings): the empty starter shows no Work section; the Whitman sample's content, converted, gives the same pages as 0.10.0 apart from names and addresses; the same content left unconverted still builds at its old addresses; pre-0.8.0 `content/projects/` entries get the right formats; every `.work…` and `.sample…` style is used. `.pages.yml` parses. **Not yet tested:** the forms in Pages CMS, including whether the three suggested Project headings appear |
 | Layout changes (0.11.1): "Portfolio" under the name; boxed wide cards; Case Study title above its box, once; one box width; dates at the left in Experience and Education; About first in the menu; LinkedIn and GitHub under Contact | **Tested locally** (2 Jan, Hugo 0.147.0 at a subfolder address, with the content of a sample site): builds without warnings; looked at in Chrome at 1280, 760 and 390 px, with names of 5 to 32 characters and both color schemes, with no sideways scrolling; the empty starter builds; no old class name is left in the templates or the CSS, and every custom property is defined. **Not yet tested:** a GitHub build, Safari, Firefox, real phones |
+| Header, Samples and Experience changes (0.12.0) | **Tested locally** (2 Jan, Hugo 0.147.0 at a subfolder address, with a sample site's content): builds without warnings; header measured at widths from 320 to 1600 px with names of several lengths in Chrome, with and without `text-box`; the name clicked on the home page and a work's page; `.pages.yml` parses. **Not yet tested:** a GitHub build, the changed form in Pages CMS, Safari, Firefox, real phones |
 | Pages CMS 3 (3.4.1) with the 0.7.1 forms | **Checked in Pages CMS** (18 Dec, on two sample sites, nothing saved): forms load; a new Selected Work entry still gets the seven suggested headings, though the configuration editor warns "Property 'default' isn't valid and will be ignored" (section 11); Related work loads with its stored path; the Sections Text hint rendered its Markdown examples, fixed in 0.8.0 with backticks (tested on a scratch branch). The 0.8.0 forms themselves are not yet tested in Pages CMS |
 | Other browsers (Safari, Firefox), real phones | **Not yet tested** |
 
@@ -95,6 +96,8 @@ Contents
 **0.8.0 (18 Dec)**: new vocabulary. Selected Work holds **artifacts**, each with a **Presentation**: Case study, Feature or Note (was Kind: Case study, Project, Brief). Folder, keys and values renamed (`content/artifacts/`, `presentation`, `feature`, `note`; Experience `artifact`); Order counts within each Presentation. Old names still read. Untested (section 1); existing sites need their content converted. **0.8.1 (18 Dec)**: Pages CMS 3 notes; a form hint's Markdown put in backticks.
 
 **0.8.2 (21 Dec)**: the system named **Easel**; Alexander is its first theme. README, comments and this guide only: no form, layout, style or stored name changed.
+
+**0.12.0 (2 Jan 2027)**: header spacing and name links, Samples without rules, and no organization links in Experience: the Website field is gone from the form, so the Experience worksheet needs the same change (section 12).
 
 **0.11.1 (2 Jan 2027)**: layout changes from Garrison's look at a filled sample site (section 12). No field changed, so the worksheets for 0.11 still apply.
 
@@ -316,7 +319,6 @@ Entries without an image are left out of the Gallery page and the previous/next 
 |---|---|---|
 | `role` | string, required | Entry title |
 | `organization` | string | Under the title |
-| `website` | string (URL) | Links the organization's name (through `url.html`). Not `url`: Hugo reserves that key for a page's own address |
 | `location` | string | After the organization, e.g. "Columbus, OH" |
 | `dates` | string | At the left margin, above the entry, which is indented under it (0.11.1), e.g. "May–Aug 2026" |
 | `weight` | number | Order; 1 first |
@@ -360,7 +362,7 @@ A list of `{tool, name, note}` (0.7.0; before, `{name, note}`). `tool` is a choi
 
 **Home page** (`index.html`), top to bottom:
 
-1. **Header** (`masthead.html`, sticky): name (the page's `<h1>`), section menu (`nav.html`), area of expertise. On the home page only, the word "Portfolio" (0.11.1) sits under the name in the accent color, its letters spread to the width of the name's widest row. Wide screens (header 640 px and up): the name on two rows at the left, the menu at the right level with the top of the name, the expertise line across the full width below. Narrow screens: the name on one line, with the Menu button beside it.
+1. **Header** (`masthead.html`, sticky): name (the page's `<h1>`), section menu (`nav.html`), area of expertise. On the home page only, the word "Portfolio" (0.11.1) sits under the name in the accent color, its letters spread to the width of the name's widest row, with equal space above and below it. The name links to the top of the page (to the home page, on other pages). It is on two rows at every width (since 0.12.0), sized from its longest row so that it almost never wraps (only a row of 20 or more letters on the narrowest phones). Wide screens (header 640 px and up): the menu at the right, slightly higher than the name, and the expertise line across the full width below. Narrow screens: the Menu button beside the name.
 2. **Work** (anchor `#work`; `#artifacts` from 0.8.3 to 0.10.0), under a visible "Work" label: the student's works grouped by Presentation Format (`work-groups.html`), each group in its own Order. Every card and Sample line shows its Presentation Format before its title ("Case Study", "Project", "Sample"); on small cards the label sits on its own line above the title:
    - **Case Studies**: each a wide card, at the top. A wide card has a thin box around image and text (0.11.1).
    - **Projects**: with no Case Studies, laid out by how many there are:
@@ -819,6 +821,15 @@ Requested by Garrison. Tested on GitHub; the forms not yet in Pages CMS (section
 7. CSS classes `…__kind` renamed `…__format`, to match Presentation Format.
 8. `.pages.yml`: the LinkedIn and GitHub hints say where the links appear. No field changed.
 9. README, this guide; version 0.11.1 (`theme.toml`).
+Requested by Garrison.
+
+2 January 2027 — version 0.12.0 (header, Samples, Experience):
+1. Header: equal space between the name, "Portfolio" and the area of expertise, measured from the letters (`text-box`, with estimated margins where it isn't supported); the name a little lower, the menu where it was.
+2. Name on two rows at every width, sized from its longest row so that it almost never wraps. Before, a name that wrapped in a narrow window left "Portfolio" as wide as all the space beside the Menu button.
+3. The name is a link on the home page too, to the top of the page (`#top`), in the header and the bottom block.
+4. Samples: no rules between them.
+5. Experience: the organization's name is never a link. `website` removed from the form and ignored in older entries.
+6. README, this guide; version 0.12.0 (`theme.toml`). A field was removed, so the middle number changes and the Experience worksheet needs the same change.
 Requested by Garrison.
 
 ---
