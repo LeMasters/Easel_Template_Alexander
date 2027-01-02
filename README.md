@@ -4,14 +4,14 @@
 
 You never need to install anything or touch code. Everything you write is kept in ordinary text files that you own and can take to any other site.
 
-Four words to know:
+Four terms to know:
 
 - **Easel** is the Portfolio engine: this template, the Pages CMS forms, and the free GitHub services that build and publish your site.
 - **Alexander** is the Easel theme: how your site looks.
-- An **Artifact** is any piece of work, from a sketch to a whole game. Artifacts are what you put on Easel.
-- A **Presentation** is how an Artifact is shown: Case Study, Feature, Note or Gallery Image. Each has its own form.
+- **A work** is anything you made or contributed to, from a sketch to a whole game. Your works make up the **Work** in your Portfolio.
+- A **Presentation Format** is how a work is shown: Case Study, Project, Sample or Gallery Item. Each has its own form.
 
-> **Prototype, version 0.10.0 (December 2026).** This is a bare starter for beta-testing students and Miami faculty reviewers: it holds no content yet, so a new copy shows only "Your Name" until you fill in the forms. Comments and problems to Garrison LeMasters (ETBD).
+> **Prototype, version 0.11.0 (January 2027).** This is a bare starter for beta-testing students and Miami faculty reviewers: it holds no content yet, so a new copy shows only "Your Name" until you fill in the forms. Comments and problems to Garrison LeMasters (ETBD).
 
 ## Starting a new site from this template
 
@@ -32,13 +32,13 @@ Open [app.pagescms.org](https://app.pagescms.org), choose this repository, and u
 | Form | What it holds | Leave it empty and… |
 |---|---|---|
 | **Profile** | Your name, area of expertise, your About paragraph, résumé (PDF), email, LinkedIn and GitHub addresses, and Custom Links (your other sites) | …the About section, Contact section, LinkedIn button or GitHub button disappears |
-| **Case Studies** | One entry per Case Study, your most important work: order, title, year, role, caption, image and its alt text, description, Sections (a picture beside text, swapping sides on each row; a new entry starts with seven suggested headings, Problem to Reflection, which you fill, reorder, rename or delete), links, tags | …there are no wide Case Study cards |
-| **Features** | One entry per Feature: the same fields. Sections are optional; you will probably want one or two, or none | …there are no Features |
-| **Notes** | One entry per Note: the same fields, without Sections | …there are no Notes. With no Case Studies, Features or Notes, the Artifacts section disappears |
-| **Gallery** | One entry per Gallery Image: order, title, caption, image, alt text, whether to show it on the Portfolio Main Page | …the Gallery section, the Gallery page and the menu link disappear |
-| **Experience** | One entry per job, internship or assistantship: order, role, organization (and its website), location, dates, what you did, and optionally a Related Case Study, Related Feature or Related Note, each chosen from a list of yours | …the Experience section disappears |
+| **Case Studies** | One entry per Case Study, your most important work: order, title, year, role, caption, image and its alt text, description, Sections (a picture beside text, swapping sides on each row; a new entry starts with seven suggested headings, The Problem to Results, which you fill, reorder, rename or delete), links, tags | …there are no wide Case Study cards |
+| **Projects** | One entry per Project: the same fields. A new entry starts with three suggested Sections: The Project, My Contribution and The Result | …there are no Projects |
+| **Samples** | One entry per Sample: the same fields, without Sections | …there are no Samples. With no Case Studies, Projects or Samples, the Work section disappears |
+| **Gallery** | One entry per Gallery Item: order, title, caption, image, alt text, whether to show it on the Portfolio Main Page | …the Gallery section, the Gallery page and the menu link disappear |
+| **Experience** | One entry per job, internship or assistantship: order, role, organization (and its website), location, dates, what you did, and optionally a Related Case Study, Related Project or Related Sample, each chosen from a list of yours | …the Experience section disappears |
 | **Education** | One entry per degree or certificate: order, degree, school, year, optional detail | …the Education section disappears |
-| **Tools** | The software, languages and media you use. Choose each from the **Tool** list, which shows it with its logo (or a plain icon); if yours isn't listed, type it under **Other tool**. Each has an optional note that stays general (how long, how much, what kind of work: "C#; three years"), never about one Artifact | …the Tools section disappears |
+| **Tools** | The software, languages and media you use. Choose each from the **Tool** list, which shows it with its logo (or a plain icon); if yours isn't listed, type it under **Other tool**. Each has an optional note that stays general (how long, how much, what kind of work: "C#; three years"), never about a single work | …the Tools section disappears |
 | **Appearance** | Color scheme (Ink or Dusk), typeface for text, typeface for titles | (defaults are used: Ink, Atkinson, Fraunces) |
 | **Analytics** | Visitor statistics (a service, GoatCounter or Cloudflare, and its code); whether AI companies may train on your site (off unless you turn it on); an optional Google Search Console code | (no visitor statistics; AI training stays refused) |
 
@@ -55,39 +55,39 @@ Each save publishes the site again within a minute or two. The menu at the top l
 ### What happens when you save
 
 1. Pages CMS saves your words and images into your repository on GitHub (it records every version, so nothing is lost).
-2. GitHub notices the change and runs **Hugo**, a program that turns your files into a finished website. Hugo makes smaller copies of your images for phones and laptops, builds a page for each Artifact and gallery image, and adds the details search engines and link previews need.
+2. GitHub notices the change and runs **Hugo**, a program that turns your files into a finished website. Hugo makes smaller copies of your images for phones and laptops, builds a page for each work and gallery image, and adds the details search engines and link previews need.
 3. GitHub Pages publishes the result.
 
 Nothing runs on your site itself; it is plain web pages, which is why it's fast. The full details are in `docs/DESIGN.md`, section 2.
 
-### Artifacts and their Presentation
+### Works and their Presentation Formats
 
-Each Artifact is one thing you made, from a napkin sketch to a whole game. Its **Presentation** decides how it appears, and you choose it by choosing a form: **Case Studies**, **Features**, **Notes** or **Gallery**. A Gallery Image always appears in your Gallery (see Images, below). The other three appear in the **Artifacts** section of your Portfolio Main Page, and each has a page of its own. The Presentation is shown as a small label ("Case Study", "Feature" or "Note") before the title on the Portfolio Main Page and above the title on its own page:
+Each work is one thing you made or contributed to, from a napkin sketch to a whole game. Its **Presentation Format** decides how it appears, and you choose it by choosing a form: **Case Studies**, **Projects**, **Samples** or **Gallery**. A Gallery Item always appears in your Gallery (see Images, below). The other three appear in the **Work** section of your Portfolio Main Page, and each has a page of its own. The Presentation Format is shown as a small label ("Case Study", "Project" or "Sample") before the title on the Portfolio Main Page and above the title on its own page:
 
-| Presentation | On the Portfolio Main Page | Its own page |
+| Presentation Format | On the Portfolio Main Page | Its own page |
 |---|---|---|
-| **Case Study** | A full-width card at the top | A long read: your title, caption and description in an outlined box; role, year, tags and links, with a contents list when you use three or more headings; the image; then your Sections |
-| **Feature** (the usual choice) | A card, laid out as below | Title, caption and description in an outlined box; links and tags; the image; then your Sections |
-| **Note** | One line in a list at the end of the Artifacts section | A short page: title, image, description, links, tags (no Sections) |
+| **Case Study** (demonstrates judgment) | A full-width card at the top | A long read: your title, caption and description in an outlined box; role, year, tags and links, plus a contents list when you use three or more headings; the image; then your Sections |
+| **Project** (demonstrates accomplishment) | A card, laid out as below | Title, caption and description in an outlined box; links and tags; the image; then your Sections |
+| **Sample** (demonstrates skill) | One line in a list at the end of the Work section | A short page: title, image, description, links, tags (no Sections) |
 
-For a Case Study, keep the description to a short opening and tell the story in **Sections**: each is a picture, with an optional caption, beside a paragraph or two. A new Case Study starts with seven suggested headings (*Problem | My role | Research | Prototype | Iteration | Outcome | Reflection*); fill the ones that fit and rename, reorder or delete the rest. A section with neither picture nor text doesn't appear. A Feature starts with no Sections; add one or two to zoom in on specific details, or leave them out.
+For a Case Study, keep the description to a short opening and tell the story in **Sections**: each is a picture, with an optional caption, beside a paragraph or two. A new Case Study starts with seven suggested headings (*The Problem | My Role | Constraints | First Attempt | Testing | Revisions | Results*); fill the ones that fit and rename, reorder or delete the rest. A section with neither picture nor text doesn't appear. A new Project starts with three (*The Project | My Contribution | The Result*), which you can change in the same way.
 
-Choose the Presentation before you start typing. Pages CMS has no button for moving an entry from one form to another: to change a Feature into a Case Study, enter it again in the Case Studies form, then delete the Feature. (Delete the old one, or the two will share a web address and only one will show.)
+Choose the Presentation Format before you start typing. Pages CMS has no button for moving an entry from one form to another: to change a Project into a Case Study, enter it again in the Case Studies form, then delete the Project. (Delete the old one, or the two will share a web address and only one will show.)
 
-The Artifacts section always shows Case Studies first, then Features, then Notes. **Order** counts within each Presentation: number your Case Studies 1, 2, …, your Features 1, 2, … and your Notes 1, 2, … separately. Without any Case Studies, the layout adjusts to how many Features you have:
+The Work section always shows Case Studies first, then Projects, then Samples. **Order** counts within each Presentation Format: number your Case Studies 1, 2, …, your Projects 1, 2, … and your Samples 1, 2, … separately. Without any Case Studies, the layout adjusts to how many Projects you have:
 
-| Features | Layout |
+| Projects | Layout |
 |---|---|
-| 1 | One wide Feature |
+| 1 | One wide Project |
 | 2 | Two side by side |
 | 3 | One wide, then two side by side |
 | 4 or more | One wide, then rows of three; a last row that isn't full lines up from the left |
 
-With Case Studies, the Case Studies are the wide ones, and all your Features go in rows beneath them. On a phone, rows of three stack into one column; pairs stay side by side.
+With Case Studies, the Case Studies are the wide ones, and all your Projects go in rows beneath them. On a phone, rows of three stack into one column; pairs stay side by side.
 
 ### Images
 
-Upload images through the forms. Recommended: **1800 × 1200 px (3:2), under about 400 KB**. The site makes smaller copies for phones automatically, with tidy names: spaces and unusual characters become underscores (`My level 2.png` → `My_level_2-800w.webp`). Your original keeps its name in the repository. On the Portfolio Main Page, a wide card shows only about the middle 60% of a 3:2 image's height, so keep titles, HUD and faces away from the top and bottom edges. Squarer images (4:3, square or portrait) are shown whole there instead, on a tinted band. The Artifact's own page always shows the whole image.
+Upload images through the forms. Recommended: **1800 × 1200 px (3:2), under about 400 KB**. The site makes smaller copies for phones automatically, with tidy names: spaces and unusual characters become underscores (`My level 2.png` → `My_level_2-800w.webp`). Your original keeps its name in the repository. On the Portfolio Main Page, a wide card shows only about the middle 60% of a 3:2 image's height, so keep titles, HUD and faces away from the top and bottom edges. Squarer images (4:3, square or portrait) are shown whole there instead, on a tinted band. The work's own page always shows the whole image.
 
 Gallery images can be any shape. Your Portfolio Main Page has a Gallery section: tick **Show on Portfolio Main Page** for each image you want there (as many as you like; they appear in Order). If you tick none, the first five appear. The section ends with a link to the full Gallery page, which shows every image as a square crop with its title under it; clicking one opens its own page with the whole image, its title and your caption, and links to the previous and next image. Up to 2000 px on the long side, under about 500 KB.
 
@@ -95,7 +95,7 @@ Always fill in **Alt text** ("alternative text"): one sentence saying what the i
 
 ### Experience
 
-List jobs, internships and assistantships. Usually, current roles come first, then the most recent (**Order** 1 is first); if another role matters more to the work you want, put it first. If a job relates to one of your Artifacts (the tool you built during an internship, say), choose it under **Related Case Study**, **Related Feature** or **Related Note**: the job then links to that Artifact's page. If you later delete or rename the Artifact, the link simply disappears; choose again.
+List jobs, internships and assistantships. Usually, current roles come first, then the most recent (**Order** 1 is first); if another role matters more to the work you want, put it first. If a job relates to one of your works (the tool you built during an internship, say), choose it under **Related Case Study**, **Related Project** or **Related Sample**: the job then links to that work's page. If you later delete or rename the work, the link simply disappears; choose again.
 
 ### Links
 
@@ -137,18 +137,18 @@ Your site can count its visitors using one of two free services. Neither uses co
 
 ### Your web address
 
-Your site starts at `https://your-username.github.io/your-repository/`. You can give it an address of your own (such as `janedoe.com`, about $11 a year): see the separate guide *How to Set Up Your Own Domain Name*. Nothing in your content changes; the site picks up its new address on the next publish.
+Your site starts at `https://your-username.github.io/your-repository/`. You can give it an address of your own (such as `janedoe.com`, about $11 a year): see the separate guide *Setting Up Your Own Domain*. Nothing in your content changes; the site picks up its new address on the next publish.
 
 ### Which template made your site
 
-The small print at the very bottom of your Portfolio Main Page ends with the template's name and version, e.g. "Template: Alexander 0.10.0". It tells your instructors which version of the template your site was made from. It changes only if the template files in `themes/Alexander/` are updated.
+The small print at the very bottom of your Portfolio Main Page ends with the template's name and version, e.g. "Template: Alexander 0.11.0". It tells your instructors which version of the template your site was made from. It changes only if the template files in `themes/Alexander/` are updated.
 
 ## Where your content lives
 
 | File | What it is |
 |---|---|
 | `content/_index.md` | Your profile; the text below the `---` lines is your About paragraph |
-| `content/artifacts/case-studies/*.md`, `content/artifacts/features/*.md`, `content/artifacts/notes/*.md` | One file per Case Study, Feature or Note; the text below the `---` lines is its description |
+| `content/work/case-studies/*.md`, `content/work/projects/*.md`, `content/work/samples/*.md` | One file per Case Study, Project or Sample; the text below the `---` lines is its description |
 | `content/gallery/*.md` | One file per gallery image; the text below the `---` lines is its caption |
 | `content/experience/*.md` | One file per job, internship or assistantship |
 | `content/education/*.md` | One file per degree or certificate |

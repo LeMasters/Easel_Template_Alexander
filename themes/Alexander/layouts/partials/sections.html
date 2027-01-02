@@ -4,7 +4,7 @@
   section with no content is never drawn.
 
   Returns a slice of dicts, in menu order:
-    id       anchor on the home page (#artifacts) — empty for the others
+    id       anchor on the home page (#work) — empty for the others
     label    menu text
     page     for pages of their own (none at present; nav.html still supports it)
     url      for outside links (LinkedIn, GitHub)
@@ -15,10 +15,10 @@
 {{- $home := site.Home -}}
 {{- $out := slice -}}
 
-{{- /* Artifacts: any artifact (content/artifacts; content/projects before 0.8.0).
-       Id "artifacts" is the anchor ("selected-work" in 0.8.0-0.8.2, "projects" before). */ -}}
-{{- if (partialCached "artifact-groups.html" . "artifact-groups").all -}}
-  {{- $out = $out | append (dict "id" "artifacts" "label" "Artifacts") -}}
+{{- /* Work: any Case Study, Project or Sample (work-groups.html).
+       Id "work" is the anchor ("artifacts" in 0.8.3-0.10.0). */ -}}
+{{- if (partialCached "work-groups.html" . "work-groups").all -}}
+  {{- $out = $out | append (dict "id" "work" "label" "Work") -}}
 {{- end -}}
 
 {{- /* Gallery: a home-page section (which links on to the full Gallery page), listed

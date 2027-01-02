@@ -10,10 +10,12 @@ disableKinds = ["taxonomy", "term", "RSS"]
 # Publish robots.txt from the theme's template (AI-training opt-out, sitemap).
 enableRobotsTXT = true
 
-# Artifacts live in one folder per Presentation (content/artifacts/case-studies/,
-# features/, notes/), but every artifact's address is /artifacts/<name>/, so moving a
-# file from one folder to another doesn't change its address.
+# Works live in one folder per Presentation Format (content/work/case-studies/,
+# projects/, samples/), but every work's address is /work/<name>/, so moving a file
+# from one folder to another doesn't change its address. (The second rule is for sites
+# whose content is still in content/artifacts/, as it was before 0.11.0.)
 [permalinks.page]
+  work = "/work/:contentbasename/"
   artifacts = "/artifacts/:contentbasename/"
 
 [markup.goldmark.renderer]
@@ -49,18 +51,18 @@ enableRobotsTXT = true
   [cascade.target]
     path = "{/experience,/experience/**,/education,/education/**}"
 
-# The All work page (/artifacts/) is not linked from the home page, which shows
-# every artifact; keep it out of the sitemap so search engines see one list, not two.
+# The All Work page (/work/) is not linked from the home page, which shows
+# every work; keep it out of the sitemap so search engines see one list, not two.
 [[cascade]]
   [cascade.sitemap]
     disable = true
   [cascade.target]
     kind = "section"
-    path = "{/artifacts,/projects}"
+    path = "{/work,/artifacts,/projects}"
 
-# Before 0.8.0, artifacts lived in content/projects/. Until a site's folder is renamed
-# to content/artifacts/, give those pages the artifact layouts.
+# Before 0.11.0 works lived in content/artifacts/, and before 0.8.0 in content/projects/.
+# Until a site's content is moved to content/work/, give those pages the same layouts.
 [[cascade]]
-  type = "artifacts"
+  type = "work"
   [cascade.target]
-    path = "{/projects,/projects/**}"
+    path = "{/artifacts,/artifacts/**,/projects,/projects/**}"

@@ -1,8 +1,0 @@
-{{- /*
-  The label for an artifact's Presentation: "Case Study", "Feature" or "Note"
-  (partials/presentation.html). Shown before the title on home-page cards and note
-  lines, and above the title on the artifact's own page.
-  Usage: {{ partial "presentation-label.html" $page }}
-*/ -}}
-{{- $p := partial "presentation.html" . -}}
-{{- return index (dict "case-study" "Case Study" "feature" "Feature" "note" "Note") $p -}}

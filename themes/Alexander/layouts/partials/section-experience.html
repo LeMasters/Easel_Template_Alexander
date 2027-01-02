@@ -3,30 +3,27 @@
   laid out like Education: role, organization | location, dates at the right, optional detail.
   - website: the organization's website; the organization's name links to it.
              (Not "url": Hugo reserves that key for a page's own address.)
-  - related_case_study, related_feature, related_note: chosen in Pages CMS from
-             dropdowns of the student's Case Studies, Features and Notes, which store the
-             artifact's file path (content/artifacts/features/x.md). Each one chosen is
-             shown as a link to that artifact's page. If the artifact has since moved to
-             another Presentation's folder, it is found by its file name; if it has been
-             renamed or deleted, nothing is shown (no broken link).
+  - related_case_study, related_project, related_sample: chosen in Pages CMS from
+             dropdowns of the student's Case Studies, Projects and Samples, which store the
+             work's file path (content/work/projects/x.md). Each one chosen is shown as a
+             link to that work's page. If the work has since moved to another format's
+             folder, it is found by its file name; if it has been renamed or deleted,
+             nothing is shown (no broken link).
              Three keys because a Pages CMS dropdown can draw on one form only (0.9.0).
-             Older keys are still read: "artifact" (0.8.x) and "project" (before), whose
-             content/projects/ path is also tried in content/artifacts/.
+             Older keys are still read: "related_feature" and "related_note" (0.9.0-0.10.0),
+             "artifact" (0.8.x) and "project" (before).
 */ -}}
 <section id="experience" class="wrap section" aria-labelledby="experience-h">
   <h2 id="experience-h" class="section__title">Experience</h2>
-  {{- $all := partialCached "artifact-groups.html" . "artifact-groups" }}
+  {{- $all := partialCached "work-groups.html" . "work-groups" }}
   <ul class="entry-list">
     {{- range partial "experience-entries.html" . }}
     {{- $p := . -}}
     {{- $related := slice -}}
-    {{- range (slice "related_case_study" "related_feature" "related_note" "artifact" "project") -}}
+    {{- range (slice "related_case_study" "related_project" "related_sample" "related_feature" "related_note" "artifact" "project") -}}
       {{- with trim (string (index $p.Params . | default "")) " " -}}
         {{- $path := strings.TrimSuffix ".md" (strings.TrimPrefix "content/" .) -}}
         {{- $found := site.GetPage $path -}}
-        {{- if and (not $found) (hasPrefix $path "projects/") -}}
-          {{- $found = site.GetPage (replace $path "projects/" "artifacts/" 1) -}}
-        {{- end -}}
         {{- if not $found -}}
           {{- $base := path.Base $path -}}
           {{- range $all.all }}{{ if eq .File.ContentBaseName $base }}{{ $found = . }}{{ end }}{{ end -}}
@@ -48,7 +45,7 @@
         {{- with $p.Params.location }}{{ $parts = $parts | append (. | htmlEscape) }}{{ end -}}
         {{- with $parts }}<p class="entry__sub">{{ delimit . " | " | safeHTML }}</p>{{ end }}
         {{- with $p.Content }}<div class="entry__body">{{ . }}</div>{{ end }}
-        {{- with $related }}<p class="entry__related">Related Artifact{{ if gt (len .) 1 }}s{{ end }}: {{ range $i, $a := . }}{{ if $i }}, {{ end }}<a href="{{ $a.RelPermalink }}">{{ $a.Title }}</a>{{ end }}</p>{{ end }}
+        {{- with $related }}<p class="entry__related">Related Work: {{ range $i, $a := . }}{{ if $i }}, {{ end }}<a href="{{ $a.RelPermalink }}">{{ $a.Title }}</a>{{ end }}</p>{{ end }}
       </div>
       {{- with $p.Params.dates }}<p class="entry__date">{{ . }}</p>{{ end }}
     </li>

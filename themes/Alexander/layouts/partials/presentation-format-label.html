@@ -1,0 +1,8 @@
+{{- /*
+  The label for a work's Presentation Format: "Case Study", "Project" or "Sample"
+  (partials/presentation-format.html). Shown before the title on home-page cards and
+  Sample lines, and above the title on the work's own page.
+  Usage: {{ partial "presentation-format-label.html" $page }}
+*/ -}}
+{{- $f := partial "presentation-format.html" . -}}
+{{- return index (dict "case-study" "Case Study" "project" "Project" "sample" "Sample") $f -}}

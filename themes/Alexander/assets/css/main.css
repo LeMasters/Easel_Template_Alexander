@@ -27,9 +27,9 @@
      5. Skip link ........... baseof.html
      6. Header .............. partials/masthead.html
      7. Section menu ........ partials/nav.html
-     8. Artifacts ........... index.html, partials/artifact-card.html
+     8. Work ................ index.html, partials/work-card.html
      9. Experience, Education, Tools, About, Contact ... partials/section-*.html
-    10. Artifact page ....... artifacts/single.html
+    10. Page of a work ...... work/single.html
     11. Gallery ............. partials/section-gallery.html, gallery/list.html, gallery/single.html
     12. Other pages ......... _default/single.html, _default/list.html, 404.html
     13. Buttons and pager ... partials/pager.html (previous / next)
@@ -87,7 +87,7 @@
   --text-card-sub-3: clamp(0.8rem, 0.6rem + 0.9cqi, 0.92rem); /* captions in rows of three (container units resolve where used) */
   --text-icon: 2rem;                                    /* the dialog's close button (×) */
   --title-xs: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);   /* gallery image title */
-  --title-sm: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);      /* artifact title, bottom-block name */
+  --title-sm: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);      /* title of a work, bottom-block name */
   --title-lg: clamp(2.1rem, 1.2rem + 4.2vw, 4.5rem);    /* the name in the header */
 
   --leading-none: 1;                /* the name in the header; icon buttons */
@@ -168,7 +168,7 @@
 
 /* Which elements count as titles. */
 .masthead__name,
-.project__title,
+.work__title,
 .page__title,
 .gallery-item__title,
 .bottom-block__name,
@@ -176,7 +176,7 @@
   font-family: var(--font-title);
 }
 .masthead__name,
-.project__title,
+.work__title,
 .page__title,
 .gallery-item__title,
 .bottom-block__name {
@@ -232,7 +232,7 @@ a {
 
 /* Links in running text, and contact links, take the scheme's accent color. */
 .about__text a,
-.project__body a,
+.work__body a,
 .entry__body a,
 .page__body a,
 .gallery-item__text a,
@@ -264,7 +264,7 @@ a {
   scroll-margin-block-start: calc(var(--space-s) - var(--space-xl));
 }
 
-/* Section labels (Artifacts, Gallery, Experience…), under a rule. */
+/* Section labels (Work, Gallery, Experience…), under a rule. */
 .section__title {
   margin: 0 0 var(--space-m);
   padding-block-start: var(--space-xs);
@@ -278,7 +278,7 @@ a {
 }
 
 /* Space before the bottom block, whichever home-page section comes last. */
-.projects:last-child,
+.works:last-child,
 .section:last-child {
   padding-block-end: var(--space-2xl);
 }
@@ -515,19 +515,19 @@ a {
 }
 
 
-/* == 8. Artifacts (index.html, partials/artifact-card.html) ================== */
-/* Layout by number of features when there is no case study (decided in index.html):
+/* == 8. Work (index.html, partials/work-card.html) =========================== */
+/* Layout by number of Projects when there is no Case Study (decided in index.html):
      1 → one wide;  2 → two side by side;  3 → wide + two;
      4 or more → wide + rows of three, filling from the left. */
 
-.projects {
-  container: projects / inline-size;  /* the row responds to this width */
+.works {
+  container: works / inline-size;  /* the row responds to this width */
   padding-block: var(--space-s) var(--space-l);
 }
 
-/* Tighter than other sections' labels, so the wide feature's caption stays
+/* Tighter than other sections' labels, so the widest card's caption stays
    above the fold on a laptop. */
-.projects > .section__title {
+.works > .section__title {
   margin-block-end: var(--space-s);
 }
 
@@ -582,7 +582,7 @@ a {
   }
 }
 
-/* Wide feature: 2:1 across the full width, but never taller than 58% of the
+/* Wide card: 2:1 across the full width, but never taller than 58% of the
    screen, so name, image and caption stay above the fold on a laptop.
    Fallback first (window units), then container and small-viewport units. */
 .card--wide .card__frame {
@@ -590,7 +590,7 @@ a {
   block-size: min(50cqi, 58svh);
 }
 
-/* A wide card whose image is squarer than 1.4:1 (set in artifact-card.html): the
+/* A wide card whose image is squarer than 1.4:1 (set in work-card.html): the
    whole image, centered on the tinted placeholder band, instead of a crop. */
 .card__frame--whole img {
   object-fit: contain;
@@ -641,11 +641,11 @@ a {
   display: block;
 }
 
-/* An artifact's Presentation ("Case Study", "Feature", "Note"; 0.8.0): before its
-   title on cards and note lines, above it on its own page. */
+/* A work's Presentation Format ("Case Study", "Project", "Sample"): before its
+   title on cards and Sample lines, above it on its own page. */
 .card__kind,
-.note__kind,
-.project__kind {
+.sample__kind,
+.work__kind {
   font-size: var(--text-xs);
   font-weight: var(--weight-bold);
   letter-spacing: var(--tracking-caps);
@@ -654,7 +654,7 @@ a {
 }
 
 .card__kind,
-.note__kind {
+.sample__kind {
   margin-inline-end: 0.6em;
 }
 
@@ -663,21 +663,21 @@ a {
   margin-block-start: var(--space-l);
 }
 
-/* Notes: one line each, at the end of the section. The title link's ::after
+/* Samples: one line each, at the end of the section. The title link's ::after
    covers the whole row, as on the cards.
    Wide: title and caption at the left, year at the right. */
-.notes {
+.samples {
   margin-block-start: var(--space-l);
 }
 
-.notes__list {
+.samples__list {
   list-style: none;
   margin: 0;
   padding: 0;
   border-block-start: 1px solid var(--color-rule);
 }
 
-.note {
+.sample {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -686,42 +686,42 @@ a {
   border-block-end: 1px solid var(--color-rule);
 }
 
-.note__link {
+.sample__link {
   font-family: var(--font-title);
   font-weight: var(--weight-bold);
   text-decoration: none;
 }
 
-.note__link::after {
+.sample__link::after {
   content: "";
   position: absolute;
   inset: 0;
 }
 
-.note__sub {
+.sample__sub {
   grid-column: 1;
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 
-.note__year {
+.sample__year {
   grid-area: 1 / 2;
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 
 @media (hover: hover) {
-  .note:hover .note__link {
+  .sample:hover .sample__link {
     color: var(--color-accent);
   }
 }
 
 @supports selector(:has(*)) {
-  .note__link:focus-visible {
+  .sample__link:focus-visible {
     outline: none;
   }
 
-  .note:has(.note__link:focus-visible) {
+  .sample:has(.sample__link:focus-visible) {
     outline: 3px solid var(--color-accent);
     outline-offset: 2px;
   }
@@ -729,24 +729,24 @@ a {
 
 
 /* Rows of smaller cards (index.html decides how many share a row):
-     .projects__row--2   two side by side (2 or 3 features in all)
-     .projects__row--3   three side by side (4 or more); further rows fill
+     .works__row--2   two side by side (2 or 3 Projects in all)
+     .works__row--3   three side by side (4 or more); further rows fill
                          from the left, so a fifth card sits under the first
    Narrow: one column. Fallback: without container queries, one column always. */
-.projects__row {
+.works__row {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-l) var(--page-gutter);
 }
 
-/* Space between the wide feature and the rows beneath it. */
-.card--wide + .projects__row {
+/* Space between the wide card and the rows beneath it. */
+.card--wide + .works__row {
   margin-block-start: var(--space-l);
 }
 
-/* Two side by side from about 350 px of Artifacts area (most phones). */
-@container projects (min-width: 22rem) {
-  .projects__row--2 {
+/* Two side by side from about 350 px of Work area (most phones). */
+@container works (min-width: 22rem) {
+  .works__row--2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: clamp(0.75rem, 2cqi, 1.75rem);
   }
@@ -754,13 +754,13 @@ a {
 
 /* Three side by side from about 480 px (large phones held sideways, tablets,
    laptops). */
-@container projects (min-width: 30rem) {
-  .projects__row--3 {
+@container works (min-width: 30rem) {
+  .works__row--3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: clamp(0.75rem, 2cqi, 1.75rem);
   }
 
-  .projects__row--3 .card__caption {
+  .works__row--3 .card__caption {
     font-size: var(--text-card-sub-3);
   }
 }
@@ -816,7 +816,7 @@ a {
   margin: 0 0 0.5em;
 }
 
-/* Experience: organization link and Related Artifact link. */
+/* Experience: organization link and Related Work link. */
 .entry__sub a,
 .entry__related a {
   color: var(--color-accent);
@@ -894,47 +894,47 @@ a {
 }
 
 
-/* == 10. Artifact page (artifacts/single.html) =============================== */
+/* == 10. Page of a work (work/single.html) =============================== */
 
-.project {
+.work {
   padding-block: var(--space-l) var(--space-2xl);
 }
 
-.project__title {
+.work__title {
   margin: 0;
   font-size: var(--title-sm);
   line-height: var(--leading-tight);
 }
 
-.project__meta {
+.work__meta {
   margin: var(--space-xs) 0 0;
   color: var(--color-text-muted);
 }
 
-.project__caption {
+.work__caption {
   margin: var(--space-3xs) 0 0;
   font-size: var(--text-md);
 }
 
-.project__image {
+.work__image {
   margin: var(--space-l) 0;
   background: var(--color-placeholder);
 }
 
-.project__image img {
+.work__image img {
   inline-size: 100%;
 }
 
-.project__body {
+.work__body {
   max-inline-size: 40rem;
 }
 
-.project__body img {
+.work__body img {
   margin-block: var(--space-m);
 }
 
-.project__links,
-.project__tags {
+.work__links,
+.work__tags {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-xs);
@@ -942,17 +942,17 @@ a {
   padding: 0;
 }
 
-.project__links {
+.work__links {
   margin: var(--space-l) 0 0;
 }
 
-.project__tags {
+.work__tags {
   margin: var(--space-m) 0 0;
   font-size: var(--text-xs);
   color: var(--color-text-muted);
 }
 
-.project__tags li {
+.work__tags li {
   padding: 0.15rem 0.55rem;
   border: 1px solid var(--color-rule);
 }
@@ -961,7 +961,7 @@ a {
 
 /* Headings the student types in a description (render-heading.html makes the
    first level <h2>). */
-.project__body h2 {
+.work__body h2 {
   margin: var(--space-l) 0 var(--space-xs);
   font-family: var(--font-title);
   font-size: var(--title-xs);
@@ -969,16 +969,16 @@ a {
   letter-spacing: var(--tracking-title);
 }
 
-.project__body h3 {
+.work__body h3 {
   margin: var(--space-m) 0 var(--space-2xs);
   font-size: var(--text-md);
 }
 
-.project__body > :first-child {
+.work__body > :first-child {
   margin-block-start: 0;
 }
 
-.project__kind {
+.work__kind {
   margin: 0 0 var(--space-2xs);
 }
 
@@ -1065,7 +1065,7 @@ a {
   margin: 0;
 }
 
-.study__glance .project__links {
+.study__glance .work__links {
   margin-block-start: var(--space-m);
 }
 
@@ -1099,17 +1099,17 @@ a {
   font-size: var(--text-md);
 }
 
-/* Note: a narrower column (left-aligned, like the rest of the site), smaller
+/* Sample: a narrower column (left-aligned, like the rest of the site), smaller
    title and image. */
-.project--note article {
+.work--sample article {
   max-inline-size: 44rem;
 }
 
-.project--note .project__title {
+.work--sample .work__title {
   font-size: var(--title-xs);
 }
 
-/* Sections (partials/artifact-sections.html): picture beside text, one row per
+/* Sections (partials/work-sections.html): picture beside text, one row per
    section, the picture swapping sides on each row and cropped to the text's
    height (below). Narrow (under 40rem of space): heading, then picture whole, then text. A row with only a picture or only text: one
    column; text keeps its reading width. */
@@ -1130,7 +1130,7 @@ a {
 
 /* A rule between sections that are shown: each section after another gets a line
    above it, centered in the space between. Empty sections are never written
-   (artifact-sections.html), so rules cannot stack. Stacked (narrow), the line is
+   (work-sections.html), so rules cannot stack. Stacked (narrow), the line is
    drawn in the muted text color so a section's start is easy to see; side by
    side it goes back to the pale rule color (below). */
 .sections__row + .sections__row {
@@ -1281,7 +1281,7 @@ a {
 }
 
 
-/* Opening a section (partials/artifact-sections.html): each picture is a link; the
+/* Opening a section (partials/work-sections.html): each picture is a link; the
    section opens in a <dialog>: heading large, picture whole, full text. The dialog
    has no padding of its own, so a click on it (outside .sections__dialog-body) is
    a click on the backdrop, which closes it (script in baseof.html). */
@@ -1529,7 +1529,7 @@ html:has(.sections__dialog[open]) {
 }
 
 
-/* == 12. Other pages (_default/*.html, artifacts/list.html, 404.html) ======== */
+/* == 12. Other pages (_default/*.html, work/list.html, 404.html) ======== */
 
 .page {
   padding-block: var(--space-l) var(--space-2xl);
@@ -1548,7 +1548,7 @@ html:has(.sections__dialog[open]) {
 
 
 /* == 13. Buttons and pager (partials/pager.html) =========================== */
-/* Artifact links, résumé. */
+/* Links of a work, résumé. */
 
 .button {
   display: inline-block;
@@ -1565,7 +1565,7 @@ html:has(.sections__dialog[open]) {
   color: var(--color-bg);
 }
 
-/* Previous / next, at the foot of artifact and gallery pages. */
+/* Previous / next, at the foot of work and gallery pages. */
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -1708,7 +1708,7 @@ html:has(.sections__dialog[open]) {
 
   .card,
   .entry,
-  .project__image,
+  .work__image,
   .gallery__item,
   .gallery-item__figure {
     break-inside: avoid;

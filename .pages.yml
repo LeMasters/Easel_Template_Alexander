@@ -4,19 +4,17 @@
 # Ten forms:
 #   Profile     content/_index.md        name, expertise, email, LinkedIn, GitHub, links, résumé,
 #                                        body = About
-#   Case Studies, Features, Notes
-#               content/artifacts/case-studies/*.md, features/*.md, notes/*.md
-#                                        one file per Artifact; the folder is its
-#                                        Presentation and decides how it is shown;
-#                                        body = description (0.9.0). In 0.8.x: one
-#                                        Artifacts form, content/artifacts/*.md, with a
-#                                        Presentation dropdown (key presentation)
-#   Gallery     content/gallery/*.md     one file per image; body = caption;
+#   Case Studies, Projects, Samples
+#               content/work/case-studies/*.md, projects/*.md, samples/*.md
+#                                        one file per work; the folder is its
+#                                        Presentation Format and decides how it is
+#                                        shown; body = description. In 0.9-0.10:
+#                                        content/artifacts/, with features/ and notes/
+#   Gallery     content/gallery/*.md     one file per Gallery Item; body = caption;
 #                                        home = show on the Portfolio Main Page
 #   Experience  content/experience/*.md  one file per job; body = optional detail;
-#                                        related_case_study, related_feature, related_note
-#                                        = dropdowns of the Artifacts (one "artifact"
-#                                        dropdown in 0.8.x)
+#                                        related_case_study, related_project, related_sample
+#                                        = dropdowns of the works
 #   Education   content/education/*.md   one file per degree; body = optional detail
 #   Tools       data/tools.yaml          a list: tool name + optional note
 #   Appearance  data/style.yaml          color scheme; typeface for text and for titles
@@ -89,7 +87,7 @@ content:
   - name: case-studies
     label: Case Studies
     type: collection
-    path: content/artifacts/case-studies
+    path: content/work/case-studies
     format: yaml-frontmatter
     filename: "{primary}.md"
     view:
@@ -104,7 +102,7 @@ content:
         label: Order
         type: number
         required: true
-        description: "1 comes first among your Case Studies. On your Portfolio Main Page, Case Studies always come before Features and Notes. Use them sparingly: most Portfolios have only one or two."
+        description: "1 comes first among your Case Studies. On your Portfolio Main Page, Case Studies always come before Projects and Samples. Use them sparingly: most Portfolios have only one or two."
       - name: title
         label: Title
         type: string
@@ -148,19 +146,19 @@ content:
             collapsed: true
             summary: "{fields.heading}"
           default:
-            - heading: Problem
-            - heading: My role
-            - heading: Research
-            - heading: Prototype
-            - heading: Iteration
-            - heading: Outcome
-            - heading: Reflection
+            - heading: The Problem
+            - heading: My Role
+            - heading: Constraints
+            - heading: First Attempt
+            - heading: Testing
+            - heading: Revisions
+            - heading: Results
         description: "Each Section is a picture beside a block of text, shown after the Description; the picture swaps sides with every Section, and on phones they stack. A new Case Study starts with seven suggested headings. Fill in the ones that fit, in any order (drag to reorder); rename, repeat or delete them. A Section with neither a picture nor text doesn't appear."
         fields:
           - name: heading
             label: Heading
             type: string
-            description: e.g. "First prototype". Optional.
+            description: e.g. "First Attempt". Optional.
           - name: image
             label: Picture
             type: image
@@ -198,10 +196,10 @@ content:
         list: true
         description: Optional. One tag in each box; Add item gives you another.
 
-  - name: features
-    label: Features
+  - name: projects
+    label: Projects
     type: collection
-    path: content/artifacts/features
+    path: content/work/projects
     format: yaml-frontmatter
     filename: "{primary}.md"
     view:
@@ -216,12 +214,12 @@ content:
         label: Order
         type: number
         required: true
-        description: "1 comes first among your Features. On your Portfolio Main Page, Features always come after Case Studies and before Notes."
+        description: "1 comes first among your Projects. On your Portfolio Main Page, Projects always come after Case Studies and before Samples."
       - name: title
         label: Title
         type: string
         required: true
-        description: "The name of the work. Appears on your Portfolio Main Page and as the heading of the Feature's own page."
+        description: "The name of the work. Appears on your Portfolio Main Page and as the heading of the Project's own page."
       - name: year
         label: Year
         type: string
@@ -230,7 +228,7 @@ content:
         label: Your role
         type: string
         required: true
-        description: 'e.g. "Lead level designer" or "Artist, team of four". Shown on the Feature''s own page.'
+        description: 'e.g. "Lead level designer" or "Artist, team of four". Shown on the Project''s own page.'
       - name: caption
         label: Caption
         type: string
@@ -240,7 +238,7 @@ content:
         label: Image
         type: image
         required: true
-        description: "Wait for the picture to appear here before you click Create entry or Save. 1800 × 1200 (3:2), under about 400 KB. Shown as a card on your Portfolio Main Page, where it may be cropped. With no Case Studies, your first Feature gets a wide card (unless you have exactly two), which shows only about the middle 60% of a 3:2 image's height. The Feature's own page always shows the whole image."
+        description: "Wait for the picture to appear here before you click Create entry or Save. 1800 × 1200 (3:2), under about 400 KB. Shown as a card on your Portfolio Main Page, where it may be cropped. With no Case Studies, your first Project gets a wide card (unless you have exactly two), which shows only about the middle 60% of a 3:2 image's height. The Project's own page always shows the whole image."
         options:
           media: images
       - name: alt
@@ -251,7 +249,7 @@ content:
         label: Description
         type: rich-text
         required: true
-        description: "A paragraph or two: what the work is, and what it shows about you. Pasting from Google Docs? Use Cmd-Shift-V (Windows: Ctrl-Shift-V), or it arrives in bold."
+        description: "A paragraph or two: what you set out to make, and what it shows about you. Pasting from Google Docs? Use Cmd-Shift-V (Windows: Ctrl-Shift-V), or it arrives in bold."
       - name: sections
         label: Sections (picture and text)
         type: object
@@ -259,12 +257,16 @@ content:
           collapsible:
             collapsed: true
             summary: "{fields.heading}"
-        description: "Optional. You will probably want one or two, or none. Each Section is a picture beside a block of text, shown after the Description; the picture swaps sides with every Section, and on phones they stack. A Section with neither a picture nor text doesn't appear."
+          default:
+            - heading: The Project
+            - heading: My Contribution
+            - heading: The Result
+        description: "Each Section is a picture beside a block of text, shown after the Description; the picture swaps sides with every Section, and on phones they stack. A new Project starts with three suggested headings; rename, add, remove or rearrange them to fit your work. A Section with neither a picture nor text doesn't appear."
         fields:
           - name: heading
             label: Heading
             type: string
-            description: e.g. "First prototype". Optional.
+            description: e.g. "First Attempt". Optional.
           - name: image
             label: Picture
             type: image
@@ -302,10 +304,10 @@ content:
         list: true
         description: Optional. One tag in each box; Add item gives you another.
 
-  - name: notes
-    label: Notes
+  - name: samples
+    label: Samples
     type: collection
-    path: content/artifacts/notes
+    path: content/work/samples
     format: yaml-frontmatter
     filename: "{primary}.md"
     view:
@@ -320,12 +322,12 @@ content:
         label: Order
         type: number
         required: true
-        description: "1 comes first among your Notes. On your Portfolio Main Page, Notes always come last, one line each."
+        description: "1 comes first among your Samples. On your Portfolio Main Page, Samples always come last, one line each."
       - name: title
         label: Title
         type: string
         required: true
-        description: "The name of the work. Appears on your Portfolio Main Page and as the heading of the Note's own page."
+        description: "The name of the work. Appears on your Portfolio Main Page and as the heading of the Sample's own page."
       - name: year
         label: Year
         type: string
@@ -334,7 +336,7 @@ content:
         label: Your role
         type: string
         required: true
-        description: 'e.g. "Lead level designer" or "Artist, team of four". Shown on the Note''s own page.'
+        description: 'e.g. "Lead level designer" or "Artist, team of four". Shown on the Sample''s own page.'
       - name: caption
         label: Caption
         type: string
@@ -344,7 +346,7 @@ content:
         label: Image
         type: image
         required: true
-        description: "Wait for the picture to appear here before you click Create entry or Save. About 1800 px on the long side, under about 400 KB. Shown whole on the Note's own page. It does not appear on your Portfolio Main Page."
+        description: "Wait for the picture to appear here before you click Create entry or Save. About 1800 px on the long side, under about 400 KB. Shown whole on the Sample's own page. It does not appear on your Portfolio Main Page."
         options:
           media: images
       - name: alt
@@ -355,7 +357,7 @@ content:
         label: Description
         type: rich-text
         required: true
-        description: "Two or three sentences: what the work is, and what it shows about you. Pasting from Google Docs? Use Cmd-Shift-V (Windows: Ctrl-Shift-V), or it arrives in bold."
+        description: "A short paragraph: the skill this work demonstrates, and the specific quality a reviewer should notice. Pasting from Google Docs? Use Cmd-Shift-V (Windows: Ctrl-Shift-V), or it arrives in bold."
       - name: links
         label: Links
         type: object
@@ -403,7 +405,7 @@ content:
         label: Caption
         type: rich-text
         required: true
-        description: "Shown under the image on its own page. Write it like a museum label. Pasting from Google Docs? Use Cmd-Shift-V (Windows: Ctrl-Shift-V), or it arrives in bold."
+        description: "A line of context, shown under the image on its own page. Write it like a museum label. Pasting from Google Docs? Use Cmd-Shift-V (Windows: Ctrl-Shift-V), or it arrives in bold."
       - name: image
         label: Image
         type: image
@@ -474,20 +476,20 @@ content:
           collection: case-studies
           label: "{title}"
           search: title
-      - name: related_feature
-        label: Related Feature (optional)
+      - name: related_project
+        label: Related Project (optional)
         type: reference
-        description: Did one of your Features come out of this job? Click the box, then choose it from the list to link to it.
+        description: Did one of your Projects come out of this job? Click the box, then choose it from the list to link to it.
         options:
-          collection: features
+          collection: projects
           label: "{title}"
           search: title
-      - name: related_note
-        label: Related Note (optional)
+      - name: related_sample
+        label: Related Sample (optional)
         type: reference
-        description: Did one of your Notes come out of this job? Click the box, then choose it from the list to link to it.
+        description: Did one of your Samples come out of this job? Click the box, then choose it from the list to link to it.
         options:
-          collection: notes
+          collection: samples
           label: "{title}"
           search: title
 
@@ -593,7 +595,7 @@ content:
       - name: note
         label: Note (optional)
         type: string
-        description: 'General only: how long, how much, or what kind of work, e.g. "C#; three years" or "used on two team projects". For Traditional media, name the media: "pen and ink, colored pencil, acrylic on canvas". Shown under the tool on your Portfolio Main Page. Leave out anything about one Artifact; that belongs in that Artifact''s own Sections.'
+        description: 'General only: how long, how much, or what kind of work, e.g. "C#; three years" or "used on two team projects". For Traditional media, name the media: "pen and ink, colored pencil, acrylic on canvas". Shown under the tool on your Portfolio Main Page. Leave out anything about a single work; that belongs on that work''s own page.'
 
   - name: style
     label: Appearance

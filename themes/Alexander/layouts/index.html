@@ -5,46 +5,46 @@
 {{ partial "masthead.html" . }}
 
 <main id="main">
-  {{- if $has.artifacts }}
+  {{- if $has.work }}
   {{- /*
-    Artifacts ("Selected Work" before 0.8.3), grouped by Presentation, each group in
-    its own Order. Every card and note line is marked with its Presentation:
+    Work ("Artifacts" before 0.11.0), grouped by Presentation Format, each group in
+    its own Order. Every card and Sample line is marked with its format:
       Case studies  each one wide, at the top
-      Features      without case studies, laid out by how many there are:
+      Projects      without case studies, laid out by how many there are:
                       1   one wide
                       2   two side by side
                       3   one wide, then two side by side
                       4+  one wide, then rows of three, filling from the left
                     after case studies, all in rows (two across for 1 or 2, else three)
-      Notes         one line each, in a list at the end
+      Samples       one line each, in a list at the end
   */ -}}
-  {{- $g := partialCached "artifact-groups.html" . "artifact-groups" -}}
+  {{- $g := partialCached "work-groups.html" . "work-groups" -}}
   {{- $wide := $g.studies -}}
-  {{- $rest := $g.features -}}
+  {{- $rest := $g.projects -}}
   {{- if and (not $wide) (ne (len $rest) 2) }}{{ $wide = first 1 $rest }}{{ $rest = after 1 $rest }}{{ end -}}
   {{- $columns := cond (le (len $rest) 2) 2 3 -}}
-  <section id="artifacts" class="wrap projects" aria-labelledby="artifacts-h">
-    <h2 id="artifacts-h" class="section__title">Artifacts</h2>
+  <section id="work" class="wrap works" aria-labelledby="work-h">
+    <h2 id="work-h" class="section__title">Work</h2>
     {{- range $i, $p := $wide }}
-    {{ partial "artifact-card.html" (dict "page" $p "size" "wide" "eager" (eq $i 0)) }}
+    {{ partial "work-card.html" (dict "page" $p "size" "wide" "eager" (eq $i 0)) }}
     {{- end }}
 
     {{- with $rest }}
-    <div class="projects__row projects__row--{{ $columns }}">
+    <div class="works__row works__row--{{ $columns }}">
       {{- range $i, $p := . }}
-      {{ partial "artifact-card.html" (dict "page" $p "size" "small" "columns" $columns "eager" (and (not $wide) (lt $i 2))) }}
+      {{ partial "work-card.html" (dict "page" $p "size" "small" "columns" $columns "eager" (and (not $wide) (lt $i 2))) }}
       {{- end }}
     </div>
     {{- end }}
 
-    {{- with $g.notes }}
-    <div class="notes">
-      <ul class="notes__list">
+    {{- with $g.samples }}
+    <div class="samples">
+      <ul class="samples__list">
         {{- range . }}
-        <li class="note">
-          <span class="note__title"><span class="note__kind">{{ partial "presentation-label.html" . }}</span><a class="note__link" href="{{ .RelPermalink }}">{{ .Title }}</a></span>
-          {{- with .Params.caption }}<span class="note__sub">{{ . }}</span>{{ end }}
-          {{- with .Params.year }}<span class="note__year">{{ . }}</span>{{ end }}
+        <li class="sample">
+          <span class="sample__title"><span class="sample__kind">{{ partial "presentation-format-label.html" . }}</span><a class="sample__link" href="{{ .RelPermalink }}">{{ .Title }}</a></span>
+          {{- with .Params.caption }}<span class="sample__sub">{{ . }}</span>{{ end }}
+          {{- with .Params.year }}<span class="sample__year">{{ . }}</span>{{ end }}
         </li>
         {{- end }}
       </ul>

@@ -1,0 +1,27 @@
+{{- /*
+  A work's Presentation Format: "case-study", "project" or "sample".
+    "case-study"  full-width card on the home page; long page with an
+                  at-a-glance panel and a contents list
+    "project"     standard card and page (also when nothing says otherwise)
+    "sample"      one line in a list on the home page; short page
+  (The fourth format, Gallery Item, has its own folder and templates: content/gallery/.)
+  The folder decides, because each format has its own form:
+    content/work/case-studies/, content/work/projects/, content/work/samples/
+  Sites whose content has not been converted keep working:
+    0.9.0-0.10.0  content/artifacts/case-studies/, features/ (Project), notes/ (Sample)
+    0.8.x         content/artifacts/, by the "presentation" key (feature, note)
+    before 0.8.0  content/projects/, by the "projectKind" key (project, brief)
+  The whole folder path is compared, because the old content/projects/ held every work.
+  Usage: {{ $f := partial "presentation-format.html" $page }}
+*/ -}}
+{{- $v := "" -}}
+{{- $folders := dict
+      "work/case-studies" "case-study" "work/projects" "project" "work/samples" "sample"
+      "artifacts/case-studies" "case-study" "artifacts/features" "project" "artifacts/notes" "sample" -}}
+{{- with .File }}{{ $v = index $folders (path.Clean .Dir) | default "" }}{{ end -}}
+{{- if not $v -}}
+  {{- $v = lower (string (.Params.presentation | default .Params.projectKind | default "")) -}}
+  {{- $v = index (dict "feature" "project" "note" "sample" "brief" "sample") $v | default $v -}}
+{{- end -}}
+{{- if not (in (slice "case-study" "project" "sample") $v) }}{{ $v = "project" }}{{ end -}}
+{{- return $v -}}

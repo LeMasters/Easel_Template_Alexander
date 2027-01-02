@@ -1,42 +1,42 @@
 {{ define "main" }}
 {{- /*
-  An artifact's page. Its Presentation (its folder: partials/presentation.html) chooses
-  the layout. Every Presentation starts with its label, "Case Study", "Feature" or
-  "Note" (partials/presentation-label.html), then:
-    feature     title, year | role, caption and description in a box outlined in the
+  The page of a work. Its Presentation Format (its folder: partials/presentation-format.html)
+  chooses the layout. Every format starts with its label, "Case Study", "Project" or
+  "Sample" (partials/presentation-format-label.html), then:
+    project     title, year | role, caption and description in a box outlined in the
                 accent color; link buttons, tags; the image; then the Sections
     case-study  a long read, in one column: title, caption and the
                 description, together in a box outlined in the accent color; the title
                 again, before the Sections; then an at-a-glance panel (role, year, tags, links, and
                 a contents list when the description and sections have three or more
                 headings), then the image
-    note        a narrower column, smaller title: title, year | role, caption, image,
+    sample      a narrower column, smaller title: title, year | role, caption, image,
                 description, link buttons, tags. No Sections, even if the file has some.
-  Case studies and features then show their Sections, if any
-  (partials/artifact-sections.html): picture and text side by side, swapping sides.
-  The outlined box is .study__intro for both (case study and feature).
-  CSS block names (.project, .study) are unchanged from earlier versions.
+  Case Studies and Projects then show their Sections, if any
+  (partials/work-sections.html): picture and text side by side, swapping sides.
+  The outlined box is .study__intro for both (Case Study and Project).
+  CSS blocks: .work for every work, .study for the parts only a Case Study has.
 */ -}}
-{{- $kind := partial "presentation.html" . -}}
-{{- $boxed := in (slice "case-study" "feature") $kind -}}
-{{- $g := partialCached "artifact-groups.html" . "artifact-groups" -}}
+{{- $kind := partial "presentation-format.html" . -}}
+{{- $boxed := in (slice "case-study" "project") $kind -}}
+{{- $g := partialCached "work-groups.html" . "work-groups" -}}
 {{- $links := where (.Params.links | default slice) "url" "!=" "" -}}
-{{- $sizes := cond (eq $kind "note") "(min-width: 48rem) 44rem, 94vw" "(min-width: 74rem) 69rem, 94vw" -}}
+{{- $sizes := cond (eq $kind "sample") "(min-width: 48rem) 44rem, 94vw" "(min-width: 74rem) 69rem, 94vw" -}}
 {{ partial "masthead.html" . }}
 
-<main id="main" class="wrap project project--{{ $kind }}">
+<main id="main" class="wrap work work--{{ $kind }}">
   <article>
-    <p class="project__kind{{ if eq $kind "case-study" }} study__kind{{ end }}">{{ partial "presentation-label.html" . }}</p>
-    <header class="project__head{{ if $boxed }} study__intro{{ end }}">
-      <h1 class="project__title">{{ .Title }}</h1>
+    <p class="work__kind{{ if eq $kind "case-study" }} study__kind{{ end }}">{{ partial "presentation-format-label.html" . }}</p>
+    <header class="work__head{{ if $boxed }} study__intro{{ end }}">
+      <h1 class="work__title">{{ .Title }}</h1>
       {{- if ne $kind "case-study" }}
       {{- $meta := slice -}}
       {{- with .Params.year }}{{ $meta = $meta | append . }}{{ end -}}
       {{- with .Params.role }}{{ $meta = $meta | append . }}{{ end -}}
-      {{- with $meta }}<p class="project__meta">{{ delimit . " | " }}</p>{{ end }}
+      {{- with $meta }}<p class="work__meta">{{ delimit . " | " }}</p>{{ end }}
       {{- end }}
-      {{- with .Params.caption }}<p class="project__caption">{{ . }}</p>{{ end }}
-      {{- if $boxed }}{{ with .Content }}<div class="project__body study__body">{{ . }}</div>{{ end }}{{ end }}
+      {{- with .Params.caption }}<p class="work__caption">{{ . }}</p>{{ end }}
+      {{- if $boxed }}{{ with .Content }}<div class="work__body study__body">{{ . }}</div>{{ end }}{{ end }}
     </header>
 
     {{- if eq $kind "case-study" }}
@@ -59,7 +59,7 @@
         </dl>
         {{- end }}
         {{- with $links }}
-        <ul class="project__links">
+        <ul class="work__links">
           {{- range . }}<li><a class="button" href="{{ partial "url.html" .url }}">{{ .label | default "Open link" }}</a></li>{{ end }}
         </ul>
         {{- end }}
@@ -74,7 +74,7 @@
       </aside>
     </div>
     {{- with .Params.image }}
-    <figure class="project__image">
+    <figure class="work__image">
       {{ partial "img.html" (dict "src" . "alt" ($.Params.alt | default "") "sizes" $sizes) }}
     </figure>
     {{- end }}
@@ -87,37 +87,37 @@
     {{- end }}
 
     {{- else }}
-    {{- if eq $kind "note" }}
+    {{- if eq $kind "sample" }}
     {{- with .Params.image }}
-    <figure class="project__image">
+    <figure class="work__image">
       {{ partial "img.html" (dict "src" . "alt" ($.Params.alt | default "") "eager" true "sizes" $sizes) }}
     </figure>
     {{- end }}
-    {{- with .Content }}<div class="project__body">{{ . }}</div>{{ end }}
+    {{- with .Content }}<div class="work__body">{{ . }}</div>{{ end }}
     {{- end }}
     {{- with $links }}
-    <ul class="project__links">
+    <ul class="work__links">
       {{- range . }}<li><a class="button" href="{{ partial "url.html" .url }}">{{ .label | default "Open link" }}</a></li>{{ end }}
     </ul>
     {{- end }}
     {{- with .Params.tags }}
-    <ul class="project__tags" aria-label="Tags">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+    <ul class="work__tags" aria-label="Tags">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
     {{- end }}
-    {{- if eq $kind "feature" }}
+    {{- if eq $kind "project" }}
     {{- with .Params.image }}
-    <figure class="project__image">
+    <figure class="work__image">
       {{ partial "img.html" (dict "src" . "alt" ($.Params.alt | default "") "eager" true "sizes" $sizes) }}
     </figure>
     {{- end }}
     {{- end }}
     {{- end }}
 
-    {{- if ne $kind "note" }}
-    {{ partial "artifact-sections.html" (dict "page" . "kind" $kind) }}
+    {{- if ne $kind "sample" }}
+    {{ partial "work-sections.html" (dict "page" .) }}
     {{- end }}
   </article>
 
-  {{- /* Previous / next artifact, in the same order as the home page. */}}
-  {{ partial "pager.html" (dict "page" . "pages" $g.all "label" "More Artifacts") }}
+  {{- /* Previous / next work, in the same order as the home page. */}}
+  {{ partial "pager.html" (dict "page" . "pages" $g.all "label" "More Work") }}
 </main>
 {{ end }}

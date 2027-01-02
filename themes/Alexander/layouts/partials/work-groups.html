@@ -1,0 +1,26 @@
+{{- /*
+  The student's works grouped by Presentation Format, each group in its own Order
+  (weight; 1 first within the group, entries without an Order last):
+    studies   Case Studies
+    projects  Projects
+    samples   Samples
+    all       studies, then projects, then samples: the home-page order, used for
+              previous/next links, the All Work page and the sharing image.
+  Gallery Items are works too, but have a section of their own (gallery-items.html).
+  Reads content/work/ (0.11.0). Sites whose content has not been converted are read
+  too: content/artifacts/ (0.8.0 to 0.10.0) and content/projects/ (before 0.8.0), where
+  "projects" meant every work, not the Project format.
+  Usage: {{ $g := partialCached "work-groups.html" . "work-groups" }}
+*/ -}}
+{{- $studies := slice -}}
+{{- $projects := slice -}}
+{{- $samples := slice -}}
+{{- range (where site.RegularPages "Section" "in" (slice "work" "artifacts" "projects")).ByWeight -}}
+  {{- $f := partial "presentation-format.html" . -}}
+  {{- if eq $f "case-study" }}{{ $studies = $studies | append . }}
+  {{- else if eq $f "sample" }}{{ $samples = $samples | append . }}
+  {{- else }}{{ $projects = $projects | append . }}{{ end -}}
+{{- end -}}
+{{- $all := slice -}}
+{{- range (slice $studies $projects $samples) }}{{ range . }}{{ $all = $all | append . }}{{ end }}{{ end -}}
+{{- return dict "studies" $studies "projects" $projects "samples" $samples "all" $all -}}

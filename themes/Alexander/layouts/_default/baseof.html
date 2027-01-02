@@ -58,7 +58,7 @@
   {{- $shareImage := "" -}}
   {{- $shareSrc := .Params.image -}}
   {{- if and .IsHome (not $shareSrc) -}}
-    {{- with index (partialCached "artifact-groups.html" . "artifact-groups").all 0 }}{{ $shareSrc = .Params.image }}{{ end -}}
+    {{- with index (partialCached "work-groups.html" . "work-groups").all 0 }}{{ $shareSrc = .Params.image }}{{ end -}}
   {{- else if and (eq .Kind "section") (eq .Section "gallery") -}}
     {{- with index (partial "gallery-items.html" .) 0 }}{{ $shareSrc = .Params.image }}{{ end -}}
   {{- end -}}
@@ -95,8 +95,8 @@
     {{- with $home.Params.expertise }}{{ $person = merge $person (dict "description" .) }}{{ end -}}
     {{- with $sameAs }}{{ $person = merge $person (dict "sameAs" .) }}{{ end }}
   <script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
-  {{- else if and .IsPage (in (slice "artifacts" "projects" "gallery") .Section) -}}
-    {{- /* An artifact or gallery page: describe it as a creative work by the student. */ -}}
+  {{- else if and .IsPage (in (slice "work" "gallery" "artifacts" "projects") .Section) -}}
+    {{- /* The page of a work or Gallery Item: describe it as a creative work by the student. */ -}}
     {{- $work := dict "@context" "https://schema.org" "@type" "CreativeWork" "name" .Title "url" .Permalink
           "creator" (dict "@type" "Person" "name" $name "url" $home.Permalink) -}}
     {{- with $desc }}{{ $work = merge $work (dict "description" .) }}{{ end -}}
